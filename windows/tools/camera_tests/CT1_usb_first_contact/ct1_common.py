@@ -241,7 +241,7 @@ def _walk(node):
         yield from _walk(child)
 
 
-def unmount_sony_disks(session):
+def unmount_sony_disks(session, volumes_root=Path("/Volumes")):
     """macOS: unmount the camera's memory card before its mass-storage driver is taken away, so nothing the Mac was
     writing to the card is cut off. Unmount only: the card is not ejected and nothing is written to it. Stops when
     the camera can't be found in the I/O Registry: its card might still be mounted."""
@@ -253,6 +253,13 @@ def unmount_sony_disks(session):
     for row in rows:
         for disk in row["disks"]:
             r = subprocess.run(["diskutil", "unmountDisk", "/dev/" + disk], capture_output=True, text=True, timeout=60)
+            if r.returncode != 0:
+                # Spotlight indexing the card can hold it (issue 7): switch indexing off for the camera's card and retry once.
+                session.log("unmount", disk=disk, code=r.returncode, out=(r.stdout + r.stderr).strip(), retry="mdutil -i off")
+                for vol in volumes_root.glob("*/PRIVATE/M4ROOT"):
+                    subprocess.run(["mdutil", "-i", "off", str(vol.parents[1])], capture_output=True, timeout=30)
+                time.sleep(2)
+                r = subprocess.run(["diskutil", "unmountDisk", "/dev/" + disk], capture_output=True, text=True, timeout=60)
             text = (r.stdout + r.stderr).strip()
             session.log("unmount", disk=disk, code=r.returncode, out=text)
             if r.returncode != 0:
