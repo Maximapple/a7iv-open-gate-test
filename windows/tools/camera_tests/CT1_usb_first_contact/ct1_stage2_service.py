@@ -195,10 +195,13 @@ def connect(session):
 def take_over_from_macos(session, inner):
     """macOS keeps its own mass-storage driver on the camera. libusb can talk to it only once that driver lets go,
     which macOS allows only as root (and, on macOS 27.2, only when started from Terminal). The card is unmounted
-    first; then PMCA-RE's UsbBackend.reset() detaches the driver from interface 0, and we verify that interface 0 no
-    longer has a kernel driver attached. Nothing is sent to the camera here."""
+    first; then PMCA-RE's UsbBackend.reset() detaches the driver from interface 0, we verify interface 0 no longer
+    reports a kernel driver attached, and we probe claim_interface(0) + release_interface(0) because Darwin's
+    is_kernel_driver_active(0) can return False when IOUSBMassStorageDriver still holds exclusive ownership.
+    Nothing is sent to the camera here."""
     import os
     import usb.core
+    import usb.util
     if os.geteuid() != 0:
         raise c.StopTest("macOS holds the camera with its own mass-storage driver, and taking it over needs admin "
                          "rights. Run macos/open_gate_4k.command or macos/open_gate_5.7k.command: they ask for your password")
@@ -231,6 +234,20 @@ def take_over_from_macos(session, inner):
                              "release USB mass-storage devices when started from a GUI app or launchd instead of "
                              "Terminal. Run the kit from Terminal (for example, the launchers in the macos folder). "
                              "Nothing was sent")
+    if dev is not None and getattr(dev, "_ctx", None) is not None:
+        try:
+            usb.util.claim_interface(dev, 0)
+        except usb.core.USBError as exc:
+            session.log("macos_claim_failed", interface=0, error="%s: %s" % (type(exc).__name__, exc))
+            raise c.StopTest("macOS did not let go of the camera's mass-storage driver "
+                             "(claiming interface 0 failed: %s). Even with admin rights, macOS can refuse to "
+                             "release USB mass-storage devices when started from a GUI app or launchd instead of "
+                             "Terminal. Run the kit from Terminal (for example, the launchers in the macos folder). "
+                             "Nothing was sent" % exc)
+        try:
+            usb.util.release_interface(dev, 0)
+        except usb.core.USBError as exc:
+            session.log("note", text="macOS interface 0 probe release returned %s: %s" % (type(exc).__name__, exc))
     session.log("note", text="macOS mass-storage driver detached through PMCA-RE UsbBackend.reset")
     session.say("macOS let go of the camera")
 

@@ -48,11 +48,35 @@ class FakeSession:
         self.said.append(text)
 
 
+class FakeCtx:
+    def __init__(self, device):
+        self.device = device
+
+    def managed_claim_interface(self, device, interface):
+        assert device is self.device
+        device.claimed_interfaces.append(interface)
+        device.session.events.append("claim")
+        if isinstance(device.claim_error, BaseException):
+            raise device.claim_error
+
+    def managed_release_interface(self, device, interface):
+        assert device is self.device
+        device.released_interfaces.append(interface)
+        device.session.events.append("release")
+        if isinstance(device.release_error, BaseException):
+            raise device.release_error
+
+
 class FakeUsbDevice:
-    def __init__(self, session, active_after_reset=False):
+    def __init__(self, session, active_after_reset=False, claim_error=None, release_error=None):
         self.session = session
         self.active_after_reset = active_after_reset
+        self.claim_error = claim_error
+        self.release_error = release_error
         self.checked_interfaces = []
+        self.claimed_interfaces = []
+        self.released_interfaces = []
+        self._ctx = FakeCtx(self)
 
     def is_kernel_driver_active(self, interface):
         self.checked_interfaces.append(interface)
@@ -113,11 +137,14 @@ class IoregListing(unittest.TestCase):
 
 
 class Takeover(unittest.TestCase):
-    def take_over(self, tops, euid=0, unmount_code=0, refuse=False, active_after_reset=_UNSET, backend=_UNSET):
+    def take_over(self, tops, euid=0, unmount_code=0, refuse=False, active_after_reset=_UNSET,
+                  claim_error=None, release_error=None, backend=_UNSET):
         self.session = FakeSession()
         self.dev = None
-        if active_after_reset is not _UNSET:
-            self.dev = FakeUsbDevice(self.session, active_after_reset=active_after_reset)
+        if active_after_reset is not _UNSET or claim_error is not None or release_error is not None:
+            active = False if active_after_reset is _UNSET else active_after_reset
+            self.dev = FakeUsbDevice(self.session, active_after_reset=active,
+                                     claim_error=claim_error, release_error=release_error)
             backend = FakeBackend(self.dev)
         driver = FakeDriver(self.session, refuse, backend=backend)
         with mock.patch.object(c.subprocess, "run", fake_run(tops, unmount_code)), \
@@ -156,9 +183,33 @@ class Takeover(unittest.TestCase):
     def test_normal_detach_verifies_interface_and_reports_release(self):
         events = self.take_over([camera()], active_after_reset=False)
         self.assertEqual(self.dev.checked_interfaces, [0])
+        self.assertEqual(self.dev.claimed_interfaces, [0])
+        self.assertEqual(self.dev.released_interfaces, [0])
         self.assertLess(events.index("unmount"), events.index("detach"))
         self.assertLess(events.index("detach"), events.index("verify"))
+        self.assertLess(events.index("verify"), events.index("claim"))
+        self.assertLess(events.index("claim"), events.index("release"))
         self.assertIn("macOS let go of the camera", self.session.said)
+
+    def test_stops_when_claim_interface_fails_despite_inactive_kernel_driver(self):
+        with self.assertRaisesRegex(c.StopTest, "did not let go.*out of resources.*Terminal.*Nothing was sent"):
+            self.take_over([camera()], active_after_reset=False,
+                           claim_error=usb.core.USBError("IOCreatePlugInInterfaceForService: out of resources"))
+        self.assertEqual(self.dev.checked_interfaces, [0])
+        self.assertEqual(self.dev.claimed_interfaces, [0])
+        self.assertEqual(self.dev.released_interfaces, [])
+        self.assertNotIn("macOS let go of the camera", self.session.said)
+        self.assertTrue(any(kind == "macos_claim_failed" and fields.get("interface") == 0
+                            and "out of resources" in fields.get("error", "")
+                            for kind, fields in self.session.logged))
+
+    def test_continues_when_claim_probe_release_raises_usb_error(self):
+        self.take_over([camera()], active_after_reset=False, release_error=usb.core.USBError("busy"))
+        self.assertEqual(self.dev.claimed_interfaces, [0])
+        self.assertEqual(self.dev.released_interfaces, [0])
+        self.assertIn("macOS let go of the camera", self.session.said)
+        self.assertTrue(any(kind == "note" and "release" in fields.get("text", "")
+                            for kind, fields in self.session.logged))
 
     def test_stops_when_detach_is_a_silent_noop(self):
         with self.assertRaisesRegex(c.StopTest, "did not let go.*Terminal"):
