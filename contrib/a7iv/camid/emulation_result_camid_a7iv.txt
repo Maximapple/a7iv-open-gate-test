@@ -1,0 +1,46 @@
+# A7 IV (ILCE-7M4) 6.02 camid v2 Unicorn AArch64 Emulation Results
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+
+camid_bkclamp_a7iv_v1: W36/W37/W38 (16 writes + 48 rollbacks) + live Backup_write clamp emulation (6 callers) ALL PASSED
+
+PASS  W18 check at stock: VERDICT READY, O_RDONLY /dev/mem only, zero writes
+PASS  model: all 27 ld, 106 lm, 2 av entries match firmware file + relocations
+PASS  design: 38 total sites (2 code skips + 1 support + 30 .rodata records in mp_lm, 4 data items + 1 .bss state in mp_ld)
+PASS  W19 apply: DONE, zero forbidden syscalls/faults
+PASS  W19 apply: watched memory bit-exact to expected applied state
+PASS  W19 apply: exactly 38 pwrite64 writes to /proc/self/mem at sites only
+PASS  W19 apply: mp_lm (33 sites incl. 2 code skips + support byte) written before mp_ld (4 items + 1 .bss state)
+PASS  W19 apply: support array became { 1, 1, 1, 1, 1 }
+PASS  W18 check after apply: VERDICT APPLIED, zero writes
+PASS  W19 re-apply: NOTHING TO DO, 0 writes
+PASS  W20 put back: DONE, memory restored bit-exact to stock
+PASS  W20 put back: 38 pwrite64 writes restoring stock bytes
+PASS  W20 put back at stock: NOTHING TO DO, 0 writes
+PASS  result file already exists: nothing happens, 0 writes
+PASS  partial state (support byte applied): remaining 37 sites applied, DONE
+PASS  partial state (all ld sites applied): remaining 33 lm sites applied, DONE
+PASS  partial put back (support byte alone): 1 write restores stock
+PASS  refusal ('ld', 0): all 208 1-bit perturbations refused with 0 writes (208 passed)
+PASS  refusal ('ld', 1): all 8 1-bit perturbations refused with 0 writes (8 passed)
+PASS  refusal ('ld', 2): all 40 1-bit perturbations refused with 0 writes (40 passed)
+PASS  refusal ('ld', 4): all 1 1-bit perturbations refused with 0 writes (1 passed)
+PASS  refusal ('lm', 0): all 552 1-bit perturbations refused with 0 writes (552 passed)
+PASS  refusal ('lm', 1): all 69 1-bit perturbations refused with 0 writes (69 passed)
+PASS  refusal av: all 32 av-cam.bin guard byte flips refused with 0 writes
+PASS  support table entry pointers guarded as kind 2
+PASS  refusal reloc 0x56383a8 (zero)
+PASS  refusal reloc 0x56383a8 (other in-image)
+PASS  refusal reloc 0x56383a8 (out-of-image)
+PASS  refusal reloc 0x56383a8 (unrelocated addend)
+PASS  mapping refusal (wrong r--p offset): refused, 0 writes
+PASS  mapping refusal (missing rw-p mapping): refused, 0 writes
+PASS  mapping refusal (missing anonymous .bss): refused, 0 writes
+PASS  mapping refusal (non-contiguous .bss): refused, 0 writes
+PASS  mapping refusal (read-only .bss): refused, 0 writes
+PASS  mapping refusal (file-backed .bss line): refused, 0 writes
+PASS  mapping refusal (missing appFw.so entirely): refused, 0 writes
+PASS  rollback apply_fail: all 38/38 write indices rolled back bit-exact
+PASS  rollback apply_unseen: all 38/38 write indices rolled back bit-exact
+PASS  rollback put_fail: all 38/38 write indices rolled back bit-exact
+
+39 checks passed, 0 failed
