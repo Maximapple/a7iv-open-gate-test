@@ -35,6 +35,9 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --hdmi32           clean 3:2 pillarboxed HDMI + HDMI Info Display OSD 3:2 rect (hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1). OFFLINE-EMULATED ONLY
+    --hdmi32-only      apply only HDMI 3:2 monitoring (hdmi32 + hdmi32_pro; use --no-hdmi32-pro for hdmi32 alone)
+    --hdmi32-putback   put back HDMI 3:2 monitoring (restores commit first, then zeroes cave, then restores picture_ratio)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -248,7 +251,7 @@ DDX_CAVE_PB = (17, "ddxbase_a7iv_cave_v1", "0995b6c83dbebcb3ff4a6b3ec2a8213738b8
                "put back open-gate dead/hot-pixel fix step 2 (zero 39 cave words at 0xb10f40..0xb10fdc)")
 DDX_NOTES = [
     "Open-gate dead/hot-pixel fix (ddxbase_a7iv_v1, Issue #18): redirects open-gate 0x08c0/0x28c0 (NTSC) and 0x0880/0x2880 (PAL)",
-    "defect-pixel lookups (rect_h > 3958) to Sony's full-sensor 0x8000 BASE defect list; stock 16:9, S35, and still modes pass through untouched.",
+    "defect-pixel lookups (rect_h > 3958) to Sony's full-sensor 0x8000 BASE list; stock 16:9, S35, and still modes pass through untouched.",
     "OFFLINE-EMULATED ONLY (21/21 Unicorn checks pass) — NOT YET RUN ON PHYSICAL A7 IV HARDWARE (same mechanism hardware-proven on ZV-E1 2.02).",
 ]
 # 4-Axis Anamorphic IBIS Roll Lock (contrib/a7iv/ibisroll): 5 DMA words in cpapp-b.bin (Pitch/Yaw/X/Y preserved).
@@ -260,6 +263,23 @@ IBIS_ROLL_LOCK_PB = (17, "ibisroll_a7iv_v1", "d6e59310e887056958bb327164541fb1a6
 IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
     "100% volatile RAM-only; a cold boot restores stock.",
+    "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+HDMI32_STEP = (16, "hdmi32_a7iv_v1", "bf976891ab1b63ef268be00c3a326b4e623e1bf1ba4505fdbb09dbe4d5143d3d", "level1617",
+               "clean 3:2 pillarboxed HDMI output in picture_ratio (1620x1080 / 3240x2160; LCD/EVF untouched)")
+HDMI32_PRO_CAVE = (16, "hdmi32_pro_a7iv_cave_v1", "7b5c51ec64b287d888dcf59de24f36ac50065cb9b8684399edd6b7d9255bd3b1", "level1617",
+                   "HDMI OSD 3:2 step 1 (48 Thumb-2 cave words in executable .text tail 0xb10e60..0xb10f20)")
+HDMI32_PRO_COMMIT = (16, "hdmi32_pro_a7iv_commit_v1", "ab4eef14583c31d37c5d4414d28c9d5d1f254202e733332a098b6e718f2eca4b", "level1617",
+                     "HDMI OSD 3:2 step 2 (3 atomic hook commit words: 0x1e4fac, 0x628070, 0x62818c)")
+HDMI32_STEP_PB = (17, "hdmi32_a7iv_v1", "a53cb659d313f9eb15962c77b5eca2bba7b757fd2309132da4878d6d70daf167", "level1617",
+                  "put back picture_ratio 3:2 HDMI words to stock")
+HDMI32_PRO_CAVE_PB = (17, "hdmi32_pro_a7iv_cave_v1", "c18102787719d6fc1d4f8fd95773699c9b3967f77239ae235a9aede0bfefd1f9", "level1617",
+                      "put back HDMI OSD 3:2 cave (zero 48 words at 0xb10e60..0xb10f20)")
+HDMI32_PRO_COMMIT_PB = (17, "hdmi32_pro_a7iv_commit_v1", "7cdb665f0787eeb4b26f334289d85dcc84ca7665ccb3dff60015122b03a8a6f9", "level1617",
+                        "put back HDMI OSD 3:2 hooks first (restore 0x1e4fac, 0x628070, 0x62818c)")
+HDMI32_NOTES = [
+    "HDMI 3:2 monitoring (hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1): clean 3:2 pillarboxed HDMI output (1620x1080 / 3240x2160)",
+    "plus 3:2 preservation when HDMI Info. Display = On (VDF_set_layout + VDF_chunk17_layout); rear 3:2 LCD and 4:3 EVF untouched.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
@@ -744,6 +764,66 @@ def big6_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def hdmi32_standalone(putback, argv):
+    """Standalone apply (--hdmi32-only) or putback (--hdmi32-putback) of hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1."""
+    dry = "--dry-run" in argv
+    self_t = "--selftest" in argv
+    replug = "--replug" in argv
+    no_pro = "--no-hdmi32-pro" in argv
+    if putback:
+        steps = [HDMI32_STEP_PB] if no_pro else [HDMI32_PRO_COMMIT_PB, HDMI32_PRO_CAVE_PB, HDMI32_STEP_PB]
+    else:
+        steps = [HDMI32_STEP] if no_pro else [HDMI32_STEP, HDMI32_PRO_CAVE, HDMI32_PRO_COMMIT]
+    if dry or self_t:
+        return offline("--dry-run" if dry else "--selftest", steps, one=not replug)
+    title = ("Put back HDMI 3:2 monitoring (hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1) on the Sony A7 IV" if putback
+             else "HDMI 3:2 monitoring (hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1) for the Sony A7 IV")
+    say(title)
+    say("-" * 78)
+    say()
+    say("This writes TEMPORARY bytes into the camera's coprocessor RAM, in %d step(s) (%s)." % (
+        len(steps), "one USB session per step, with a replug in between" if replug else "all in ONE USB session"))
+    say("Nothing is written to flash. A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in HDMI32_NOTES:
+        say("  - " + line)
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            clear = got or clear
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s." % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            say()
+            say("Step %d: %s." % (n, text))
+    say()
+    say("=" * 78)
+    say("DONE: HDMI 3:2 monitoring PUT BACK." if putback else "DONE: HDMI 3:2 monitoring APPLIED (RAM only).")
+    say("=" * 78)
+    say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
 def nr_standalone(putback, argv):
     """Standalone NR apply (--nr-off-only) or level-17 putback (--nr-putback).
     Respects --nr-off, --nrv-off, --nrs-off, --lim28-off (default: temporal + spatial when none passed).
@@ -879,6 +959,10 @@ def main():
         if "--big6-only" in sys.argv[1:] and "--big6-putback" in sys.argv[1:]:
             raise SystemExit("--big6-only and --big6-putback do not go together. Nothing was sent.")
         return big6_standalone("--big6-putback" in sys.argv[1:], sys.argv[1:])
+    if "--hdmi32-only" in sys.argv[1:] or "--hdmi32-putback" in sys.argv[1:]:
+        if "--hdmi32-only" in sys.argv[1:] and "--hdmi32-putback" in sys.argv[1:]:
+            raise SystemExit("--hdmi32-only and --hdmi32-putback do not go together. Nothing was sent.")
+        return hdmi32_standalone("--hdmi32-putback" in sys.argv[1:], sys.argv[1:])
     if "--nr-off-only" in sys.argv[1:] or "--nr-putback" in sys.argv[1:]:
         if "--nr-off-only" in sys.argv[1:] and "--nr-putback" in sys.argv[1:]:
             raise SystemExit("--nr-off-only and --nr-putback do not go together. Nothing was sent.")
@@ -932,6 +1016,10 @@ def main():
     ap.add_argument("--big6", action="store_true", help="one more step at the end: Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (big6_v1; ran on an A7 IV: works)")
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--hdmi32", action="store_true", help="add HDMI 3:2 monitoring (hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1): clean 3:2 pillarboxed HDMI + OSD preservation. OFFLINE-EMULATED ONLY")
+    ap.add_argument("--no-hdmi32-pro", action="store_true", help="with --hdmi32 / --hdmi32-only: apply hdmi32_a7iv_v1 without the OSD cave (hdmi32_pro_a7iv_v1)")
+    ap.add_argument("--hdmi32-only", action="store_true", help="apply only HDMI 3:2 monitoring (standalone or on top of open gate)")
+    ap.add_argument("--hdmi32-putback", action="store_true", help="put back HDMI 3:2 monitoring (commit -> cave -> hdmi32)")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
@@ -1055,11 +1143,12 @@ def main():
     if args.dry_run or args.selftest:
         nr_extra = nr_steps(*nr_sel) if nr_sel else []
         ddx_extra = [DDX_CAVE, DDX_COMMIT] if ddx_fix else []
+        hdmi32_extra = ([HDMI32_STEP] if args.no_hdmi32_pro else [HDMI32_STEP, HDMI32_PRO_CAVE, HDMI32_PRO_COMMIT]) if args.hdmi32 else []
         dsq_extra = [DSQ_MENU] if args.dsq_menu else []
         ibis_extra = [IBIS_ROLL_LOCK] if args.ibis_roll_lock else []
         big6_extra = [BIG6] if args.big6 else []                                    # last, as in the real run
         return offline("--dry-run" if args.dry_run else "--selftest",
-                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + big6_extra,
+                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + hdmi32_extra + dsq_extra + ibis_extra + big6_extra,
                        one=not args.replug)
 
     say(st["title"])
@@ -1075,6 +1164,9 @@ def main():
     if ddx_fix:
         tail += [DDX_CAVE, DDX_COMMIT]
         st = dict(st, notes=st["notes"] + DDX_NOTES)
+    if args.hdmi32:
+        tail += ([HDMI32_STEP] if args.no_hdmi32_pro else [HDMI32_STEP, HDMI32_PRO_CAVE, HDMI32_PRO_COMMIT])
+        st = dict(st, notes=st["notes"] + HDMI32_NOTES)
     if args.dsq_menu:
         tail.append(DSQ_MENU)                                                       # after everything: it drives the lines those two set up
     if args.ibis_roll_lock:

@@ -1,0 +1,64 @@
+{
+ "design": "hdmi32_a7iv_v1",
+ "build": "a7iv_602",
+ "title": "HDMI 3:2 clean pillarboxing (1620x1080 / 3240x2160) leaving rear 3:2 LCD and 4:3 EVF untouched",
+ "kind": "ram_words",
+ "status": "OFFLINE-EMULATED ONLY \u2014 NOT YET RUN ON PHYSICAL HARDWARE",
+ "persistent_writes": false,
+ "artifact": "cpapp-b.bin, RAM only (load base 0x108000)",
+ "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
+ "sites": [
+  {
+   "ram_address": "0x1e4e04",
+   "old": "0020acf8",
+   "new": "080c21e0",
+   "note": "picture_ratio 3:2 HDMI pillarbox word 0 @ 0x1e4e04"
+  },
+  {
+   "ram_address": "0x1e4e08",
+   "old": "04102de0",
+   "new": "0320ece7",
+   "note": "picture_ratio 3:2 HDMI pillarbox word 1 @ 0x1e4e08"
+  },
+  {
+   "ram_address": "0x1e4e0c",
+   "old": "0020acf8",
+   "new": "022af9d1",
+   "note": "picture_ratio 3:2 HDMI pillarbox word 2 @ 0x1e4e0c"
+  },
+  {
+   "ram_address": "0x1e4e10",
+   "old": "0000acf8",
+   "new": "002bf7d1",
+   "note": "picture_ratio 3:2 HDMI pillarbox word 3 @ 0x1e4e10"
+  },
+  {
+   "ram_address": "0x1e4e14",
+   "old": "0200080c",
+   "new": "9646f7e7",
+   "note": "picture_ratio 3:2 HDMI pillarbox word 4 @ 0x1e4e14"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x1e4df4",
+   "bytes": "fe7202ea10208ab28242acf804002dd2",
+   "note": "16-byte stock code guard bracketing 0x1e4e04..0x1e4e18"
+  },
+  {
+   "ram_address": "0x1e4e18",
+   "bytes": "1de08ab2bef1020f134608bf13fa80f3",
+   "note": "16-byte stock code guard bracketing 0x1e4e04..0x1e4e18"
+  }
+ ],
+ "summary": {
+  "sites": 5,
+  "bytes": 20,
+  "all_words_4byte_aligned": true,
+  "zero_straddling_32bit": true,
+  "goes_with": [
+   "hdmi32_pro_a7iv_cave_v1",
+   "hdmi32_pro_a7iv_commit_v1"
+  ]
+ }
+}
