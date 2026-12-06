@@ -709,6 +709,19 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
 }
+# camid_a7iv_v1 & camid_bkclamp_a7iv_v1 (contrib/a7iv/camid): Camera ID, Reel Number, Camera Position,
+# Cam ID + Reel# File Name Format, both 0x35dd=0 UNSETTLED skip branches, and Backup_write safety clamp.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+DESIGN_LIBS["camid_a7iv_v1"] = {
+    18: ("libJit_level18_camid_a7iv_v1.so", "833431ea44a299f56f19cc97dc7bfe0dc729bc36f9ab42d99fdaec2938b3876c"),
+    19: ("libJit_level19_camid_a7iv_v1.so", "53e811c46391662ed4fc02769ab1392b270a130710c504c146bcebc616e846bd"),
+    20: ("libJit_level20_camid_a7iv_v1.so", "6dc8dfd285e4c09522c8ea5cd6b908b0d65eb1a03ff8acbae2386e98abe7c15f"),
+}
+DESIGN_LIBS["camid_bkclamp_a7iv_v1"] = {
+    36: ("libJit_level36_camid_bkclamp_a7iv_v1.so", "f2f3449fc5160a6ce7fb733847e69450b3b1857e807687dcdf08f2287111b6b0"),
+    37: ("libJit_level37_camid_bkclamp_a7iv_v1.so", "dd3ee26bfe9df2b08b0cda073de7a1474e95943e8e1ae21be3d96c9352de3021"),
+    38: ("libJit_level38_camid_bkclamp_a7iv_v1.so", "7156319ef3fedc55bc7b268ec50a8886e6ef79830b42820f123a1bc5a94ea251"),
+}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]

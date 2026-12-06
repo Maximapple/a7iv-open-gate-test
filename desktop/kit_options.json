@@ -151,6 +151,27 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "Cam ID + Reel# check (read-only)",
+   "args": [
+    "--camid-check"
+   ],
+   "text": "Read-only check of camid_bkclamp_a7iv_v1 (level 36) and camid_a7iv_v1 (level 18): verifies all guards and stock/applied states without writing memory. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Cam ID + Reel# (RAM-only)",
+   "args": [
+    "--camid-only"
+   ],
+   "text": "Standalone RAM-only apply (camid_bkclamp_a7iv_v1 level 37 + camid_a7iv_v1 level 19): shows Camera ID, Reel Number, Camera Position, and Cam ID + Reel# file naming while clamping Backup_write and skipping 0x35dd UNSETTLED setters. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Put back Cam ID + Reel#",
+   "args": [
+    "--camid-putback"
+   ],
+   "text": "Put back camid_a7iv_v1 (level 20) first, then camid_bkclamp_a7iv_v1 (level 38) last. A cold boot also restores stock."
   }
  ],
  "choices": [
@@ -289,6 +310,14 @@
    "text": "One RAM-only step in cpapp-b.bin (ibisroll_a7iv_v1, level 16): disables Roll IBIS while preserving Pitch/Yaw/X/Y for anamorphic desqueeze. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   },
   {
+   "name": "Cam ID + Reel# (Camera ID, Reel#, Backup clamp)",
+   "args": [
+    "--camid"
+   ],
+   "default": false,
+   "text": "Two RAM-only steps in appFw.so (camid_bkclamp_a7iv_v1 + camid_a7iv_v1): reveals Camera ID, Reel Number, Camera Position, and Cam ID + Reel# file naming while clamping Backup_write and preventing UNSETTLED Movie REC lockout. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
    "name": "Replug between steps",
    "args": [
     "--replug"
@@ -307,6 +336,7 @@
   "--no-ddx-fix",
   "--big6",
   "--ibis-roll-lock",
+  "--camid",
   "--no-cycle",
   "--no-lcd32",
   "--old-lcd",
