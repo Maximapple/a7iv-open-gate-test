@@ -151,6 +151,20 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "HDMI 3:2 monitoring only (hdmi32 + hdmi32_pro, untested)",
+   "args": [
+    "--hdmi32-only"
+   ],
+   "text": "Standalone RAM-only HDMI 3:2 monitoring (hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1): clean 3:2 pillarboxed HDMI output (1620x1080 / 3240x2160) plus 3:2 preservation when HDMI Info. Display = On (VDF_set_layout + VDF_chunk17_layout). Rear 3:2 LCD and 4:3 EVF stay untouched. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Put back HDMI 3:2 monitoring",
+   "args": [
+    "--hdmi32-putback"
+   ],
+   "text": "Put back HDMI 3:2 monitoring (commit -> cave -> picture_ratio) via level-17 helpers. A cold boot does the same."
   }
  ],
  "choices": [
@@ -289,6 +303,14 @@
    "text": "One RAM-only step in cpapp-b.bin (ibisroll_a7iv_v1, level 16): disables Roll IBIS while preserving Pitch/Yaw/X/Y for anamorphic desqueeze. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   },
   {
+   "name": "HDMI 3:2 monitoring (hdmi32 + hdmi32_pro, untested)",
+   "args": [
+    "--hdmi32"
+   ],
+   "default": false,
+   "text": "Clean 3:2 pillarboxed HDMI output (1620x1080 / 3240x2160) and HDMI Info. Display OSD 3:2 preservation; rear 3:2 LCD and 4:3 EVF stay untouched. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
    "name": "Replug between steps",
    "args": [
     "--replug"
@@ -307,6 +329,8 @@
   "--no-ddx-fix",
   "--big6",
   "--ibis-roll-lock",
+  "--hdmi32",
+  "--no-hdmi32-pro",
   "--no-cycle",
   "--no-lcd32",
   "--old-lcd",

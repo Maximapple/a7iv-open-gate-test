@@ -709,6 +709,20 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
 }
+# hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1 (contrib/a7iv/hdmi32): clean 3:2 pillarboxed HDMI + HDMI Info Display OSD 3:2 rect.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+DESIGN_LIBS["hdmi32_a7iv_v1"] = {
+    16: ("libJit_level16_hdmi32_a7iv_v1.so", "bf976891ab1b63ef268be00c3a326b4e623e1bf1ba4505fdbb09dbe4d5143d3d"),
+    17: ("libJit_level17_hdmi32_a7iv_v1.so", "a53cb659d313f9eb15962c77b5eca2bba7b757fd2309132da4878d6d70daf167"),
+}
+DESIGN_LIBS["hdmi32_pro_a7iv_cave_v1"] = {
+    16: ("libJit_level16_hdmi32_pro_a7iv_cave_v1.so", "7b5c51ec64b287d888dcf59de24f36ac50065cb9b8684399edd6b7d9255bd3b1"),
+    17: ("libJit_level17_hdmi32_pro_a7iv_cave_v1.so", "c18102787719d6fc1d4f8fd95773699c9b3967f77239ae235a9aede0bfefd1f9"),
+}
+DESIGN_LIBS["hdmi32_pro_a7iv_commit_v1"] = {
+    16: ("libJit_level16_hdmi32_pro_a7iv_commit_v1.so", "ab4eef14583c31d37c5d4414d28c9d5d1f254202e733332a098b6e718f2eca4b"),
+    17: ("libJit_level17_hdmi32_pro_a7iv_commit_v1.so", "7cdb665f0787eeb4b26f334289d85dcc84ca7665ccb3dff60015122b03a8a6f9"),
+}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]

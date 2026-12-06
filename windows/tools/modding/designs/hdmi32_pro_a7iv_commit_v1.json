@@ -1,0 +1,84 @@
+{
+ "design": "hdmi32_pro_a7iv_commit_v1",
+ "build": "a7iv_602",
+ "title": "HDMI Info. Display OSD 3:2 preservation step 2 (3 hook words: 0x1e4fac, 0x628070, 0x62818c)",
+ "kind": "ram_words",
+ "status": "OFFLINE-EMULATED ONLY \u2014 NOT YET RUN ON PHYSICAL HARDWARE",
+ "persistent_writes": false,
+ "artifact": "cpapp-b.bin, RAM only (load base 0x108000)",
+ "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
+ "sites": [
+  {
+   "ram_address": "0x1e4fac",
+   "old": "bdf82c00",
+   "new": "2bf19bdf",
+   "note": "Hook 1 VDF_set_layout OSD margin 3:2 rect @ 0x1e4fac"
+  },
+  {
+   "ram_address": "0x628070",
+   "old": "fff7a6fc",
+   "new": "e8f046f7",
+   "note": "Hook 2a VDF_chunk17_layout save panel_type in [sp, #0x28] @ 0x628070"
+  },
+  {
+   "ram_address": "0x62818c",
+   "old": "d0f80424",
+   "new": "e8f0bdf6",
+   "note": "Hook 2b VDF_chunk17_layout HDMI OSD 3:2 rect @ 0x62818c"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x1e4f9c",
+   "bytes": "36f6daf800000121d0f83c2450469047",
+   "note": "16-byte stock code guard bracketing hook site"
+  },
+  {
+   "ram_address": "0x1e4fb0",
+   "bytes": "4ff6fc71013008404ff6fe71adf82c00",
+   "note": "16-byte stock code guard bracketing hook site"
+  },
+  {
+   "ram_address": "0x628060",
+   "bytes": "fff769fcbdf81690bdf814a030462146",
+   "note": "16-byte stock code guard bracketing hook site"
+  },
+  {
+   "ram_address": "0x628074",
+   "bytes": "05462068d0f8c8132046884706462846",
+   "note": "16-byte stock code guard bracketing hook site"
+  },
+  {
+   "ram_address": "0x62817c",
+   "bytes": "2400bdf8200001300840adf820002068",
+   "note": "16-byte stock code guard bracketing hook site"
+  },
+  {
+   "ram_address": "0x628190",
+   "bytes": "08a920469047bdf81460bdf82050bdf8",
+   "note": "16-byte stock code guard bracketing hook site"
+  }
+ ],
+ "summary": {
+  "sites": 3,
+  "bytes": 12,
+  "hooks": [
+   "0x1e4fac",
+   "0x628070",
+   "0x62818c"
+  ],
+  "imager_ptr": "0x12b9ce0",
+  "ctrl_drive_mode_offset": "0x530",
+  "trigger_drive_modes": [
+   "0x08c0",
+   "0x28c0",
+   "0x0880",
+   "0x2880"
+  ],
+  "goes_with": [
+   "hdmi32_pro_a7iv_cave_v1",
+   "hdmi32_a7iv_v1"
+  ],
+  "order": "Apply AFTER hdmi32_pro_a7iv_cave_v1; put back BEFORE hdmi32_pro_a7iv_cave_v1."
+ }
+}
