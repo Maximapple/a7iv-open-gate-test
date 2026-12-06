@@ -1,0 +1,31 @@
+A7 IV (ILCE-7M4) 6.02 desqueeze_af_a7iv_v1 offline Unicorn emulation results
+Status: OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE
+Reference ports: FX3 #35, A7S III #26, ZV-E1 #54 (SetDeSqueeze absent -> anamorphic_17_18x N/A)
+
+=== AArch64 Helper ELF Emulation (7/7 PASS) ===
+[1/7] level 16 gate apply: 2 gate words (0x12853c, 0x129934)
+[2/7] level 16 body apply: 84 in-place Thumb-2/VFP words (0x128540..0x1285fc + 0x129938..0x1299cc)
+[3/7] level 16 commit apply: 2 atomic words switching 0x12853c & 0x129934 to patched body
+[4/7] idempotency: re-running level 16 body & commit writes 0 bytes
+[5/7] level 17 putback (commit -> body -> gate): bit-exact stock cpapp-b.bin restored
+[6/7] guard & site refusals: 248/248 refused with 0 writes
+[7/7] readback-failure rollbacks: 14/14 restored bit-exact
+
+=== ARM32 Thumb-2/VFP cpapp-b.bin End-to-End Emulation (7/7 PASS) ===
+  PASS: gated state before commit: AF + Tracking cleanly bypass body -> 1
+  PASS: HDMI 3:2 1620x1080 (stock 0 -> patched 1 on both AF & Tracking)
+  PASS: HDMI OSD inset 1212x810 at (354,135) -> patched ACCEPTS (1)
+  PASS: LCD/EVF lcdfill/lcdcycle/dsqmenu 3:2..2.55:1 (7 cases x AF+Tracking): PASS
+  PASS: check_2b pillarboxed (80,120,480,240): stock 0 -> patched 1
+  PASS: out-of-bounds/tiny/off-center bogus rects (5 cases x AF+Tracking): REJECTED (0)
+  PASS: putback (commit -> body -> gate) bit-exact cpapp-b.bin restoration: PASS
+
+=== Built Helper Libraries ===
+  libJit_level16_desqueeze_af_a7iv_gate_v1.so         16608 B  sha256=a737627637631e3ec26bfe40b2ff367e05e060c1f68149bc732a5eb857255b2f
+  libJit_level17_desqueeze_af_a7iv_gate_v1.so         16608 B  sha256=f006342be579513a6ca42279b6f8cccdba25b7e30aa3043a1ebf5a87a2fda64a
+  libJit_level16_desqueeze_af_a7iv_body_v1.so         17552 B  sha256=4bd88e20cd93267d86796d9dd99507fce0a0d1993832f81b80d284d7d79d2d55
+  libJit_level17_desqueeze_af_a7iv_body_v1.so         17568 B  sha256=600a99960e83b1703bd7f8144d3467cdb9f9facb3a16d984303ecdabf8000c82
+  libJit_level16_desqueeze_af_a7iv_commit_v1.so       16608 B  sha256=c890a1870ebcd0a3a60210c3a5422e69ee8cbf10112157141b6445cc45a93bd0
+  libJit_level17_desqueeze_af_a7iv_commit_v1.so       16608 B  sha256=2630f207618805788dd4259b014972254ea95b0aa141754cbb36700f3478ed56
+
+Total: 14 checks passed, 0 failed.
