@@ -35,6 +35,9 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --desqueeze-af            add AF/Tracking focus-frame rect gate (desqueeze_af_a7iv_v1) for 3:2 HDMI & de-squeeze display. OFFLINE-EMULATED ONLY
+    --desqueeze-af-only       apply only desqueeze_af_a7iv_v1 (3 atomic steps: gate -> body -> commit)
+    --desqueeze-af-putback    put back desqueeze_af_a7iv_v1 (commit -> body -> gate)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -260,6 +263,23 @@ IBIS_ROLL_LOCK_PB = (17, "ibisroll_a7iv_v1", "d6e59310e887056958bb327164541fb1a6
 IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
     "100% volatile RAM-only; a cold boot restores stock.",
+    "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+DSQ_AF_GATE = (16, "desqueeze_af_a7iv_gate_v1", "a737627637631e3ec26bfe40b2ff367e05e060c1f68149bc732a5eb857255b2f", "level1617",
+               "de-squeeze AF step 1 (gate 0x12853c & 0x129934 while bodies rewrite)")
+DSQ_AF_BODY = (16, "desqueeze_af_a7iv_body_v1", "4bd88e20cd93267d86796d9dd99507fce0a0d1993832f81b80d284d7d79d2d55", "level1617",
+               "de-squeeze AF step 2 (84 Thumb-2/VFP words in-place in cpActAfWindow + cpActTrackingFrame)")
+DSQ_AF_COMMIT = (16, "desqueeze_af_a7iv_commit_v1", "c890a1870ebcd0a3a60210c3a5422e69ee8cbf10112157141b6445cc45a93bd0", "level1617",
+                 "de-squeeze AF step 3 (commit 0x12853c -> d_hook_af, 0x129934 -> d_hook_trk)")
+DSQ_AF_COMMIT_PB = (17, "desqueeze_af_a7iv_commit_v1", "2630f207618805788dd4259b014972254ea95b0aa141754cbb36700f3478ed56", "level1617",
+                    "put back de-squeeze AF step 1 (restore commit words back to gate)")
+DSQ_AF_BODY_PB = (17, "desqueeze_af_a7iv_body_v1", "600a99960e83b1703bd7f8144d3467cdb9f9facb3a16d984303ecdabf8000c82", "level1617",
+                  "put back de-squeeze AF step 2 (restore 84 in-place body words while gated)")
+DSQ_AF_GATE_PB = (17, "desqueeze_af_a7iv_gate_v1", "f006342be579513a6ca42279b6f8cccdba25b7e30aa3043a1ebf5a87a2fda64a", "level1617",
+                  "put back de-squeeze AF step 3 (restore 0x12853c & 0x129934 to stock)")
+DSQ_AF_NOTES = [
+    "De-squeeze AF & Tracking box rescaling (desqueeze_af_a7iv_v1): allows AF/Tracking boxes on HDMI 3:2/OSD",
+    "and LCD/EVF de-squeeze rectangles without touching .text tail (in-place gate -> body -> commit).",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
@@ -744,6 +764,62 @@ def big6_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def desqueeze_af_standalone(putback, argv):
+    """Standalone apply (--desqueeze-af-only) or putback (--desqueeze-af-putback) of desqueeze_af_a7iv_v1."""
+    dry = "--dry-run" in argv
+    self_t = "--selftest" in argv
+    replug = "--replug" in argv
+    steps = [DSQ_AF_COMMIT_PB, DSQ_AF_BODY_PB, DSQ_AF_GATE_PB] if putback else [DSQ_AF_GATE, DSQ_AF_BODY, DSQ_AF_COMMIT]
+    if dry or self_t:
+        return offline("--dry-run" if dry else "--selftest", steps, one=not replug)
+    title = ("Put back de-squeeze AF/Tracking rect gate (desqueeze_af_a7iv_v1) on the Sony A7 IV" if putback
+             else "De-squeeze AF/Tracking rect gate (desqueeze_af_a7iv_v1) for the Sony A7 IV")
+    say(title)
+    say("-" * 78)
+    say()
+    say("This writes TEMPORARY bytes into the camera's coprocessor RAM, in 3 atomic steps (%s)." % (
+        "one USB session per step, with a replug in between" if replug else "all in ONE USB session"))
+    say("Nothing is written to flash. A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in DSQ_AF_NOTES:
+        say("  - " + line)
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            clear = got or clear
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s." % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            say()
+            say("Step %d: %s." % (n, text))
+    say()
+    say("=" * 78)
+    say("DONE: desqueeze_af_a7iv_v1 PUT BACK." if putback else "DONE: desqueeze_af_a7iv_v1 APPLIED (RAM only).")
+    say("=" * 78)
+    say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
 def nr_standalone(putback, argv):
     """Standalone NR apply (--nr-off-only) or level-17 putback (--nr-putback).
     Respects --nr-off, --nrv-off, --nrs-off, --lim28-off (default: temporal + spatial when none passed).
@@ -879,6 +955,10 @@ def main():
         if "--big6-only" in sys.argv[1:] and "--big6-putback" in sys.argv[1:]:
             raise SystemExit("--big6-only and --big6-putback do not go together. Nothing was sent.")
         return big6_standalone("--big6-putback" in sys.argv[1:], sys.argv[1:])
+    if "--desqueeze-af-only" in sys.argv[1:] or "--desqueeze-af-putback" in sys.argv[1:]:
+        if "--desqueeze-af-only" in sys.argv[1:] and "--desqueeze-af-putback" in sys.argv[1:]:
+            raise SystemExit("--desqueeze-af-only and --desqueeze-af-putback do not go together. Nothing was sent.")
+        return desqueeze_af_standalone("--desqueeze-af-putback" in sys.argv[1:], sys.argv[1:])
     if "--nr-off-only" in sys.argv[1:] or "--nr-putback" in sys.argv[1:]:
         if "--nr-off-only" in sys.argv[1:] and "--nr-putback" in sys.argv[1:]:
             raise SystemExit("--nr-off-only and --nr-putback do not go together. Nothing was sent.")
@@ -932,6 +1012,9 @@ def main():
     ap.add_argument("--big6", action="store_true", help="one more step at the end: Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (big6_v1; ran on an A7 IV: works)")
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--desqueeze-af", action="store_true", help="add AF/Tracking box support for 3:2 HDMI & de-squeeze preview rects (desqueeze_af_a7iv_v1). OFFLINE-EMULATED ONLY")
+    ap.add_argument("--desqueeze-af-only", action="store_true", help="apply only desqueeze_af_a7iv_v1 (3 atomic steps: gate -> body -> commit)")
+    ap.add_argument("--desqueeze-af-putback", action="store_true", help="put back desqueeze_af_a7iv_v1 (commit -> body -> gate)")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
@@ -1055,11 +1138,12 @@ def main():
     if args.dry_run or args.selftest:
         nr_extra = nr_steps(*nr_sel) if nr_sel else []
         ddx_extra = [DDX_CAVE, DDX_COMMIT] if ddx_fix else []
+        dsq_af_extra = [DSQ_AF_GATE, DSQ_AF_BODY, DSQ_AF_COMMIT] if args.desqueeze_af else []
         dsq_extra = [DSQ_MENU] if args.dsq_menu else []
         ibis_extra = [IBIS_ROLL_LOCK] if args.ibis_roll_lock else []
         big6_extra = [BIG6] if args.big6 else []                                    # last, as in the real run
         return offline("--dry-run" if args.dry_run else "--selftest",
-                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + big6_extra,
+                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_af_extra + dsq_extra + ibis_extra + big6_extra,
                        one=not args.replug)
 
     say(st["title"])
@@ -1075,6 +1159,9 @@ def main():
     if ddx_fix:
         tail += [DDX_CAVE, DDX_COMMIT]
         st = dict(st, notes=st["notes"] + DDX_NOTES)
+    if args.desqueeze_af:
+        tail += [DSQ_AF_GATE, DSQ_AF_BODY, DSQ_AF_COMMIT]
+        st = dict(st, notes=st["notes"] + DSQ_AF_NOTES)
     if args.dsq_menu:
         tail.append(DSQ_MENU)                                                       # after everything: it drives the lines those two set up
     if args.ibis_roll_lock:

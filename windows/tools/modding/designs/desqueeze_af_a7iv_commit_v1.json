@@ -1,0 +1,55 @@
+{
+ "design": "desqueeze_af_a7iv_commit_v1",
+ "build": "a7iv_602",
+ "title": "De-squeeze AF/Tracking step 3 (atomic commit 0x12853c -> d_hook_af, 0x129934 -> d_hook_trk)",
+ "kind": "ram_words",
+ "status": "OFFLINE-EMULATED ONLY \u2014 NOT YET RUN ON PHYSICAL HARDWARE",
+ "persistent_writes": false,
+ "artifact": "cpapp-b.bin, RAM only (load base 0x108000)",
+ "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
+ "sites": [
+  {
+   "ram_address": "0x12853c",
+   "old": "00f06ab8",
+   "new": "00f000b8",
+   "note": "commit cpActAfWindow 0x12853c -> b.w 0x128540"
+  },
+  {
+   "ram_address": "0x129934",
+   "old": "00f067b8",
+   "new": "00f000b8",
+   "note": "commit cpActTrackingFrame 0x129934 -> b.w 0x129938"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x12852c",
+   "bytes": "8cee0b1b615880ee0b2b22ee0d2b0139",
+   "note": "16-byte invariant stock code guard"
+  },
+  {
+   "ram_address": "0x1285fc",
+   "bytes": "c11b30ee410bb0eec00bb4eec40bf1ee",
+   "note": "16-byte invariant stock code guard"
+  },
+  {
+   "ram_address": "0x129924",
+   "bytes": "20ee0ccbb0ee4cbb0dee0fbb87f079f0",
+   "note": "16-byte invariant stock code guard"
+  },
+  {
+   "ram_address": "0x1299cc",
+   "bytes": "465bb0eec55bb4eec05bf1ee10fa12dc",
+   "note": "16-byte invariant stock code guard"
+  }
+ ],
+ "summary": {
+  "sites": 2,
+  "bytes": 8,
+  "hooks": [
+   "0x12853c",
+   "0x129934"
+  ],
+  "order": "Apply AFTER gate + body; put back FIRST before body + gate."
+ }
+}

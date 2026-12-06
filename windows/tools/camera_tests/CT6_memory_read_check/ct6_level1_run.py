@@ -709,6 +709,21 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
 }
+# desqueeze_af_a7iv_v1 (contrib/a7iv/desqueeze_osd): atomic 3-step in-place AF & Tracking frame rect gate
+# in cpActAfWindow (0x12853c..0x1285fc) & cpActTrackingFrame (0x129934..0x1299cc); zero .text-tail bytes.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+DESIGN_LIBS["desqueeze_af_a7iv_gate_v1"] = {
+    16: ("libJit_level16_desqueeze_af_a7iv_gate_v1.so", "a737627637631e3ec26bfe40b2ff367e05e060c1f68149bc732a5eb857255b2f"),
+    17: ("libJit_level17_desqueeze_af_a7iv_gate_v1.so", "f006342be579513a6ca42279b6f8cccdba25b7e30aa3043a1ebf5a87a2fda64a"),
+}
+DESIGN_LIBS["desqueeze_af_a7iv_body_v1"] = {
+    16: ("libJit_level16_desqueeze_af_a7iv_body_v1.so", "4bd88e20cd93267d86796d9dd99507fce0a0d1993832f81b80d284d7d79d2d55"),
+    17: ("libJit_level17_desqueeze_af_a7iv_body_v1.so", "600a99960e83b1703bd7f8144d3467cdb9f9facb3a16d984303ecdabf8000c82"),
+}
+DESIGN_LIBS["desqueeze_af_a7iv_commit_v1"] = {
+    16: ("libJit_level16_desqueeze_af_a7iv_commit_v1.so", "c890a1870ebcd0a3a60210c3a5422e69ee8cbf10112157141b6445cc45a93bd0"),
+    17: ("libJit_level17_desqueeze_af_a7iv_commit_v1.so", "2630f207618805788dd4259b014972254ea95b0aa141754cbb36700f3478ed56"),
+}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]

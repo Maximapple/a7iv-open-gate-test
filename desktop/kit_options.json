@@ -151,6 +151,20 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "De-squeeze AF/Tracking box support only (untested on A7 IV)",
+   "args": [
+    "--desqueeze-af-only"
+   ],
+   "text": "Standalone 3-step RAM-only AF & Tracking focus-frame gate (desqueeze_af_a7iv_v1): keeps AF/Tracking boxes active on 3:2 HDMI / OSD and LCD/EVF de-squeeze layouts without using .text-tail cave space. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Put back de-squeeze AF/Tracking box support",
+   "args": [
+    "--desqueeze-af-putback"
+   ],
+   "text": "Put back desqueeze_af_a7iv_v1 (commit -> body -> gate) via level-17 helpers. A cold boot does the same."
   }
  ],
  "choices": [
@@ -289,6 +303,14 @@
    "text": "One RAM-only step in cpapp-b.bin (ibisroll_a7iv_v1, level 16): disables Roll IBIS while preserving Pitch/Yaw/X/Y for anamorphic desqueeze. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   },
   {
+   "name": "De-squeeze AF/Tracking box support (desqueeze_af_a7iv_v1, untested)",
+   "args": [
+    "--desqueeze-af"
+   ],
+   "default": false,
+   "text": "Atomic 3-step in-place AF & Tracking focus-frame gate (desqueeze_af_a7iv_v1) so AF/Tracking frames draw cleanly on 3:2 HDMI/OSD and de-squeeze previews. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
    "name": "Replug between steps",
    "args": [
     "--replug"
@@ -307,6 +329,7 @@
   "--no-ddx-fix",
   "--big6",
   "--ibis-roll-lock",
+  "--desqueeze-af",
   "--no-cycle",
   "--no-lcd32",
   "--old-lcd",
