@@ -151,6 +151,20 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "True Shutter Angle 3.0 (RAM-only)",
+   "args": [
+    "--shutter-angle-only"
+   ],
+   "text": "Standalone RAM-only appFw.so patch (shutterangle3_a7iv_v1, level 37): locks shutter angle (360deg..5.6deg, default 180deg) in Movie S/M, S&Q S/M and Flex Tv manual with automatic FPS sync, C1 Angle<->Time toggle, and OSD/FooterTouch degree display. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Put back True Shutter Angle 3.0",
+   "args": [
+    "--shutter-angle-putback"
+   ],
+   "text": "Put back shutterangle3_a7iv_v1 (level 38): restores 15 appFw.so hook words and zeroes the RX cave. A cold boot does the same."
   }
  ],
  "choices": [
@@ -289,6 +303,14 @@
    "text": "One RAM-only step in cpapp-b.bin (ibisroll_a7iv_v1, level 16): disables Roll IBIS while preserving Pitch/Yaw/X/Y for anamorphic desqueeze. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   },
   {
+   "name": "True Shutter Angle 3.0",
+   "args": [
+    "--shutter-angle"
+   ],
+   "default": false,
+   "text": "One RAM-only step in appFw.so (shutterangle3_a7iv_v1, level 37): 19-stop shutter angle control (default 180deg, C1 toggles Angle <-> Time, auto FPS sync, OSD/FooterTouch degree readout). OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
    "name": "Replug between steps",
    "args": [
     "--replug"
@@ -307,6 +329,7 @@
   "--no-ddx-fix",
   "--big6",
   "--ibis-roll-lock",
+  "--shutter-angle",
   "--no-cycle",
   "--no-lcd32",
   "--old-lcd",
