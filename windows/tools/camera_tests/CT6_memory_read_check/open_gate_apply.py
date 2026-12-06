@@ -35,6 +35,9 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --shutter-angle           append True Shutter Angle 3.0 (shutterangle3_a7iv_v1, level 37; OFFLINE-EMULATED ONLY)
+    --shutter-angle-only      apply only shutterangle3_a7iv_v1 (level 37; standalone or on top of open-gate state)
+    --shutter-angle-putback   put back shutterangle3_a7iv_v1 (level 38; restores 15 appFw.so hooks & zeroes cave)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -259,6 +262,18 @@ IBIS_ROLL_LOCK_PB = (17, "ibisroll_a7iv_v1", "d6e59310e887056958bb327164541fb1a6
                      "put back ibisroll_a7iv_v1 (restore 5 cpapp-b.bin IBIS Roll Lock DMA words in reverse order)")
 IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
+    "100% volatile RAM-only; a cold boot restores stock.",
+    "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# True Shutter Angle 3.0 (contrib/a7iv/shutterangle3): 15 hooks + RX cave in appFw.so (180deg..5.6deg, C1 toggle, dual OSD + FooterTouch).
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+SHUTTERANGLE3 = (37, "shutterangle3_a7iv_v1", "70ac88acc596f6f223f1c304f3a3b17a603a2532275469bbb71efbb5b411386d", "level3638",
+                 "apply shutterangle3_a7iv_v1 (True Shutter Angle 3.0 in appFw.so: 179 entries; offline-emulated only)")
+SHUTTERANGLE3_PB = (38, "shutterangle3_a7iv_v1", "5b52b171e5faf98bf7a0cb0d869ffc68268b13fe09f84bf0e3597cb1dfb56e28", "level3638",
+                    "put back shutterangle3_a7iv_v1 (restore 15 appFw.so hooks and zero RX cave)")
+SHUTTERANGLE3_NOTES = [
+    "True Shutter Angle 3.0 (shutterangle3_a7iv_v1): Movie S/M, S&Q S/M, and Flexible Exposure Tv manual lock shutter angle (180deg default; C1 toggles Angle <-> Time).",
+    "Auto-adjusts shutter speed on File Format, Movie FPS, and S&Q FPS changes; renders degree symbol on OSD & FooterTouch.",
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
 ]
@@ -811,10 +826,38 @@ def nr_standalone(putback, argv):
 
 def ibisroll_standalone(putback, argv):
     """Standalone apply (--ibis-roll-lock-only) or putback (--ibis-roll-lock-putback) of ibisroll_a7iv_v1."""
+    return _feature_standalone(
+        putback, argv,
+        apply_step=IBIS_ROLL_LOCK,
+        pb_step=IBIS_ROLL_LOCK_PB,
+        title_apply="Sony A7 IV (firmware %s) — 4-Axis Anamorphic IBIS Roll Lock (offline-emulated)" % FIRMWARE,
+        title_pb="Sony A7 IV (firmware %s) — put back IBIS Roll Lock" % FIRMWARE,
+        ram_desc="This writes TEMPORARY bytes into coprocessor RAM via DMA (not firmware, not settings).",
+        notes=IBIS_ROLL_LOCK_NOTES,
+        done_apply="DONE: 4-Axis Anamorphic IBIS Roll Lock APPLIED (RAM only).",
+        done_pb="DONE: IBIS Roll Lock PUT BACK.",
+    )
+
+
+def shutterangle3_standalone(putback, argv):
+    """Standalone apply (--shutter-angle-only) or putback (--shutter-angle-putback) of shutterangle3_a7iv_v1."""
+    return _feature_standalone(
+        putback, argv,
+        apply_step=SHUTTERANGLE3,
+        pb_step=SHUTTERANGLE3_PB,
+        title_apply="Sony A7 IV (firmware %s) — True Shutter Angle 3.0 (offline-emulated)" % FIRMWARE,
+        title_pb="Sony A7 IV (firmware %s) — put back True Shutter Angle 3.0" % FIRMWARE,
+        ram_desc="This writes TEMPORARY bytes into appFw.so in camera RAM (not firmware, not settings).",
+        notes=SHUTTERANGLE3_NOTES,
+        done_apply="DONE: True Shutter Angle 3.0 APPLIED (RAM only). In Movie S/M, S&Q S/M or Flex Tv manual, C1 toggles Angle <-> Time.",
+        done_pb="DONE: True Shutter Angle 3.0 PUT BACK.",
+    )
+
+
+def _feature_standalone(putback, argv, *, apply_step, pb_step, title_apply, title_pb, ram_desc, notes, done_apply, done_pb):
     replug = "--replug" in argv
-    steps = [IBIS_ROLL_LOCK_PB if putback else IBIS_ROLL_LOCK]
-    title = ("Sony A7 IV (firmware %s) — put back IBIS Roll Lock" % FIRMWARE if putback
-             else "Sony A7 IV (firmware %s) — 4-Axis Anamorphic IBIS Roll Lock (offline-emulated)" % FIRMWARE)
+    steps = [pb_step if putback else apply_step]
+    title = title_pb if putback else title_apply
     if "--selftest" in argv:
         return offline("--selftest", steps, one=not replug)
     if "--dry-run" in argv:
@@ -822,10 +865,10 @@ def ibisroll_standalone(putback, argv):
     say(title)
     say("-" * 78)
     say()
-    say("This writes TEMPORARY bytes into coprocessor RAM via DMA (not firmware, not settings).")
+    say(ram_desc)
     say("A cold boot (battery out for 10 seconds) returns the camera to stock.")
     say()
-    for line in IBIS_ROLL_LOCK_NOTES:
+    for line in notes:
         say("  - " + line)
     say()
     check_libraries(steps)
@@ -858,7 +901,7 @@ def ibisroll_standalone(putback, argv):
                 raise SystemExit(1)
     say()
     say("=" * 78)
-    say("DONE: IBIS Roll Lock PUT BACK." if putback else "DONE: 4-Axis Anamorphic IBIS Roll Lock APPLIED (RAM only).")
+    say(done_pb if putback else done_apply)
     say("=" * 78)
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
@@ -867,6 +910,10 @@ def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     say()
+    if "--shutter-angle-only" in sys.argv[1:] or "--shutter-angle-putback" in sys.argv[1:]:
+        if "--shutter-angle-only" in sys.argv[1:] and "--shutter-angle-putback" in sys.argv[1:]:
+            raise SystemExit("--shutter-angle-only and --shutter-angle-putback do not go together. Nothing was sent.")
+        return shutterangle3_standalone("--shutter-angle-putback" in sys.argv[1:], sys.argv[1:])
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
@@ -932,6 +979,7 @@ def main():
     ap.add_argument("--big6", action="store_true", help="one more step at the end: Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (big6_v1; ran on an A7 IV: works)")
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--shutter-angle", action="store_true", help="append True Shutter Angle 3.0 (shutterangle3_a7iv_v1, level 37; OFFLINE-EMULATED ONLY)")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
@@ -1057,9 +1105,10 @@ def main():
         ddx_extra = [DDX_CAVE, DDX_COMMIT] if ddx_fix else []
         dsq_extra = [DSQ_MENU] if args.dsq_menu else []
         ibis_extra = [IBIS_ROLL_LOCK] if args.ibis_roll_lock else []
+        shutter_extra = [SHUTTERANGLE3] if args.shutter_angle else []
         big6_extra = [BIG6] if args.big6 else []                                    # last, as in the real run
         return offline("--dry-run" if args.dry_run else "--selftest",
-                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + big6_extra,
+                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + shutter_extra + big6_extra,
                        one=not args.replug)
 
     say(st["title"])
@@ -1080,6 +1129,9 @@ def main():
     if args.ibis_roll_lock:
         tail.append(IBIS_ROLL_LOCK)
         st = dict(st, notes=st["notes"] + IBIS_ROLL_LOCK_NOTES)
+    if args.shutter_angle:
+        tail.append(SHUTTERANGLE3)
+        st = dict(st, notes=st["notes"] + SHUTTERANGLE3_NOTES)
     if args.big6:
         tail.append(BIG6)                                                           # last: nothing depends on it
     if st.get("ntsc_only") and family != "NTSC":
@@ -1207,6 +1259,8 @@ def main():
             say(line)
     else:
         say("  2. Turn the dial to movie. The rear screen shows the full-height picture, squeezed.")
+    if SHUTTERANGLE3 in steps:
+        say("     True Shutter Angle 3.0 active in Movie S/M, S&Q S/M and Flex Tv manual (default 180deg; C1 toggles Angle <-> Time).")
     if st.get("record"):
         for line in st["record"]:
             say(line % rate if "%s" in line else line)

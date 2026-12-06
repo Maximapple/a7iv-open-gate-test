@@ -1,0 +1,17 @@
+OFFLINE-EMULATED ONLY -- NOT YET RUN ON PHYSICAL HARDWARE.
+
+=== AArch64 ELF Helper Lifecycle & Rollback Emulation ===
+  [PASS] level 36 check (stock): verdict READY, 180 entries, 0 writes
+  [PASS] level 37 apply: DONE (179 writes, cave first, 15 hooks last)
+  [PASS] level 36 check (applied): verdict APPLIED, 0 writes
+  [PASS] level 37 idempotency: NOTHING TO DO, 0 writes
+  [PASS] level 38 put back: DONE (179 writes), bit-exact stock restore verified
+  [PASS] level 38 idempotency: NOTHING TO DO, 0 writes
+  [PASS] level 37 guard refusal: refused with 0 writes
+  [PASS] level 37 rollback on write failure #10: all prior writes undone, bit-exact stock
+=== A7 IV 6.02 appFw.so Real-Binary Unicorn Emulation ===
+  [PASS] real ADDR_BUILD_VALID_LIST(0x02e2cea0): 34 speeds (excludes 1/48, includes 1/50, 1/100)
+  [PASS] lock-free mode gating across 14 Movie/S&Q/Still/Flex states
+  [PASS] FPS lookup verified across all File Formats (ff=5..12) and S&Q rates
+  [PASS] sync hooks (A/B/FF/SQ) + dial stepping + ring/RET bypasses verified
+  [PASS] C1 key toggle, dual-plane OSD (MP + LV1-3 + descriptor suppress), FooterTouch (frame-balanced)
