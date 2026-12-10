@@ -131,7 +131,8 @@ BIG6_PB = (38, "big6_v1", "7d08857346d214de656b9bb4389ddf09bb158e43121bcb46dac41
            "put back Sony's custom-key table: HOME leaves the movie custom-key lists (big6_v1)")
 BIG6_NOTES = ["MENU > Setup > Custom Key (movie): set a key other than C3 to HOME (the C3 de-squeeze cycle keeps C3).",
               "In movie, that key opens Sony's Big 6 Home Screen: frame rate, shutter, ISO, white balance, iris and the picture look.",
-              "The same key, or the dial on stills, leaves it. Sony shows a caution where it is not allowed (stills, Direct Rec).",
+              "To leave Big 6 back to live view: swipe UP on the touchscreen, or press the HOME key again (twice if the tile cursor is active). DISP does not exit Big 6, and turning the dial to stills only hides it temporarily.",
+              "IMPORTANT: Sony's firmware saves the Big 6 screen state in Backup.bin, so close Big 6 BEFORE removing the battery or running big6_putback; otherwise movie mode stays on Big 6 after restart (swipe UP on the touchscreen, or re-apply big6 and press HOME, to exit).",
               "Three bytes of the camera's custom-key table in main-processor memory; independent of every other step.",
               "Ran on an A7 IV: works."]
 DSQ_MENU = (37, "dsqmenu_v7", "9039edd9c097095c0af505e417f7e3340f523f112f761e35d767a0c94d7f7367", "level3638",
@@ -728,7 +729,7 @@ def big6_standalone(putback, argv):
     for line in ([] if putback else BIG6_NOTES):
         say("  - " + line)
     if putback:
-        say("  - Before putting back, set the key back to another function: a key left on HOME does nothing afterwards.")
+        say("  - Before putting back, close the Big 6 screen (swipe UP on the touchscreen or press the HOME key) and set the key back to another function: Sony's firmware saves the Big 6 state in settings, so if left open it stays on in movie mode after a cold boot or putback.")
     say()
     check_libraries(steps)
     shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
