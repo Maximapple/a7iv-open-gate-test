@@ -174,10 +174,29 @@ def build_hdmi32_words(cp: bytes):
         ],
     )
     check_no_straddling_32bit(new_pict, PICT_VA)
-    rows = []
-    for k in range(PICT_WORDS_N):
-        a = PICT_VA + 4 * k
-        rows.append((a, stock_pict[4 * k:4 * k + 4], new_pict[4 * k:4 * k + 4], f"picture_ratio 3:2 HDMI pillarbox word {k} @ {a:#x}"))
+    # Two-phase 0x1e4e0c write so no intermediate state in 0x1e4e04..0x1e4e17 exposes a torn strh.w or uninit rect:
+    # phase 1 installs `lsrs r0, r1, #0x10; b #0x1e4e4c` (stock-equivalent full-rect path), then 0x1e4e04, 0x1e4e08,
+    # 0x1e4e14, 0x1e4e10 are written while dead/safe, and phase 2 commits the final entry word at 0x1e4e0c last.
+    phase1_0x1e4e0c = bytes.fromhex("080c") + encode_thumb_b(0x1E4E0E, 0x1E4E4C)
+    assert phase1_0x1e4e0c == bytes.fromhex("080c1de0")
+    assert_disasm_full(phase1_0x1e4e0c, 0x1E4E0C, ["lsrs r0, r1, #0x10", "b #0x1e4e4c"])
+    rows = [
+        (0x1E4E0C, stock_pict[8:12], phase1_0x1e4e0c, "picture_ratio 3:2 HDMI pillarbox phase-1 @ 0x1e4e0c (lsrs r0, r1, #16; b 0x1e4e4c)"),
+    ]
+    for a in (0x1E4E04, 0x1E4E08, 0x1E4E14, 0x1E4E10):
+        off = a - PICT_VA
+        rows.append((
+            a,
+            stock_pict[off:off + 4],
+            new_pict[off:off + 4],
+            f"picture_ratio 3:2 HDMI pillarbox word @ {a:#x} (4B aligned, phase-1 active)",
+        ))
+    rows.append((
+        0x1E4E0C,
+        phase1_0x1e4e0c,
+        new_pict[8:12],
+        "picture_ratio 3:2 HDMI pillarbox phase-2 final word @ 0x1e4e0c",
+    ))
     return rows
 
 

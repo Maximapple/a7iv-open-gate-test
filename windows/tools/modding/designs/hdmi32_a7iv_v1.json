@@ -5,38 +5,45 @@
  "kind": "ram_words",
  "status": "OFFLINE-EMULATED ONLY \u2014 NOT YET RUN ON PHYSICAL HARDWARE",
  "persistent_writes": false,
+ "ordered": true,
  "artifact": "cpapp-b.bin, RAM only (load base 0x108000)",
  "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
  "sites": [
   {
+   "ram_address": "0x1e4e0c",
+   "old": "0020acf8",
+   "new": "080c1de0",
+   "note": "picture_ratio 3:2 HDMI pillarbox phase-1 @ 0x1e4e0c (lsrs r0, r1, #16; b 0x1e4e4c)"
+  },
+  {
    "ram_address": "0x1e4e04",
    "old": "0020acf8",
    "new": "080c21e0",
-   "note": "picture_ratio 3:2 HDMI pillarbox word 0 @ 0x1e4e04"
+   "note": "picture_ratio 3:2 HDMI pillarbox word @ 0x1e4e04 (4B aligned, phase-1 active)"
   },
   {
    "ram_address": "0x1e4e08",
    "old": "04102de0",
    "new": "0320ece7",
-   "note": "picture_ratio 3:2 HDMI pillarbox word 1 @ 0x1e4e08"
-  },
-  {
-   "ram_address": "0x1e4e0c",
-   "old": "0020acf8",
-   "new": "022af9d1",
-   "note": "picture_ratio 3:2 HDMI pillarbox word 2 @ 0x1e4e0c"
-  },
-  {
-   "ram_address": "0x1e4e10",
-   "old": "0000acf8",
-   "new": "002bf7d1",
-   "note": "picture_ratio 3:2 HDMI pillarbox word 3 @ 0x1e4e10"
+   "note": "picture_ratio 3:2 HDMI pillarbox word @ 0x1e4e08 (4B aligned, phase-1 active)"
   },
   {
    "ram_address": "0x1e4e14",
    "old": "0200080c",
    "new": "9646f7e7",
-   "note": "picture_ratio 3:2 HDMI pillarbox word 4 @ 0x1e4e14"
+   "note": "picture_ratio 3:2 HDMI pillarbox word @ 0x1e4e14 (4B aligned, phase-1 active)"
+  },
+  {
+   "ram_address": "0x1e4e10",
+   "old": "0000acf8",
+   "new": "002bf7d1",
+   "note": "picture_ratio 3:2 HDMI pillarbox word @ 0x1e4e10 (4B aligned, phase-1 active)"
+  },
+  {
+   "ram_address": "0x1e4e0c",
+   "old": "080c1de0",
+   "new": "022af9d1",
+   "note": "picture_ratio 3:2 HDMI pillarbox phase-2 final word @ 0x1e4e0c"
   }
  ],
  "guards": [
@@ -52,10 +59,12 @@
   }
  ],
  "summary": {
-  "sites": 5,
+  "sites": 6,
+  "unique_sites": 5,
   "bytes": 20,
   "all_words_4byte_aligned": true,
   "zero_straddling_32bit": true,
+  "two_phase_entry": "0x1e4e0c",
   "goes_with": [
    "hdmi32_pro_a7iv_cave_v1",
    "hdmi32_pro_a7iv_commit_v1"

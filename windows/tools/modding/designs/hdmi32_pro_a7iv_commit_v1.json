@@ -5,6 +5,7 @@
  "kind": "ram_words",
  "status": "OFFLINE-EMULATED ONLY \u2014 NOT YET RUN ON PHYSICAL HARDWARE",
  "persistent_writes": false,
+ "ordered": true,
  "artifact": "cpapp-b.bin, RAM only (load base 0x108000)",
  "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
  "sites": [

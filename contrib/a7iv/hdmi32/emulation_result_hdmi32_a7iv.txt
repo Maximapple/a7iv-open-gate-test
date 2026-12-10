@@ -3,13 +3,13 @@ Status: OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE
 Reference ports: FX3 #32, A7S III #25, ZV-E1 #53
 
 === AArch64 Helper ELF Emulation (7/7 PASS) ===
-[1/7] level 16 hdmi32_a7iv_v1 apply: 5 aligned words at 0x1e4e04..0x1e4e18
+[1/7] level 16 hdmi32_a7iv_v1 apply: 6 ordered writes (5 unique words) at 0x1e4e04..0x1e4e18
 [2/7] level 16 hdmi32_pro_a7iv_cave_v1 apply: 48 cave words at 0xb10e60..0xb10f20 (unreachable)
 [3/7] level 16 hdmi32_pro_a7iv_commit_v1 apply: 3 hook words (0x1e4fac, 0x628070, 0x62818c)
 [4/7] DMA-patched RAM verified bit-exact against assembled target image
 [5/7] idempotency: re-running all 3 level-16 apply libs writes 0 bytes
 [6/7] level 17 putback (commit -> cave -> hdmi32): bit-exact stock cpapp-b.bin restored
-[7/7] guard/site refusals (172/172 0-write) + readback rollbacks (14/14 bit-exact)
+[7/7] guard/site refusals (174/174 0-write) + readback rollbacks (14/14 bit-exact)
 
 === ARM32 Thumb-2 cpapp-b.bin End-to-End Emulation (7/7 PASS) ===
   PASS: picture_ratio stock HDMI 1080p fit=0: (0, 0, 1920, 1080)
@@ -21,11 +21,11 @@ Reference ports: FX3 #32, A7S III #25, ZV-E1 #53
   PASS: putback bit-exact cpapp-b.bin restoration: PASS
 
 === Built Helper Libraries ===
-  libJit_level16_hdmi32_a7iv_v1.so                  16416 B  sha256=bf976891ab1b63ef268be00c3a326b4e623e1bf1ba4505fdbb09dbe4d5143d3d
-  libJit_level17_hdmi32_a7iv_v1.so                  16432 B  sha256=a53cb659d313f9eb15962c77b5eca2bba7b757fd2309132da4878d6d70daf167
-  libJit_level16_hdmi32_pro_a7iv_cave_v1.so         16944 B  sha256=7b5c51ec64b287d888dcf59de24f36ac50065cb9b8684399edd6b7d9255bd3b1
-  libJit_level17_hdmi32_pro_a7iv_cave_v1.so         16960 B  sha256=c18102787719d6fc1d4f8fd95773699c9b3967f77239ae235a9aede0bfefd1f9
-  libJit_level16_hdmi32_pro_a7iv_commit_v1.so       16752 B  sha256=ab4eef14583c31d37c5d4414d28c9d5d1f254202e733332a098b6e718f2eca4b
-  libJit_level17_hdmi32_pro_a7iv_commit_v1.so       16768 B  sha256=7cdb665f0787eeb4b26f334289d85dcc84ca7665ccb3dff60015122b03a8a6f9
+  libJit_level16_hdmi32_a7iv_v1.so                  17504 B  sha256=06454de36cb3ce434f1c4c86fdd2166f3b9498953cf97b159d0cf4f91ca6363c
+  libJit_level17_hdmi32_a7iv_v1.so                  17728 B  sha256=0c0ad37c4030c7319a8afa410bc923006abb1c0e7f68f1a36756a970b4a21bbd
+  libJit_level16_hdmi32_pro_a7iv_cave_v1.so         18544 B  sha256=a0ebf7afa6c65c71e736641a6c62f316b6a02ebb199141bff21a94657e90d5c3
+  libJit_level17_hdmi32_pro_a7iv_cave_v1.so         18192 B  sha256=7b7b3c3c38b996eef34725ae7450b8368875edf6751a1898851f9c02abe34e05
+  libJit_level16_hdmi32_pro_a7iv_commit_v1.so       17744 B  sha256=a3f93940e825a891f24b31698523b4940ae45a22f089d2abdee052ac2ff15206
+  libJit_level17_hdmi32_pro_a7iv_commit_v1.so       17696 B  sha256=2dd33c90800e33261eee9c94260f81ce85b1b7a96f2cb1e6c831939676ca86bd
 
 Total: 14 checks passed, 0 failed.

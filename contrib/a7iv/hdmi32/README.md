@@ -10,16 +10,17 @@ Reference ports: `fx3#32`, `a7siii#25`, `zve1#53`.
 
 In stock A7 IV 6.02 `cpapp-b.bin`, `picture_ratio` (`0x1e4da0`) stretches a 3:2 live-view image horizontally to fill a 16:9 HDMI monitor (`fit=0`) and the OSD/chunk `0x17` paths (`VDF_set_layout` @ `0x1e4e90` and `VDF_chunk17_layout` @ `0x628004`) draw 16:9 rectangles whenever `HDMI Info. Display = On` introduces display margins.
 
-1. **`hdmi32_a7iv_v1`** (5 aligned 32-bit words, 20 bytes at `0x1e4e04..0x1e4e18` inside `picture_ratio`):
+1. **`hdmi32_a7iv_v1`** (5 unique aligned 32-bit words / 20 bytes at `0x1e4e04..0x1e4e18` inside `picture_ratio`, written via 6 `WORDS_ORDERED` two-phase writes around `0x1e4e0c`):
+   - Phase 1 installs `lsrs r0, r1, #0x10; b #0x1e4e4c` (`080c1de0`) at `0x1e4e0c` (clean full-frame `(0, 0, w, h)` path), isolating `0x1e4e04`, `0x1e4e08`, `0x1e4e14`, `0x1e4e10` while they are written (preventing any torn `strh.w` or uninitialized `rect`), then Phase 2 commits `cmp r2, #2; bne #0x1e4e04` (`022af9d1`) at `0x1e4e0c` last.
    - When `panel_type == 2` (16:9 HDMI) and `fit == 0` (fill), sets `lr = 2, r0 = 3` and branches to `0x1e4de6` to compute a centered 3:2 pillarboxed rectangle (`(150, 0, 1620, 1080)` on 1920x1080; `(300, 0, 3240, 2160)` on 3840x2160).
    - Rear 3:2 LCD (`panel_type == 1`), 4:3 EVF (`panel_type == 0`), and `fit != 0` pass through untouched.
    - Pure 16-bit Thumb instructions (zero 32-bit instructions, zero straddling across 4-byte word boundaries), bracketed by 16-byte guards at `0x1e4df4` and `0x1e4e18`.
-   - Sets sentinel byte `*(u8 *)0x1e4e0c = 0x02` (`cmp r2, #2`, stock `0x00` `movs r0, #0`).
+   - Sets sentinel byte `*(u8 *)0x1e4e0c = 0x02` (`cmp r2, #2`, stock `0x00` `movs r0, #0`) only in Phase 2 (`0x08` in Phase 1).
    - Note: A7 IV 6.02 `cpapp-b.bin` has no stock `SetDeSqueeze` / `hdmi_desqueeze_ratio` feature (0 string hits for `SetDeSqueeze` / `DeSqueeze`), so unlike ZV-E1 / A7S III / FX3 no `1.3x` / `2.0x` / `4:3 crop` sites exist or are needed.
 
-2. **`hdmi32_pro_a7iv_v1`** (atomic 2-step: `hdmi32_pro_a7iv_cave_v1` + `hdmi32_pro_a7iv_commit_v1`):
+2. **`hdmi32_pro_a7iv_v1`** (atomic 2-step: `hdmi32_pro_a7iv_cave_v1` + `hdmi32_pro_a7iv_commit_v1`, both `WORDS_ORDERED 1`):
    - **Step 1 (`hdmi32_pro_a7iv_cave_v1`):** writes 48 Thumb-2 words (192 bytes) into the dead-zero executable `.text` tail `0x00b10e60..0x00b10f20` (bracketed by 16-byte guards `0x00b10e4c` and `0x00b10f20`, completely disjoint from `ddxbase_a7iv_v1` at `0x00b10f30..0x00b10fec`), completely unreachable until step 2 commits.
-   - **Step 2 (`hdmi32_pro_a7iv_commit_v1`):** commits 3 aligned 4-byte `bl` hook words:
+   - **Step 2 (`hdmi32_pro_a7iv_commit_v1`):** commits 3 aligned 4-byte `bl` hook words (`0x001e4fac`, `0x00628070`, `0x0062818c` — with `WORDS_ORDERED 1` ensuring putback unhooks `0x0062818c` before `0x00628070`):
      - `0x001e4fac` (`VDF_set_layout` OSD-margin path): calls `get_panel_type(sb, sl)` (`0x006279c0`); if `panel_type == 2` and `maybe_pillarbox_3x2` triggers (`*(u8 *)0x1e4e0c == 2` OR active drive mode `*(u32 *)0x012b9ce0 -> +0x530 & 0x1fff` in `{0x08c0, 0x0880}`), pillarboxes `[sp, #0x28]` to 3:2.
      - `0x00628070` (`VDF_chunk17_layout`): saves `get_panel_type` return value into unused 4-byte stack padding slot `[sp, #0x28]` (from `sub sp, #0x2c`).
      - `0x0062818c` (`VDF_chunk17_layout`): when `[sp, #0x28] == 2` and `maybe_pillarbox_3x2` triggers, pillarboxes `[sp, #0x20]` to 3:2 before `vtable + 0x404`.

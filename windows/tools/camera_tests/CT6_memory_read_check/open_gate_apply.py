@@ -265,17 +265,17 @@ IBIS_ROLL_LOCK_NOTES = [
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
 ]
-HDMI32_STEP = (16, "hdmi32_a7iv_v1", "bf976891ab1b63ef268be00c3a326b4e623e1bf1ba4505fdbb09dbe4d5143d3d", "level1617",
+HDMI32_STEP = (16, "hdmi32_a7iv_v1", "06454de36cb3ce434f1c4c86fdd2166f3b9498953cf97b159d0cf4f91ca6363c", "level1617",
                "clean 3:2 pillarboxed HDMI output in picture_ratio (1620x1080 / 3240x2160; LCD/EVF untouched)")
-HDMI32_PRO_CAVE = (16, "hdmi32_pro_a7iv_cave_v1", "7b5c51ec64b287d888dcf59de24f36ac50065cb9b8684399edd6b7d9255bd3b1", "level1617",
+HDMI32_PRO_CAVE = (16, "hdmi32_pro_a7iv_cave_v1", "a0ebf7afa6c65c71e736641a6c62f316b6a02ebb199141bff21a94657e90d5c3", "level1617",
                    "HDMI OSD 3:2 step 1 (48 Thumb-2 cave words in executable .text tail 0xb10e60..0xb10f20)")
-HDMI32_PRO_COMMIT = (16, "hdmi32_pro_a7iv_commit_v1", "ab4eef14583c31d37c5d4414d28c9d5d1f254202e733332a098b6e718f2eca4b", "level1617",
+HDMI32_PRO_COMMIT = (16, "hdmi32_pro_a7iv_commit_v1", "a3f93940e825a891f24b31698523b4940ae45a22f089d2abdee052ac2ff15206", "level1617",
                      "HDMI OSD 3:2 step 2 (3 atomic hook commit words: 0x1e4fac, 0x628070, 0x62818c)")
-HDMI32_STEP_PB = (17, "hdmi32_a7iv_v1", "a53cb659d313f9eb15962c77b5eca2bba7b757fd2309132da4878d6d70daf167", "level1617",
+HDMI32_STEP_PB = (17, "hdmi32_a7iv_v1", "0c0ad37c4030c7319a8afa410bc923006abb1c0e7f68f1a36756a970b4a21bbd", "level1617",
                   "put back picture_ratio 3:2 HDMI words to stock")
-HDMI32_PRO_CAVE_PB = (17, "hdmi32_pro_a7iv_cave_v1", "c18102787719d6fc1d4f8fd95773699c9b3967f77239ae235a9aede0bfefd1f9", "level1617",
+HDMI32_PRO_CAVE_PB = (17, "hdmi32_pro_a7iv_cave_v1", "7b7b3c3c38b996eef34725ae7450b8368875edf6751a1898851f9c02abe34e05", "level1617",
                       "put back HDMI OSD 3:2 cave (zero 48 words at 0xb10e60..0xb10f20)")
-HDMI32_PRO_COMMIT_PB = (17, "hdmi32_pro_a7iv_commit_v1", "7cdb665f0787eeb4b26f334289d85dcc84ca7665ccb3dff60015122b03a8a6f9", "level1617",
+HDMI32_PRO_COMMIT_PB = (17, "hdmi32_pro_a7iv_commit_v1", "2dd33c90800e33261eee9c94260f81ce85b1b7a96f2cb1e6c831939676ca86bd", "level1617",
                         "put back HDMI OSD 3:2 hooks first (restore 0x1e4fac, 0x628070, 0x62818c)")
 HDMI32_NOTES = [
     "HDMI 3:2 monitoring (hdmi32_a7iv_v1 + hdmi32_pro_a7iv_v1): clean 3:2 pillarboxed HDMI output (1620x1080 / 3240x2160)",
