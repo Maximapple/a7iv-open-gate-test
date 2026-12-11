@@ -35,6 +35,16 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --awb                     append FX2 AWB Priority tuning (awb_fx2_a7iv_v1, level 16: White +97, Ambience -1; OFFLINE-EMULATED ONLY)
+    --awb-only                apply only awb_fx2_a7iv_v1 (level 16; standalone or on top of open-gate state)
+    --awb-putback             put back awb_fx2_a7iv_v1 (level 17; restores 3 cpapp-b.bin AWB DMA words in reverse order)
+    --lens-af-bypass          append Erlla Method 05 non-Sony lens AF capability bypass (lens_af_bypass_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
+    --lens-af-bypass-only     apply only lens_af_bypass_a7iv_v1 (level 16; standalone or on top of open-gate state)
+    --lens-af-bypass-putback  put back lens_af_bypass_a7iv_v1 (level 17; restores 1 cpapp-b.bin DMA word)
+    --nr-menu                 append v2 async in-camera Noise Reduction Custom Key menu + 2560p PB classifiers (nrmenu_a7iv_v1, level 37; OFFLINE-EMULATED ONLY)
+    --nr-menu-check           read-only site/pointer/tree check for nrmenu_a7iv_v1 (level 36)
+    --nr-menu-only            apply only nrmenu_a7iv_v1 (level 37; standalone or on top of open-gate state)
+    --nr-menu-putback         put back nrmenu_a7iv_v1 (level 38; removes Custom Key entry and restores 2560p PB classifiers)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -260,6 +270,42 @@ IBIS_ROLL_LOCK_PB = (17, "ibisroll_a7iv_v1", "d6e59310e887056958bb327164541fb1a6
 IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
     "100% volatile RAM-only; a cold boot restores stock.",
+    "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# FX2-style AWB Priority tuning (contrib/a7iv/awb_fx2): White +97, Ambience -1 in cpapp-b.bin (3 DMA words).
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+AWB_FX2 = (16, "awb_fx2_a7iv_v1", "d4c64794a41ba3c9d4a07246b6539b0ba146f4a0561283acb4b4df5217c02b2a", "level1617",
+           "apply awb_fx2_a7iv_v1 (FX2 AWB Priority tuning: White +97, Ambience -1; 3 cpapp-b.bin DMA words; offline-emulated only)")
+AWB_FX2_PB = (17, "awb_fx2_a7iv_v1", "01c0f0e5e5e031439b8b0c30cefdaf906be739c5fdc80ebe81fafdb3acefd72a", "level1617",
+              "put back awb_fx2_a7iv_v1 (restore 3 cpapp-b.bin AWB Priority DMA words in reverse order)")
+AWB_FX2_NOTES = [
+    "FX2 AWB Priority tuning (awb_fx2_a7iv_v1): rewrites AWB Priority White (+97) and Ambience (-1) consumers in cpapp-b.bin (Standard 0 unchanged).",
+    "100% volatile RAM-only; a cold boot restores stock.",
+    "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# Erlla Method 05 non-Sony lens AF capability bypass (contrib/a7iv/lens_af_bypass): 1 DMA word at 0x997618 in cpapp-b.bin.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+LENS_AF_BYPASS = (16, "lens_af_bypass_a7iv_v1", "cfdaaa7f1cdf3cb925e27604185a93f586a2e2ff8eab67188584e901a196f645", "level1617",
+                  "apply lens_af_bypass_a7iv_v1 (Erlla Method 05 non-Sony lens AF capability bypass: 1 cpapp-b.bin DMA word at 0x997618; offline-emulated only)")
+LENS_AF_BYPASS_PB = (17, "lens_af_bypass_a7iv_v1", "afd3b54c405ae5e741926fc48a5915e3c394175fb3ca3677d3803cdb15df14f8", "level1617",
+                     "put back lens_af_bypass_a7iv_v1 (restore 1 cpapp-b.bin DMA word at 0x997618)")
+LENS_AF_BYPASS_NOTES = [
+    "Non-Sony lens AF bypass (lens_af_bypass_a7iv_v1): patches cpapp-b.bin getter 0x997618 (movs r0, #0; bx lr) so ((lens_id >> 14) > 2) non-Sony lenses are not filtered.",
+    "100% volatile RAM-only; a cold boot restores stock.",
+    "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# v2 async in-camera Noise Reduction Custom Key menu + 2560p PB classifiers (contrib/a7iv/nrmenu): level 36/37/38.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+NRMENU_CHECK = (36, "nrmenu_a7iv_v1", "450590a4d0538df224f7b674872c02136bab888c03acdd4a9b5bb44ee7e681d9", "level3638",
+                "check nrmenu_a7iv_v1 (read-only site, pointer, and Custom Key tree check; offline-emulated only)")
+NRMENU = (37, "nrmenu_a7iv_v1", "c17d0c66e64cb1432188097c2c653926475b78d242dfff9dde82aa3cef040db0", "level3638",
+          "apply nrmenu_a7iv_v1 (v2 async NR Custom Key menu in Setup > Custom Key Tab 7 group[7] slot 3 + 2560p PB classifiers; offline-emulated only)")
+NRMENU_PB = (38, "nrmenu_a7iv_v1", "41d49d14a7ecd66ce91492bc069eec1f082d7e9a174ced5fd81682efe71e29ab", "level3638",
+             "put back nrmenu_a7iv_v1 (remove NR Custom Key menu and restore 2560p PB classifiers)")
+NRMENU_NOTES = [
+    "NR Menu (nrmenu_a7iv_v1, v2 async): adds an in-camera 'NR' item (Stock / NRV / NRV+NRS / NRV+LIM / Full OFF) under MENU > Setup > Custom Key (Tab 7 group[7] slot 3) + 2560p PB classifiers.",
+    "Safe read-only getters (d->active cached, zero DMA/DMM in nr_avail/nr_get); 5-state coprocessor NR writes occur only when committing a choice while not shooting.",
+    "100% volatile RAM-only; a cold boot (battery out for 10 seconds) restores stock (set the Custom Key back first if desired).",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
@@ -863,6 +909,126 @@ def ibisroll_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def _cpapp_dma_standalone(step_apply, step_pb, notes, title_apply, title_pb, done_apply, done_pb, putback, argv):
+    """Standalone apply or level-17 putback for a single cpapp-b.bin DMA helper step."""
+    replug = "--replug" in argv
+    steps = [step_pb if putback else step_apply]
+    if "--selftest" in argv:
+        return offline("--selftest", steps, one=not replug)
+    if "--dry-run" in argv:
+        return offline("--dry-run", steps, one=not replug)
+    say(title_pb if putback else title_apply)
+    say("-" * 78)
+    say()
+    say("This writes TEMPORARY bytes into coprocessor RAM via DMA (not firmware, not settings).")
+    say("A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in notes:
+        say("  - " + line)
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            if got:
+                clear = got
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s" % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+    say()
+    say("=" * 78)
+    say(done_pb if putback else done_apply)
+    say("=" * 78)
+    say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
+def awb_standalone(putback, argv):
+    """Standalone apply (--awb-only) or putback (--awb-putback) of awb_fx2_a7iv_v1."""
+    return _cpapp_dma_standalone(
+        AWB_FX2, AWB_FX2_PB, AWB_FX2_NOTES,
+        "Sony A7 IV (firmware %s) — FX2 AWB Priority tuning (offline-emulated)" % FIRMWARE,
+        "Sony A7 IV (firmware %s) — put back FX2 AWB Priority tuning" % FIRMWARE,
+        "DONE: FX2 AWB Priority tuning APPLIED (RAM only).",
+        "DONE: FX2 AWB Priority tuning PUT BACK.",
+        putback, argv,
+    )
+
+
+def lens_af_bypass_standalone(putback, argv):
+    """Standalone apply (--lens-af-bypass-only) or putback (--lens-af-bypass-putback) of lens_af_bypass_a7iv_v1."""
+    return _cpapp_dma_standalone(
+        LENS_AF_BYPASS, LENS_AF_BYPASS_PB, LENS_AF_BYPASS_NOTES,
+        "Sony A7 IV (firmware %s) — Erlla Method 05 non-Sony lens AF bypass (offline-emulated)" % FIRMWARE,
+        "Sony A7 IV (firmware %s) — put back non-Sony lens AF bypass" % FIRMWARE,
+        "DONE: Non-Sony lens AF bypass APPLIED (RAM only).",
+        "DONE: Non-Sony lens AF bypass PUT BACK.",
+        putback, argv,
+    )
+
+
+def nrmenu_standalone(mode, argv):
+    """Standalone check (--nr-menu-check), apply (--nr-menu-only), or putback (--nr-menu-putback) of nrmenu_a7iv_v1."""
+    step = {"check": NRMENU_CHECK, "apply": NRMENU, "putback": NRMENU_PB}[mode]
+    steps = [step]
+    if "--dry-run" in argv or "--selftest" in argv:
+        return offline("--dry-run" if "--dry-run" in argv else "--selftest", steps, one=True)
+    title = {
+        "check": "Check NR Menu (nrmenu_a7iv_v1, read-only) on the Sony A7 IV",
+        "apply": "NR Menu v2 async on a custom key (nrmenu_a7iv_v1) for the Sony A7 IV (offline-emulated)",
+        "putback": "Put back NR Menu (nrmenu_a7iv_v1) on the Sony A7 IV",
+    }[mode]
+    say(title)
+    say("-" * 78)
+    say()
+    if mode == "check":
+        say("This only reads appFw.so sites, pointers, and the Custom Key tree in main-processor memory.")
+    else:
+        say("This writes TEMPORARY bytes into the camera's main-processor memory, in one step. Nothing is written to flash.")
+        say("A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in ([] if mode != "apply" else NRMENU_NOTES):
+        say("  - " + line)
+    if mode == "putback":
+        say("  - Before putting back, set the custom key back to another function if desired.")
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if mode != "check" and input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    one_session_apply(steps, shown, "ALL", last_result_sha())
+    say()
+    say("=" * 78)
+    say({
+        "check": "DONE: NR Menu read-only check finished.",
+        "apply": "DONE: NR Menu step APPLIED (RAM only).",
+        "putback": "DONE: NR Menu step PUT BACK.",
+    }[mode])
+    say("=" * 78)
+    if mode != "check":
+        say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
@@ -871,6 +1037,19 @@ def main():
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
         return ibisroll_standalone("--ibis-roll-lock-putback" in sys.argv[1:], sys.argv[1:])
+    if "--awb-only" in sys.argv[1:] or "--awb-putback" in sys.argv[1:]:
+        if "--awb-only" in sys.argv[1:] and "--awb-putback" in sys.argv[1:]:
+            raise SystemExit("--awb-only and --awb-putback do not go together. Nothing was sent.")
+        return awb_standalone("--awb-putback" in sys.argv[1:], sys.argv[1:])
+    if "--lens-af-bypass-only" in sys.argv[1:] or "--lens-af-bypass-putback" in sys.argv[1:]:
+        if "--lens-af-bypass-only" in sys.argv[1:] and "--lens-af-bypass-putback" in sys.argv[1:]:
+            raise SystemExit("--lens-af-bypass-only and --lens-af-bypass-putback do not go together. Nothing was sent.")
+        return lens_af_bypass_standalone("--lens-af-bypass-putback" in sys.argv[1:], sys.argv[1:])
+    nr_menu_modes = [m for f, m in (("--nr-menu-check", "check"), ("--nr-menu-only", "apply"), ("--nr-menu-putback", "putback")) if f in sys.argv[1:]]
+    if len(nr_menu_modes) > 1:
+        raise SystemExit("--nr-menu-check, --nr-menu-only and --nr-menu-putback do not go together. Nothing was sent.")
+    if nr_menu_modes:
+        return nrmenu_standalone(nr_menu_modes[0], sys.argv[1:])
     if "--ddx-fix-only" in sys.argv[1:] or "--ddx-fix-putback" in sys.argv[1:]:
         if "--ddx-fix-only" in sys.argv[1:] and "--ddx-fix-putback" in sys.argv[1:]:
             raise SystemExit("--ddx-fix-only and --ddx-fix-putback do not go together. Nothing was sent.")
@@ -932,6 +1111,9 @@ def main():
     ap.add_argument("--big6", action="store_true", help="one more step at the end: Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (big6_v1; ran on an A7 IV: works)")
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--awb", action="store_true", help="append FX2 AWB Priority tuning (awb_fx2_a7iv_v1, level 16: White +97, Ambience -1; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--lens-af-bypass", action="store_true", help="append Erlla Method 05 non-Sony lens AF capability bypass (lens_af_bypass_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--nr-menu", action="store_true", help="append v2 async NR Custom Key menu + 2560p PB classifiers (nrmenu_a7iv_v1, level 37; OFFLINE-EMULATED ONLY)")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
@@ -1057,9 +1239,12 @@ def main():
         ddx_extra = [DDX_CAVE, DDX_COMMIT] if ddx_fix else []
         dsq_extra = [DSQ_MENU] if args.dsq_menu else []
         ibis_extra = [IBIS_ROLL_LOCK] if args.ibis_roll_lock else []
+        awb_extra = [AWB_FX2] if args.awb else []
+        lens_extra = [LENS_AF_BYPASS] if args.lens_af_bypass else []
+        nrmenu_extra = [NRMENU] if args.nr_menu else []
         big6_extra = [BIG6] if args.big6 else []                                    # last, as in the real run
         return offline("--dry-run" if args.dry_run else "--selftest",
-                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + big6_extra,
+                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + awb_extra + lens_extra + nrmenu_extra + big6_extra,
                        one=not args.replug)
 
     say(st["title"])
@@ -1080,6 +1265,15 @@ def main():
     if args.ibis_roll_lock:
         tail.append(IBIS_ROLL_LOCK)
         st = dict(st, notes=st["notes"] + IBIS_ROLL_LOCK_NOTES)
+    if args.awb:
+        tail.append(AWB_FX2)
+        st = dict(st, notes=st["notes"] + AWB_FX2_NOTES)
+    if args.lens_af_bypass:
+        tail.append(LENS_AF_BYPASS)
+        st = dict(st, notes=st["notes"] + LENS_AF_BYPASS_NOTES)
+    if args.nr_menu:
+        tail.append(NRMENU)
+        st = dict(st, notes=st["notes"] + NRMENU_NOTES)
     if args.big6:
         tail.append(BIG6)                                                           # last: nothing depends on it
     if st.get("ntsc_only") and family != "NTSC":

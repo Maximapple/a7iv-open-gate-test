@@ -151,6 +151,55 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "FX2 AWB Priority tuning (RAM-only)",
+   "args": [
+    "--awb-only"
+   ],
+   "text": "Standalone RAM-only cpapp-b.bin patch (awb_fx2_a7iv_v1, level 16): replaces AWB Priority White (+97) and Ambience (-1) consumer reads (Standard 0 unchanged). OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Put back FX2 AWB Priority tuning",
+   "args": [
+    "--awb-putback"
+   ],
+   "text": "Put back awb_fx2_a7iv_v1 (level 17): restores 3 cpapp-b.bin AWB DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "Non-Sony lens AF capability bypass (RAM-only)",
+   "args": [
+    "--lens-af-bypass-only"
+   ],
+   "text": "Standalone RAM-only cpapp-b.bin patch (lens_af_bypass_a7iv_v1, level 16): bypasses Erlla Method 05 non-Sony lens AF capability filtering ((lens_id >> 14) > 2) at 0x997618. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Put back non-Sony lens AF bypass",
+   "args": [
+    "--lens-af-bypass-putback"
+   ],
+   "text": "Put back lens_af_bypass_a7iv_v1 (level 17): restores 1 cpapp-b.bin DMA word at 0x997618. A cold boot does the same."
+  },
+  {
+   "name": "Check NR Custom Key menu (read-only)",
+   "args": [
+    "--nr-menu-check"
+   ],
+   "text": "Read-only check (nrmenu_a7iv_v1, level 36): verifies appFw.so sites, pointers, and Setup > Custom Key Tab 7 group[7] slot 3 on the camera without writing."
+  },
+  {
+   "name": "NR Custom Key menu (v2 async, RAM-only)",
+   "args": [
+    "--nr-menu-only"
+   ],
+   "text": "Standalone RAM-only appFw.so step (nrmenu_a7iv_v1, level 37): adds in-camera 'NR' custom key menu (Stock / NRV / NRV+NRS / NRV+LIM / Full OFF) under MENU > Setup > Custom Key (Tab 7 group[7] slot 3) + 2560p PB classifiers. v2 async: zero DMA/DMM in getters. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Put back NR Custom Key menu",
+   "args": [
+    "--nr-menu-putback"
+   ],
+   "text": "Put back nrmenu_a7iv_v1 (level 38): removes the NR item from Setup > Custom Key and restores 2560p playback classifiers. A cold boot does the same."
   }
  ],
  "choices": [
@@ -289,6 +338,30 @@
    "text": "One RAM-only step in cpapp-b.bin (ibisroll_a7iv_v1, level 16): disables Roll IBIS while preserving Pitch/Yaw/X/Y for anamorphic desqueeze. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   },
   {
+   "name": "FX2 AWB Priority tuning",
+   "args": [
+    "--awb"
+   ],
+   "default": false,
+   "text": "One RAM-only step in cpapp-b.bin (awb_fx2_a7iv_v1, level 16): sets AWB Priority White (+97) and Ambience (-1). OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Non-Sony lens AF capability bypass",
+   "args": [
+    "--lens-af-bypass"
+   ],
+   "default": false,
+   "text": "One RAM-only step in cpapp-b.bin (lens_af_bypass_a7iv_v1, level 16): bypasses Erlla Method 05 non-Sony lens AF filtering at 0x997618. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "NR Custom Key menu (v2 async)",
+   "args": [
+    "--nr-menu"
+   ],
+   "default": false,
+   "text": "One RAM-only step in appFw.so (nrmenu_a7iv_v1, level 37): adds in-camera 'NR' Custom Key menu (Tab 7 group[7] slot 3) + 2560p PB classifiers. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
    "name": "Replug between steps",
    "args": [
     "--replug"
@@ -307,6 +380,9 @@
   "--no-ddx-fix",
   "--big6",
   "--ibis-roll-lock",
+  "--awb",
+  "--lens-af-bypass",
+  "--nr-menu",
   "--no-cycle",
   "--no-lcd32",
   "--old-lcd",

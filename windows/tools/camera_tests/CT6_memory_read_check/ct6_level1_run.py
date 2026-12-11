@@ -688,7 +688,10 @@ DESIGN_LIBS["big6_v1"] = {36: ("libJit_level36_big6_v1.so", "b0d49c1dfa334db899f
                           38: ("libJit_level38_big6_v1.so", "7d08857346d214de656b9bb4389ddf09bb158e43121bcb46dac41648ef4491c8")}
 # The build id each level 36/37/38 library of a design prints after its first line (designs from 2026-12-05 on). A library that ran and printed
 # another id, or none, is not the one this runner pins: its result is reported as a problem.
-DESIGN_BUILD = {"big6_v1": "bcbdef84076e24a286b90a3b19d6a50a"}
+DESIGN_BUILD = {
+    "big6_v1": "bcbdef84076e24a286b90a3b19d6a50a",
+    "nrmenu_a7iv_v1": "365ae9d497086092647c0d6948b7b592",
+}
 # ddxbase_a7iv_v1 (Issue #18, contrib/a7iv/ddxbase): open-gate dead/hot-pixel fix in cpapp-b.bin RAM.
 # Atomic 2-step build: step 1 writes 39 Thumb-2 cave words into dead-zero .text tail 0xb10f40..0xb10fdc (ddxbase_a7iv_cave_v1);
 # step 2 writes 1 single 4-byte-aligned commit word at 0x7d9ea4 -> b.w 0xb10f40 (ddxbase_a7iv_commit_v1) so open-gate
@@ -708,6 +711,25 @@ DESIGN_LIBS["ddxbase_a7iv_commit_v1"] = {
 DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
+}
+# awb_fx2_a7iv_v1 (contrib/a7iv/awb_fx2): FX2-style AWB Priority tuning (White +97, Ambience -1) in cpapp-b.bin.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+DESIGN_LIBS["awb_fx2_a7iv_v1"] = {
+    16: ("libJit_level16_awb_fx2_a7iv_v1.so", "d4c64794a41ba3c9d4a07246b6539b0ba146f4a0561283acb4b4df5217c02b2a"),
+    17: ("libJit_level17_awb_fx2_a7iv_v1.so", "01c0f0e5e5e031439b8b0c30cefdaf906be739c5fdc80ebe81fafdb3acefd72a"),
+}
+# lens_af_bypass_a7iv_v1 (contrib/a7iv/lens_af_bypass): Erlla Method 05 non-Sony lens AF capability filter bypass in cpapp-b.bin.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+DESIGN_LIBS["lens_af_bypass_a7iv_v1"] = {
+    16: ("libJit_level16_lens_af_bypass_a7iv_v1.so", "cfdaaa7f1cdf3cb925e27604185a93f586a2e2ff8eab67188584e901a196f645"),
+    17: ("libJit_level17_lens_af_bypass_a7iv_v1.so", "afd3b54c405ae5e741926fc48a5915e3c394175fb3ca3677d3803cdb15df14f8"),
+}
+# nrmenu_a7iv_v1 (contrib/a7iv/nrmenu): v2 async in-camera NR Menu Custom Key (Custom Key Tab 7 group[7] slot 3) + 2560p PB classifiers.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+DESIGN_LIBS["nrmenu_a7iv_v1"] = {
+    36: ("libJit_level36_nrmenu_a7iv_v1.so", "450590a4d0538df224f7b674872c02136bab888c03acdd4a9b5bb44ee7e681d9"),
+    37: ("libJit_level37_nrmenu_a7iv_v1.so", "c17d0c66e64cb1432188097c2c653926475b78d242dfff9dde82aa3cef040db0"),
+    38: ("libJit_level38_nrmenu_a7iv_v1.so", "41d49d14a7ecd66ce91492bc069eec1f082d7e9a174ced5fd81682efe71e29ab"),
 }
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]

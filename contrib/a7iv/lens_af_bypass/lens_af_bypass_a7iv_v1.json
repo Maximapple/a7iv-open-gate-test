@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "design": "lens_af_bypass_a7iv_v1",
+ "build": "a7iv_602",
+ "camera": "ILCE-7M4 (A7 IV), firmware 6.02",
+ "title": "Erlla Method 05 lens AF bypass (cpapp-b.bin single getter word 0x997618 -> return 0; volatile DMA RAM only)",
+ "kind": "ram_words",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "artifact": "cpapp-b.bin, RAM only (load base 0x108000)",
+ "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
+ "persistent_writes": false,
+ "cave_bytes": 0,
+ "apply_order": [
+  "0x997618"
+ ],
+ "putback_order": [
+  "0x997618"
+ ],
+ "sites": [
+  {
+   "ram_address": "0x997618",
+   "file_off": "0x88f618",
+   "len": 4,
+   "old": "43f27470",
+   "new": "00207047",
+   "note": "Erlla Method 05 filter getter 0x997618: movw r0, #0x3774 -> movs r0, #0; bx lr"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x997608",
+   "file_off": "0x88f608",
+   "len": 16,
+   "bytes": "022a88bf0123184000e0012008707047",
+   "note": "Erlla Method 05 filter setter tail ((lens_id >> 14) > 2) immediately before 0x997618 (cl_off=8..23)"
+  },
+  {
+   "ram_address": "0x99761c",
+   "file_off": "0x88f61c",
+   "len": 16,
+   "bytes": "c0f24f1000787047014611f8012f4b78",
+   "note": "Erlla Method 05 getter tail + 0x997624 filter prologue immediately after 0x997618 (cl_off=28..43)"
+  }
+ ],
+ "summary": {
+  "sites": 1,
+  "bytes": 4,
+  "classifier": "0x9975d6 ((lens_id >> 14) > 2 && (lens_id & 0xfff) != 0xfff -> 0x14f3774)",
+  "getter": "0x997618 (patched to movs r0, #0; bx lr)",
+  "info7": "0x3b3c88 (calls 0x9975d6 -> 0x997618 -> 0x997624 filter)"
+ }
+}
