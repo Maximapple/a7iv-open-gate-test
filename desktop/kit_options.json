@@ -151,6 +151,20 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "Cine EI / Base ISO 800-2500 (RAM-only)",
+   "args": [
+    "--cineei-only"
+   ],
+   "text": "Standalone 3-step RAM-only Cine EI bundle (bkclamp3_a7iv_v1 + ceiiso_a7iv_v1 + cineei2_a7iv_v1): installs Backup_write clamps FIRST, enables Sony's DOC col-18 800/2500 ISO rule, and unlocks Cine EI, Cine EI Quick, Base ISO (800/2500), and Exposure Index in Log Shooting. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Put back Cine EI",
+   "args": [
+    "--cineei-putback"
+   ],
+   "text": "Put back the Cine EI bundle in reverse order (cineei2 -> ceiiso -> bkclamp3; clamps RAM Log Shooting <= 1 & Base ISO -> 0 first). A cold boot does the same."
   }
  ],
  "choices": [
@@ -289,6 +303,14 @@
    "text": "One RAM-only step in cpapp-b.bin (ibisroll_a7iv_v1, level 16): disables Roll IBIS while preserving Pitch/Yaw/X/Y for anamorphic desqueeze. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   },
   {
+   "name": "Cine EI / Base ISO 800-2500",
+   "args": [
+    "--cineei"
+   ],
+   "default": false,
+   "text": "Three RAM-only steps in appFw.so (bkclamp3_a7iv_v1 + ceiiso_a7iv_v1 + cineei2_a7iv_v1, level 37): enables Cine EI, Cine EI Quick, Base ISO (800/2500), and Exposure Index with Backup_write safety clamps. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
    "name": "Replug between steps",
    "args": [
     "--replug"
@@ -307,6 +329,7 @@
   "--no-ddx-fix",
   "--big6",
   "--ibis-roll-lock",
+  "--cineei",
   "--no-cycle",
   "--no-lcd32",
   "--old-lcd",

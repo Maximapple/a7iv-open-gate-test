@@ -1,0 +1,1345 @@
+{
+ "design": "cineei2_a7iv_v1",
+ "build": "a7iv_602",
+ "camera": "A7 IV (ILCE-7M4), firmware 6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "title": "Cine EI / Cine EI Quick, Base ISO (800 / 2500), and Exposure Index unlock + sequence ISO & BK4 clamps (OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware)",
+ "source": "ported from cineei2_c2_v1 / cineei2_s3_v1 for A7 IV 6.02",
+ "artifact_sha256": {
+  "appFw.so": "1e1b9202eaa69198f20df03dbfdab2f103b206cc4ebcd2e7bd817e6a710018a2"
+ },
+ "cave": {
+  "va": "0x16eb3c0",
+  "size": 192
+ },
+ "undo": {
+  "va": "0x8f55000",
+  "size": 256
+ },
+ "ram_state": {
+  "log_shooting": "0x7fec770",
+  "pu_ptr": "0x7fec780",
+  "base_iso": "0x7fee3c0"
+ },
+ "hooks": [
+  "0x270aca8",
+  "0x270b944",
+  "0x3222804",
+  "0x322305c"
+ ],
+ "preds": [
+  {
+   "pid": "0x59e",
+   "va": "0x56147e0",
+   "old": "0x294ff0c",
+   "new": "0x294ff04"
+  },
+  {
+   "pid": "0x664",
+   "va": "0x5615a70",
+   "old": "0x294ff0c",
+   "new": "0x294ff04"
+  },
+  {
+   "pid": "0x665",
+   "va": "0x5615a88",
+   "old": "0x294ff0c",
+   "new": "0x294ff04"
+  },
+  {
+   "pid": "0x666",
+   "va": "0x5615aa0",
+   "old": "0x294ff0c",
+   "new": "0x294ff04"
+  },
+  {
+   "pid": "0x667",
+   "va": "0x5615ab8",
+   "old": "0x294ff0c",
+   "new": "0x294ff04"
+  },
+  {
+   "pid": "0x668",
+   "va": "0x5615ad0",
+   "old": "0x294ff0c",
+   "new": "0x294ff04"
+  }
+ ],
+ "ui_count": 62,
+ "ui_breakdown": {
+  "Log Shooting (0x59e)": 5,
+  "Base ISO (0x664)": 4,
+  "Switch EI (0x665)": 6,
+  "EI Auto (0x666)": 19,
+  "EI Low (0x667)": 14,
+  "EI High (0x668)": 14
+ },
+ "counters": [
+  {
+   "id": 2861,
+   "va": "0x7f92ddc",
+   "name": "PRM_setting_base_iso"
+  },
+  {
+   "id": 2934,
+   "va": "0x7f92f00",
+   "name": "PRM_setting_exposure_index_base_iso_auto"
+  },
+  {
+   "id": 2935,
+   "va": "0x7f92f04",
+   "name": "PRM_setting_exposure_index_base_iso_low"
+  },
+  {
+   "id": 2936,
+   "va": "0x7f92f08",
+   "name": "PRM_setting_exposure_index_base_iso_high"
+  },
+  {
+   "id": 2937,
+   "va": "0x7f92f0c",
+   "name": "PRM_setting_base_iso_switch_ei"
+  },
+  {
+   "id": 12002,
+   "va": "0x7f9bcb0",
+   "name": "VAL_setting_log_shooting_LOG_SHOOTING_CINE_EI_QUICK"
+  },
+  {
+   "id": 12003,
+   "va": "0x7f9bcb4",
+   "name": "VAL_setting_log_shooting_LOG_SHOOTING_CINE_EI"
+  },
+  {
+   "id": 23617,
+   "va": "0x7fa722c",
+   "name": "VAL_setting_base_iso_BASE_ISO_LOW"
+  },
+  {
+   "id": 23618,
+   "va": "0x7fa7230",
+   "name": "VAL_setting_base_iso_BASE_ISO_HIGH"
+  },
+  {
+   "id": 24040,
+   "va": "0x7fa78c8",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_160_EI"
+  },
+  {
+   "id": 24041,
+   "va": "0x7fa78cc",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_200_EI"
+  },
+  {
+   "id": 24042,
+   "va": "0x7fa78d0",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_250_EI"
+  },
+  {
+   "id": 24043,
+   "va": "0x7fa78d4",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_320_EI"
+  },
+  {
+   "id": 24044,
+   "va": "0x7fa78d8",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_400_EI"
+  },
+  {
+   "id": 24045,
+   "va": "0x7fa78dc",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_500_EI"
+  },
+  {
+   "id": 24046,
+   "va": "0x7fa78e0",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_640_EI"
+  },
+  {
+   "id": 24047,
+   "va": "0x7fa78e4",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_800_EI"
+  },
+  {
+   "id": 24048,
+   "va": "0x7fa78e8",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_1000_EI"
+  },
+  {
+   "id": 24049,
+   "va": "0x7fa78ec",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_1250_EI"
+  },
+  {
+   "id": 24050,
+   "va": "0x7fa78f0",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_1600_EI"
+  },
+  {
+   "id": 24051,
+   "va": "0x7fa78f4",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_2000_EI"
+  },
+  {
+   "id": 24052,
+   "va": "0x7fa78f8",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_2500_EI"
+  },
+  {
+   "id": 24053,
+   "va": "0x7fa78fc",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_3200_EI"
+  },
+  {
+   "id": 24054,
+   "va": "0x7fa7900",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_4000_EI"
+  },
+  {
+   "id": 24055,
+   "va": "0x7fa7904",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_5000_EI"
+  },
+  {
+   "id": 24056,
+   "va": "0x7fa7908",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_6400_EI"
+  },
+  {
+   "id": 24057,
+   "va": "0x7fa790c",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_8000_EI"
+  },
+  {
+   "id": 24058,
+   "va": "0x7fa7910",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_10000_EI"
+  },
+  {
+   "id": 24059,
+   "va": "0x7fa7914",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_12800_EI"
+  },
+  {
+   "id": 24060,
+   "va": "0x7fa7918",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_16000_EI"
+  },
+  {
+   "id": 24061,
+   "va": "0x7fa791c",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_20000_EI"
+  },
+  {
+   "id": 24062,
+   "va": "0x7fa7920",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_25600_EI"
+  },
+  {
+   "id": 24063,
+   "va": "0x7fa7924",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_32000_EI"
+  },
+  {
+   "id": 24064,
+   "va": "0x7fa7928",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_40000_EI"
+  },
+  {
+   "id": 24065,
+   "va": "0x7fa792c",
+   "name": "VAL_setting_exposure_index_base_iso_auto_EXPOSURE_INDEX_BASE_ISO_51200_EI"
+  },
+  {
+   "id": 24067,
+   "va": "0x7fa7934",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_160_EI"
+  },
+  {
+   "id": 24068,
+   "va": "0x7fa7938",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_200_EI"
+  },
+  {
+   "id": 24069,
+   "va": "0x7fa793c",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_250_EI"
+  },
+  {
+   "id": 24070,
+   "va": "0x7fa7940",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_320_EI"
+  },
+  {
+   "id": 24071,
+   "va": "0x7fa7944",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_400_EI"
+  },
+  {
+   "id": 24072,
+   "va": "0x7fa7948",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_500_EI"
+  },
+  {
+   "id": 24073,
+   "va": "0x7fa794c",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_640_EI"
+  },
+  {
+   "id": 24074,
+   "va": "0x7fa7950",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_800_EI"
+  },
+  {
+   "id": 24075,
+   "va": "0x7fa7954",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_1000_EI"
+  },
+  {
+   "id": 24076,
+   "va": "0x7fa7958",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_1250_EI"
+  },
+  {
+   "id": 24077,
+   "va": "0x7fa795c",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_1600_EI"
+  },
+  {
+   "id": 24078,
+   "va": "0x7fa7960",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_2000_EI"
+  },
+  {
+   "id": 24079,
+   "va": "0x7fa7964",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_2500_EI"
+  },
+  {
+   "id": 24080,
+   "va": "0x7fa7968",
+   "name": "VAL_setting_exposure_index_base_iso_low_EXPOSURE_INDEX_BASE_ISO_3200_EI"
+  },
+  {
+   "id": 24082,
+   "va": "0x7fa7970",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_640_EI"
+  },
+  {
+   "id": 24083,
+   "va": "0x7fa7974",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_800_EI"
+  },
+  {
+   "id": 24084,
+   "va": "0x7fa7978",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_1000_EI"
+  },
+  {
+   "id": 24085,
+   "va": "0x7fa797c",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_1250_EI"
+  },
+  {
+   "id": 24086,
+   "va": "0x7fa7980",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_1600_EI"
+  },
+  {
+   "id": 24087,
+   "va": "0x7fa7984",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_2000_EI"
+  },
+  {
+   "id": 24088,
+   "va": "0x7fa7988",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_2500_EI"
+  },
+  {
+   "id": 24089,
+   "va": "0x7fa798c",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_3200_EI"
+  },
+  {
+   "id": 24090,
+   "va": "0x7fa7990",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_4000_EI"
+  },
+  {
+   "id": 24091,
+   "va": "0x7fa7994",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_5000_EI"
+  },
+  {
+   "id": 24092,
+   "va": "0x7fa7998",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_6400_EI"
+  },
+  {
+   "id": 24093,
+   "va": "0x7fa799c",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_8000_EI"
+  },
+  {
+   "id": 24094,
+   "va": "0x7fa79a0",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_10000_EI"
+  },
+  {
+   "id": 24095,
+   "va": "0x7fa79a4",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_12800_EI"
+  },
+  {
+   "id": 24096,
+   "va": "0x7fa79a8",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_16000_EI"
+  },
+  {
+   "id": 24097,
+   "va": "0x7fa79ac",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_20000_EI"
+  },
+  {
+   "id": 24098,
+   "va": "0x7fa79b0",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_25600_EI"
+  },
+  {
+   "id": 24099,
+   "va": "0x7fa79b4",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_32000_EI"
+  },
+  {
+   "id": 24100,
+   "va": "0x7fa79b8",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_40000_EI"
+  },
+  {
+   "id": 24101,
+   "va": "0x7fa79bc",
+   "name": "VAL_setting_exposure_index_base_iso_high_EXPOSURE_INDEX_BASE_ISO_51200_EI"
+  },
+  {
+   "id": 24103,
+   "va": "0x7fa79c4",
+   "name": "VAL_setting_base_iso_switch_ei_EXPOSURE_INDEX_BASE_ISO_1000_EI"
+  },
+  {
+   "id": 24104,
+   "va": "0x7fa79c8",
+   "name": "VAL_setting_base_iso_switch_ei_EXPOSURE_INDEX_BASE_ISO_1250_EI"
+  },
+  {
+   "id": 24105,
+   "va": "0x7fa79cc",
+   "name": "VAL_setting_base_iso_switch_ei_EXPOSURE_INDEX_BASE_ISO_1600_EI"
+  },
+  {
+   "id": 24106,
+   "va": "0x7fa79d0",
+   "name": "VAL_setting_base_iso_switch_ei_EXPOSURE_INDEX_BASE_ISO_2000_EI"
+  },
+  {
+   "id": 24107,
+   "va": "0x7fa79d4",
+   "name": "VAL_setting_base_iso_switch_ei_EXPOSURE_INDEX_BASE_ISO_2500_EI"
+  },
+  {
+   "id": 24108,
+   "va": "0x7fa79d8",
+   "name": "VAL_setting_base_iso_switch_ei_EXPOSURE_INDEX_BASE_ISO_3200_EI"
+  },
+  {
+   "id": 24109,
+   "va": "0x7fa79dc",
+   "name": "VAL_setting_base_iso_switch_ei_EXPOSURE_INDEX_BASE_ISO_4000_EI"
+  }
+ ],
+ "cell_spans": [
+  {
+   "pid": "0x59e",
+   "va": "0x7fec78c",
+   "len": 4,
+   "bit_base": 0
+  },
+  {
+   "pid": "0x59e",
+   "va": "0x7fec790",
+   "len": 1,
+   "bit_base": 4
+  },
+  {
+   "pid": "0x664",
+   "va": "0x7fee3dd",
+   "len": 4,
+   "bit_base": 5
+  },
+  {
+   "pid": "0x665",
+   "va": "0x7fee405",
+   "len": 26,
+   "bit_base": 9
+  },
+  {
+   "pid": "0x666",
+   "va": "0x7fee43d",
+   "len": 26,
+   "bit_base": 35
+  },
+  {
+   "pid": "0x667",
+   "va": "0x7fee475",
+   "len": 26,
+   "bit_base": 61
+  },
+  {
+   "pid": "0x668",
+   "va": "0x7fee4ad",
+   "len": 26,
+   "bit_base": 87
+  }
+ ],
+ "patches": [
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb3c0",
+   "file_off": "0x16eb3c0",
+   "old": "10e184050000000001010000fa000000",
+   "new": "e903142a3f781671810000543f050071",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb3d0",
+   "file_off": "0x16eb3d0",
+   "old": "0000000000000000a820850500000000",
+   "new": "4900005429008052a92f00b9347e4014",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb3e0",
+   "file_off": "0x16eb3e0",
+   "old": "01010000fa0000000000000000000000",
+   "new": "e903142a3f901971810000543f010071",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb3f0",
+   "file_off": "0x16eb3f0",
+   "old": "50e18405000000000101000039000000",
+   "new": "4000005409008052a92f00b953814014",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb400",
+   "file_off": "0x16eb400",
+   "old": "000000000000000008e3840500000000",
+   "new": "094803b0297147b93f09007160000054",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb410",
+   "file_off": "0x16eb410",
+   "old": "01010000390000000000000000000000",
+   "new": "3f0d0071e10000540a4803f04ac143b9",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb420",
+   "file_off": "0x16eb420",
+   "old": "d8e48405000000000101000039000000",
+   "new": "c00180526b0280525f0500716001801a",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb430",
+   "file_off": "0x16eb430",
+   "old": "0000000000000000b0e6840500000000",
+   "new": "602600b9f5dc6c14094803b0297147b9",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb440",
+   "file_off": "0x16eb440",
+   "old": "01010000390000000000000000000000",
+   "new": "3f090071600000543f0d0071e1000054",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb450",
+   "file_off": "0x16eb450",
+   "old": "80e88405000000000101000039000000",
+   "new": "0a4803f04ac143b9c00180526b028052",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb460",
+   "file_off": "0x16eb460",
+   "old": "000000000000000058ea840500000000",
+   "new": "5f0500716001801a602a00b9fdde6c14",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-cave",
+   "va": "0x16eb470",
+   "file_off": "0x16eb470",
+   "old": "01010000390000000000000000000000",
+   "new": "1f2003d51f2003d51f2003d51f2003d5",
+   "code": true,
+   "note": "cineei2 cave (dead .rela.dyn ABS64 tail)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-hook",
+   "va": "0x270aca8",
+   "file_off": "0x270aca8",
+   "old": "b42f00b9",
+   "new": "c681bf17",
+   "code": true,
+   "note": "bk4_clamp_1"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-hook",
+   "va": "0x270b944",
+   "file_off": "0x270b944",
+   "old": "b42f00b9",
+   "new": "a77ebf17",
+   "code": true,
+   "note": "bk4_clamp_2"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-hook",
+   "va": "0x3222804",
+   "file_off": "0x3222804",
+   "old": "602600b9",
+   "new": "ff229317",
+   "code": true,
+   "note": "step8_seq_1"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "S-hook",
+   "va": "0x322305c",
+   "file_off": "0x322305c",
+   "old": "602a00b9",
+   "new": "f7209317",
+   "code": true,
+   "note": "step8_seq_2"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-pred",
+   "va": "0x56147e0",
+   "file_off": "0x56047e0",
+   "old": "lo+0x294ff0c",
+   "new": "lo+0x294ff04",
+   "code": false,
+   "note": "SUP[0x59e] -> ALWAYS_YES (0x294ff04)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-pred",
+   "va": "0x5615a70",
+   "file_off": "0x5605a70",
+   "old": "lo+0x294ff0c",
+   "new": "lo+0x294ff04",
+   "code": false,
+   "note": "SUP[0x664] -> ALWAYS_YES (0x294ff04)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-pred",
+   "va": "0x5615a88",
+   "file_off": "0x5605a88",
+   "old": "lo+0x294ff0c",
+   "new": "lo+0x294ff04",
+   "code": false,
+   "note": "SUP[0x665] -> ALWAYS_YES (0x294ff04)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-pred",
+   "va": "0x5615aa0",
+   "file_off": "0x5605aa0",
+   "old": "lo+0x294ff0c",
+   "new": "lo+0x294ff04",
+   "code": false,
+   "note": "SUP[0x666] -> ALWAYS_YES (0x294ff04)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-pred",
+   "va": "0x5615ab8",
+   "file_off": "0x5605ab8",
+   "old": "lo+0x294ff0c",
+   "new": "lo+0x294ff04",
+   "code": false,
+   "note": "SUP[0x667] -> ALWAYS_YES (0x294ff04)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-pred",
+   "va": "0x5615ad0",
+   "file_off": "0x5605ad0",
+   "old": "lo+0x294ff0c",
+   "new": "lo+0x294ff04",
+   "code": false,
+   "note": "SUP[0x668] -> ALWAYS_YES (0x294ff04)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x590ab2a",
+   "file_off": "0x58fab2a",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "Log Shooting (0x59e) item c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x404b4da",
+   "file_off": "0x404b4da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Log Shooting (0x59e)[0] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x404b55a",
+   "file_off": "0x404b55a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Log Shooting (0x59e)[1] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x404b65a",
+   "file_off": "0x404b65a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Log Shooting (0x59e)[3] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x404b6da",
+   "file_off": "0x404b6da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Log Shooting (0x59e)[4] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x5902a52",
+   "file_off": "0x58f2a52",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "Base ISO (0x664) item c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x3fcfcda",
+   "file_off": "0x3fcfcda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Base ISO (0x664)[0] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x3fcfd5a",
+   "file_off": "0x3fcfd5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Base ISO (0x664)[1] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x3fcfeda",
+   "file_off": "0x3fcfeda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Base ISO (0x664)[4] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x591fc7a",
+   "file_off": "0x590fc7a",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "Switch EI (0x665) item c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40095da",
+   "file_off": "0x40095da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Switch EI (0x665)[0] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x400965a",
+   "file_off": "0x400965a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Switch EI (0x665)[1] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40096da",
+   "file_off": "0x40096da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Switch EI (0x665)[2] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x400975a",
+   "file_off": "0x400975a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Switch EI (0x665)[3] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40097da",
+   "file_off": "0x40097da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "Switch EI (0x665)[4] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x5947fca",
+   "file_off": "0x5937fca",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "EI Auto (0x666) item c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4034d5a",
+   "file_off": "0x4034d5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[1] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4034dda",
+   "file_off": "0x4034dda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[2] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4034e5a",
+   "file_off": "0x4034e5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[3] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4034eda",
+   "file_off": "0x4034eda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[4] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4034f5a",
+   "file_off": "0x4034f5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[5] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4034fda",
+   "file_off": "0x4034fda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[6] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403505a",
+   "file_off": "0x403505a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[7] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40350da",
+   "file_off": "0x40350da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[8] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403515a",
+   "file_off": "0x403515a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[9] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40351da",
+   "file_off": "0x40351da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[10] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403525a",
+   "file_off": "0x403525a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[11] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40352da",
+   "file_off": "0x40352da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[12] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403535a",
+   "file_off": "0x403535a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[13] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40353da",
+   "file_off": "0x40353da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[14] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403545a",
+   "file_off": "0x403545a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[15] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40354da",
+   "file_off": "0x40354da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[16] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403555a",
+   "file_off": "0x403555a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[17] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40355da",
+   "file_off": "0x40355da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Auto (0x666)[18] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x594336a",
+   "file_off": "0x593336a",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "EI Low (0x667) item c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4031dda",
+   "file_off": "0x4031dda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[1] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4031e5a",
+   "file_off": "0x4031e5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[2] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4031eda",
+   "file_off": "0x4031eda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[3] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4031f5a",
+   "file_off": "0x4031f5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[4] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4031fda",
+   "file_off": "0x4031fda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[5] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403205a",
+   "file_off": "0x403205a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[6] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40320da",
+   "file_off": "0x40320da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[7] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403215a",
+   "file_off": "0x403215a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[8] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40321da",
+   "file_off": "0x40321da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[9] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403225a",
+   "file_off": "0x403225a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[10] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40322da",
+   "file_off": "0x40322da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[11] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x403235a",
+   "file_off": "0x403235a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[12] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40323da",
+   "file_off": "0x40323da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI Low (0x667)[13] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x594808a",
+   "file_off": "0x593808a",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "EI High (0x668) item c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x40359da",
+   "file_off": "0x40359da",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[0] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035a5a",
+   "file_off": "0x4035a5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[1] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035ada",
+   "file_off": "0x4035ada",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[2] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035b5a",
+   "file_off": "0x4035b5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[3] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035bda",
+   "file_off": "0x4035bda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[4] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035c5a",
+   "file_off": "0x4035c5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[5] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035cda",
+   "file_off": "0x4035cda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[6] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035d5a",
+   "file_off": "0x4035d5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[7] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035dda",
+   "file_off": "0x4035dda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[8] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035e5a",
+   "file_off": "0x4035e5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[9] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035eda",
+   "file_off": "0x4035eda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[10] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035f5a",
+   "file_off": "0x4035f5a",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[11] c19"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "D-ui",
+   "va": "0x4035fda",
+   "file_off": "0x4035fda",
+   "old": "00",
+   "new": "01",
+   "code": true,
+   "note": "EI High (0x668)[12] c19"
+  }
+ ]
+}
