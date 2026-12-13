@@ -151,6 +151,20 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "Native 17^3 User 3D-LUT (RAM-only)",
+   "args": [
+    "--user-3dlut-only"
+   ],
+   "text": "Standalone 4-step RAM-only Native 17^3 User 3D-LUT bundle (lutclamp + cp_cave + cp_hooks + ap): unlocks PPLUT1-4, Log Shooting Display LUT, and User1-16 .cube import from /PRIVATE/SONY/PRO/LUT using tmpfs /tmp_wbshd/l and Backup_write safety clamps. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Put back User 3D-LUT",
+   "args": [
+    "--user-3dlut-putback"
+   ],
+   "text": "Put back the Native 17^3 User 3D-LUT bundle in reverse order (ap -> cp_hooks -> cp_cave -> lutclamp). A cold boot does the same."
   }
  ],
  "choices": [
@@ -289,6 +303,14 @@
    "text": "One RAM-only step in cpapp-b.bin (ibisroll_a7iv_v1, level 16): disables Roll IBIS while preserving Pitch/Yaw/X/Y for anamorphic desqueeze. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   },
   {
+   "name": "Native 17^3 User 3D-LUT",
+   "args": [
+    "--user-3dlut"
+   ],
+   "default": false,
+   "text": "Four RAM-only steps (lutclamp + cp_cave + cp_hooks + ap): unlocks PPLUT1-4, Log Shooting Display LUT, and User1-16 .cube import via tmpfs /tmp_wbshd/l with Backup_write safety clamps. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
    "name": "Replug between steps",
    "args": [
     "--replug"
@@ -307,6 +329,7 @@
   "--no-ddx-fix",
   "--big6",
   "--ibis-roll-lock",
+  "--user-3dlut",
   "--no-cycle",
   "--no-lcd32",
   "--old-lcd",

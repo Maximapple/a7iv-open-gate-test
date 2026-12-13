@@ -1,0 +1,2250 @@
+{
+ "name": "user3dlut_ap_a7iv_v1",
+ "camera": "ILCE-7M4",
+ "firmware": "6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "library": "appFw.so",
+ "library_sha256": "1e1b9202eaa69198f20df03dbfdab2f103b206cc4ebcd2e7bd817e6a710018a2",
+ "ram_lut_dir": "/tmp_wbshd/l",
+ "ram_lut_aaa_dir": "/tmp_wbshd/l/AAA",
+ "lut_isp_bss_va": "0x8f58000",
+ "caves": {
+  "uipc_cave": "0x16ed280",
+  "uipc_size": 2576,
+  "uipc_end": "0x16edc90",
+  "syms": {
+   "ap_lut_apply": "0x16ed280",
+   "ap_lut_set_user": "0x16ed2b4",
+   "ap_pp_hook": "0x16ed300",
+   "ap_cl_hook": "0x16ed368",
+   "ap_dro_hook": "0x16ed3ac",
+   "ap_iso_hook": "0x16ed3ec",
+   "ap_bulk4063_hook": "0x16ed438",
+   "ap_bulk4063_post_lut": "0x16ed4f4",
+   "ap_lut_set_param": "0x16ed514"
+  },
+  "stub_vas": {
+   "2": "0x16ed1f0",
+   "3": "0x16ed1fc",
+   "19": "0x16ed208"
+  },
+  "pp_clamp_va": "0x16ed214",
+  "pp_clamp4063_va": "0x16ed224"
+ },
+ "sites": [
+  {
+   "off": "0x16ed1e0",
+   "len": 16,
+   "kind": "guard",
+   "reloc": 0,
+   "stock": "01010000680100000000000000000000",
+   "changed": "01010000680100000000000000000000",
+   "note": "guard before stub cave"
+  },
+  {
+   "off": "0x16edc90",
+   "len": 16,
+   "kind": "guard",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "01010000e60200000000000000000000",
+   "note": "guard after uipc cave"
+  },
+  {
+   "off": "0x16ed1f0",
+   "len": 12,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "080286050000000001010000",
+   "changed": "1f080071e0279f1ac0035fd6",
+   "note": "avail_lt_2 stub"
+  },
+  {
+   "off": "0x16ed1fc",
+   "len": 12,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "680100000000000000000000",
+   "changed": "1f0c0071e0279f1ac0035fd6",
+   "note": "avail_lt_3 stub"
+  },
+  {
+   "off": "0x16ed208",
+   "len": 12,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "d80386050000000001010000",
+   "changed": "1f4c0071e0279f1ac0035fd6",
+   "note": "avail_lt_19 stub"
+  },
+  {
+   "off": "0x16ed214",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "680100000000000000000000a8058605",
+   "changed": "000440b91f2c0071e083801ac0035fd6",
+   "note": "pp_clamp stub"
+  },
+  {
+   "off": "0x16ed224",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000010100006801000000000000",
+   "changed": "600641b91f2c0071e083801ac0035fd6",
+   "note": "pp_clamp4063 stub"
+  },
+  {
+   "off": "0x16ed280",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "60e184050000000001010000e6020000",
+   "changed": "ff8300d1fe4f01a9f30301aabe000094",
+   "note": "a7iv_ap_lut_uipc +0x0"
+  },
+  {
+   "off": "0x16ed290",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "000000000000000018e3840500000000",
+   "changed": "e00f00b9e13300914000805222008052",
+   "note": "a7iv_ap_lut_uipc +0x10"
+  },
+  {
+   "off": "0x16ed2a0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e30313aaca000094fe4f41a9ff830091",
+   "note": "a7iv_ap_lut_uipc +0x20"
+  },
+  {
+   "off": "0x16ed2b0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "e8e484050000000001010000e6020000",
+   "changed": "c0035fd6ff8300d1e30301aafffb00a9",
+   "note": "a7iv_ap_lut_uipc +0x30"
+  },
+  {
+   "off": "0x16ed2c0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000c0e6840500000000",
+   "changed": "ff0300f9000100b4080840b9c8000034",
+   "note": "a7iv_ap_lut_uipc +0x40"
+  },
+  {
+   "off": "0x16ed2d0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e89c03d0088140f909a841290801098b",
+   "note": "a7iv_ap_lut_uipc +0x50"
+  },
+  {
+   "off": "0x16ed2e0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "90e884050000000001010000e6020000",
+   "changed": "e82b00a9e10300916000805262008052",
+   "note": "a7iv_ap_lut_uipc +0x60"
+  },
+  {
+   "off": "0x16ed2f0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "000000000000000068ea840500000000",
+   "changed": "b7000094fe0b40f9ff830091c0035fd6",
+   "note": "a7iv_ap_lut_uipc +0x70"
+  },
+  {
+   "off": "0x16ed300",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "ffc300d1fe5701a9f503002a28008052",
+   "note": "a7iv_ap_lut_uipc +0x80"
+  },
+  {
+   "off": "0x16ed310",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "38ec84050000000001010000e6020000",
+   "changed": "e0330091f44f02a9f30302aaf40301aa",
+   "note": "a7iv_ap_lut_uipc +0x90"
+  },
+  {
+   "off": "0x16ed320",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "000000000000000008ee840500000000",
+   "changed": "e80f00b9e6000094140100b4e0000034",
+   "note": "a7iv_ap_lut_uipc +0xa0"
+  },
+  {
+   "off": "0x16ed330",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "88ba4039a8000035e20f40b9e00314aa",
+   "note": "a7iv_ap_lut_uipc +0xb0"
+  },
+  {
+   "off": "0x16ed340",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "d8ef84050000000001010000e6020000",
+   "changed": "2100805219010094e003152ae10314aa",
+   "note": "a7iv_ap_lut_uipc +0xc0"
+  },
+  {
+   "off": "0x16ed350",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000a8f1840500000000",
+   "changed": "e20313aaa2e98094f44f42a9fe5741a9",
+   "note": "a7iv_ap_lut_uipc +0xd0"
+  },
+  {
+   "off": "0x16ed360",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "ffc30091c0035fd6fe57bea9f503002a",
+   "note": "a7iv_ap_lut_uipc +0xe0"
+  },
+  {
+   "off": "0x16ed370",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "78f384050000000001010000e6020000",
+   "changed": "e0031faaf44f01a9f30302aaf40301aa",
+   "note": "a7iv_ap_lut_uipc +0xf0"
+  },
+  {
+   "off": "0x16ed380",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "000000000000000048f5840500000000",
+   "changed": "cf000094940000b460000034e81f8052",
+   "note": "a7iv_ap_lut_uipc +0x100"
+  },
+  {
+   "off": "0x16ed390",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "88020039e10314aae20313aae003152a",
+   "note": "a7iv_ap_lut_uipc +0x110"
+  },
+  {
+   "off": "0x16ed3a0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "18f784050000000001010000e6020000",
+   "changed": "f44f41a9fe57c2a88de98014fe57bea9",
+   "note": "a7iv_ap_lut_uipc +0x120"
+  },
+  {
+   "off": "0x16ed3b0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000e8f8840500000000",
+   "changed": "f503002ae0031faaf44f01a9f30302aa",
+   "note": "a7iv_ap_lut_uipc +0x130"
+  },
+  {
+   "off": "0x16ed3c0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "f40301aabe000094740000b440000034",
+   "note": "a7iv_ap_lut_uipc +0x140"
+  },
+  {
+   "off": "0x16ed3d0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "b8fa84050000000001010000e6020000",
+   "changed": "9f020039e10314aae20313aae003152a",
+   "note": "a7iv_ap_lut_uipc +0x150"
+  },
+  {
+   "off": "0x16ed3e0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "000000000000000088fc840500000000",
+   "changed": "f44f41a9fe57c2a87de98014fe57bea9",
+   "note": "a7iv_ap_lut_uipc +0x160"
+  },
+  {
+   "off": "0x16ed3f0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "f503002ae0031faaf44f01a9f30302aa",
+   "note": "a7iv_ap_lut_uipc +0x170"
+  },
+  {
+   "off": "0x16ed400",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "68fe84050000000001010000e6020000",
+   "changed": "f40301aaae0000947f1600f1a3000054",
+   "note": "a7iv_ap_lut_uipc +0x180"
+  },
+  {
+   "off": "0x16ed410",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000003800850500000000",
+   "changed": "940000b460000034e00314aa43010094",
+   "note": "a7iv_ap_lut_uipc +0x190"
+  },
+  {
+   "off": "0x16ed420",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e10314aae20313aae003152af44f41a9",
+   "note": "a7iv_ap_lut_uipc +0x1a0"
+  },
+  {
+   "off": "0x16ed430",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "080285050000000001010000e6020000",
+   "changed": "fe57c2a86ae98014ffc300d1fe5701a9",
+   "note": "a7iv_ap_lut_uipc +0x1b0"
+  },
+  {
+   "off": "0x16ed440",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000d803850500000000",
+   "changed": "f503002a28008052e0230091f44f02a9",
+   "note": "a7iv_ap_lut_uipc +0x1c0"
+  },
+  {
+   "off": "0x16ed450",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "f30302aaf40301aae80b00b998000094",
+   "note": "a7iv_ap_lut_uipc +0x1d0"
+  },
+  {
+   "off": "0x16ed460",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "a80585050000000001010000e6020000",
+   "changed": "7f421cf183030054740300b440030034",
+   "note": "a7iv_ap_lut_uipc +0x1e0"
+  },
+  {
+   "off": "0x16ed470",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000007807850500000000",
+   "changed": "806206919fc202392c010094e81f8052",
+   "note": "a7iv_ap_lut_uipc +0x1f0"
+  },
+  {
+   "off": "0x16ed480",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "9f32073988020739884a4b399f620739",
+   "note": "a7iv_ap_lut_uipc +0x200"
+  },
+  {
+   "off": "0x16ed490",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "480985050000000001010000e6020000",
+   "changed": "9f9207399f721b399fa21b399fd21b39",
+   "note": "a7iv_ap_lut_uipc +0x210"
+  },
+  {
+   "off": "0x16ed4a0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000200b850500000000",
+   "changed": "9f321c39a8000035e20b40b980920a91",
+   "note": "a7iv_ap_lut_uipc +0x220"
+  },
+  {
+   "off": "0x16ed4b0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "21008052bd00009433000094e00f00b9",
+   "note": "a7iv_ap_lut_uipc +0x230"
+  },
+  {
+   "off": "0x16ed4c0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "f00c85050000000001010000e6020000",
+   "changed": "e13300914000805222008052e3031faa",
+   "note": "a7iv_ap_lut_uipc +0x240"
+  },
+  {
+   "off": "0x16ed4d0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000c00e850500000000",
+   "changed": "3f000094e003152ae10314aae20313aa",
+   "note": "a7iv_ap_lut_uipc +0x250"
+  },
+  {
+   "off": "0x16ed4e0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "3fe98094f44f42a9fe5741a9ffc30091",
+   "note": "a7iv_ap_lut_uipc +0x260"
+  },
+  {
+   "off": "0x16ed4f0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "901085050000000001010000e6020000",
+   "changed": "c0035fd6fe4fbfa9f30300aa19017c94",
+   "note": "a7iv_ap_lut_uipc +0x270"
+  },
+  {
+   "off": "0x16ed500",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000006012850500000000",
+   "changed": "730000b4fe4fc1a817010014fe4fc1a8",
+   "note": "a7iv_ap_lut_uipc +0x280"
+  },
+  {
+   "off": "0x16ed510",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "c0035fd6ffc300d1fe5701a995018052",
+   "note": "a7iv_ap_lut_uipc +0x290"
+  },
+  {
+   "off": "0x16ed520",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "301485050000000001010000e6020000",
+   "changed": "f44f02a9f30301aaf40300aaa00100b4",
+   "note": "a7iv_ap_lut_uipc +0x2a0"
+  },
+  {
+   "off": "0x16ed530",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000000016850500000000",
+   "changed": "e00314aa23010094280180521f000071",
+   "note": "a7iv_ap_lut_uipc +0x2b0"
+  },
+  {
+   "off": "0x16ed540",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "1501951a10000094e00f00b9e1330091",
+   "note": "a7iv_ap_lut_uipc +0x2c0"
+  },
+  {
+   "off": "0x16ed550",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "d01785050000000001010000e6020000",
+   "changed": "4000805222008052e3031faa1c000094",
+   "note": "a7iv_ap_lut_uipc +0x2d0"
+  },
+  {
+   "off": "0x16ed560",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000a019850500000000",
+   "changed": "20008052e10314aae203152ae30313aa",
+   "note": "a7iv_ap_lut_uipc +0x2e0"
+  },
+  {
+   "off": "0x16ed570",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "17000094f44f42a9fe5741a9ffc30091",
+   "note": "a7iv_ap_lut_uipc +0x2f0"
+  },
+  {
+   "off": "0x16ed580",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "701b85050000000001010000e6020000",
+   "changed": "c0035fd6fe0f1ff8e0031faa4c000094",
+   "note": "a7iv_ap_lut_uipc +0x300"
+  },
+  {
+   "off": "0x16ed590",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000401d850500000000",
+   "changed": "40010034e84703f0087147b928010034",
+   "note": "a7iv_ap_lut_uipc +0x310"
+  },
+  {
+   "off": "0x16ed5a0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "28480390080949b91f01007128008052",
+   "note": "a7iv_ap_lut_uipc +0x320"
+  },
+  {
+   "off": "0x16ed5b0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "101f85050000000001010000e6020000",
+   "changed": "0005881a040000144000805202000014",
+   "note": "a7iv_ap_lut_uipc +0x330"
+  },
+  {
+   "off": "0x16ed5c0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000f820850500000000",
+   "changed": "e0031f2afe0741f8c0035fd6fe0f1df8",
+   "note": "a7iv_ap_lut_uipc +0x340"
+  },
+  {
+   "off": "0x16ed5d0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "f44f02a9f30303aaf65701a9ff0700f9",
+   "note": "a7iv_ap_lut_uipc +0x350"
+  },
+  {
+   "off": "0x16ed5e0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "482285050000000001010000e6020000",
+   "changed": "a10400b4f603002a400b8152f503022a",
+   "note": "a7iv_ap_lut_uipc +0x360"
+  },
+  {
+   "off": "0x16ed5f0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000004026850500000000",
+   "changed": "f40301aae1230091c055b27202078052",
+   "note": "a7iv_ap_lut_uipc +0x370"
+  },
+  {
+   "off": "0x16ed600",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "23008052cbaa009460030035e10740f9",
+   "note": "a7iv_ap_lut_uipc +0x380"
+  },
+  {
+   "off": "0x16ed610",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "f82785050000000001010000e6020000",
+   "changed": "210300b429868a52e8031faaa98aa972",
+   "note": "a7iv_ap_lut_uipc +0x390"
+  },
+  {
+   "off": "0x16ed620",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000c829850500000000",
+   "changed": "290000b9e903152a360400b91f0109eb",
+   "note": "a7iv_ap_lut_uipc +0x3a0"
+  },
+  {
+   "off": "0x16ed630",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "620000548a7a68b802000014ea031f2a",
+   "note": "a7iv_ap_lut_uipc +0x3b0"
+  },
+  {
+   "off": "0x16ed640",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "a02b85050000000001010000e6020000",
+   "changed": "2b08088b080500911f3100f16a0900b9",
+   "note": "a7iv_ap_lut_uipc +0x3c0"
+  },
+  {
+   "off": "0x16ed650",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000702d850500000000",
+   "changed": "e1feff54400b8152c055b272d9a40094",
+   "note": "a7iv_ap_lut_uipc +0x3d0"
+  },
+  {
+   "off": "0x16ed660",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "a0000034e10740f9400b8152c055b272",
+   "note": "a7iv_ap_lut_uipc +0x3e0"
+  },
+  {
+   "off": "0x16ed670",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "402f85050000000001010000e6020000",
+   "changed": "78ab0094530000b47f0200b9f44f42a9",
+   "note": "a7iv_ap_lut_uipc +0x3f0"
+  },
+  {
+   "off": "0x16ed680",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000001031850500000000",
+   "changed": "f65741a9fe0743f8c0035fd6fe4fbfa9",
+   "note": "a7iv_ap_lut_uipc +0x400"
+  },
+  {
+   "off": "0x16ed690",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "f303002a3b0100941f040071a1000054",
+   "note": "a7iv_ap_lut_uipc +0x410"
+  },
+  {
+   "off": "0x16ed6a0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "e03285050000000001010000e6020000",
+   "changed": "e84b03f008a10f91005973b802000014",
+   "note": "a7iv_ap_lut_uipc +0x420"
+  },
+  {
+   "off": "0x16ed6b0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000b034850500000000",
+   "changed": "20008052fe4fc1a8c0035fd6a84803b0",
+   "note": "a7iv_ap_lut_uipc +0x430"
+  },
+  {
+   "off": "0x16ed6c0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "082943b928010034a84703b008d948b9",
+   "note": "a7iv_ap_lut_uipc +0x440"
+  },
+  {
+   "off": "0x16ed6d0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "803685050000000001010000e6020000",
+   "changed": "c8000034684703d008b944b9081d0051",
+   "note": "a7iv_ap_lut_uipc +0x450"
+  },
+  {
+   "off": "0x16ed6e0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000005038850500000000",
+   "changed": "1f11003162000054e0031f2ac0035fd6",
+   "note": "a7iv_ap_lut_uipc +0x460"
+  },
+  {
+   "off": "0x16ed6f0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "fe4fbfa9084803b0ea4703f0f30300aa",
+   "note": "a7iv_ap_lut_uipc +0x470"
+  },
+  {
+   "off": "0x16ed700",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "203a85050000000001010000e6020000",
+   "changed": "09c94ab9487147b9c800003529751e12",
+   "note": "a7iv_ap_lut_uipc +0x480"
+  },
+  {
+   "off": "0x16ed710",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000f03b850500000000",
+   "changed": "3f31007160000054e0031f2a0a000014",
+   "note": "a7iv_ap_lut_uipc +0x490"
+  },
+  {
+   "off": "0x16ed720",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "130100b4a8000034c20000941f000071",
+   "note": "a7iv_ap_lut_uipc +0x4a0"
+  },
+  {
+   "off": "0x16ed730",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "c03d85050000000001010000e6020000",
+   "changed": "e8179f1a0200001428008052680200b9",
+   "note": "a7iv_ap_lut_uipc +0x4b0"
+  },
+  {
+   "off": "0x16ed740",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000903f850500000000",
+   "changed": "20008052fe4fc1a8c0035fd6ff8300d1",
+   "note": "a7iv_ap_lut_uipc +0x4c0"
+  },
+  {
+   "off": "0x16ed750",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "a8008052fe4f01a9f30300912805a872",
+   "note": "a7iv_ap_lut_uipc +0x4d0"
+  },
+  {
+   "off": "0x16ed760",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "604185050000000001010000e6020000",
+   "changed": "e8030029602200913101009461220091",
+   "note": "a7iv_ap_lut_uipc +0x4e0"
+  },
+  {
+   "off": "0x16ed770",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000003043850500000000",
+   "changed": "200588520201805299e8809420008052",
+   "note": "a7iv_ap_lut_uipc +0x4f0"
+  },
+  {
+   "off": "0x16ed780",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e1030091020280526000b272e3031f2a",
+   "note": "a7iv_ap_lut_uipc +0x500"
+  },
+  {
+   "off": "0x16ed790",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "004585050000000001010000e6020000",
+   "changed": "e4031faae5031faad2ff7b94fe4f41a9",
+   "note": "a7iv_ap_lut_uipc +0x510"
+  },
+  {
+   "off": "0x16ed7a0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000d046850500000000",
+   "changed": "ff830091c0035fd600e4006f89208052",
+   "note": "a7iv_ap_lut_uipc +0x520"
+  },
+  {
+   "off": "0x16ed7b0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "280080520a018052000000ad09280079",
+   "note": "a7iv_ap_lut_uipc +0x530"
+  },
+  {
+   "off": "0x16ed7c0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "a04885050000000001010000e6020000",
+   "changed": "49e080520008803d084000390a580039",
+   "note": "a7iv_ap_lut_uipc +0x540"
+  },
+  {
+   "off": "0x16ed7d0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000704a850500000000",
+   "changed": "09b00178810100345f00007189018052",
+   "note": "a7iv_ap_lut_uipc +0x550"
+  },
+  {
+   "off": "0x16ed7e0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "4a018052ab0080520948003949058a1a",
+   "note": "a7iv_ap_lut_uipc +0x560"
+  },
+  {
+   "off": "0x16ed7f0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "404c85050000000001010000e6020000",
+   "changed": "2a1f80520b5c0039090000390a640039",
+   "note": "a7iv_ap_lut_uipc +0x570"
+  },
+  {
+   "off": "0x16ed800",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000104e850500000000",
+   "changed": "08b80039c0035fd61f0c007183000054",
+   "note": "a7iv_ap_lut_uipc +0x580"
+  },
+  {
+   "off": "0x16ed810",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "3f040071410000548d000014c0035fd6",
+   "note": "a7iv_ap_lut_uipc +0x590"
+  },
+  {
+   "off": "0x16ed820",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "e04f85050000000001010000e6020000",
+   "changed": "ffc301d1fe2300f9f65705a9f503012a",
+   "note": "a7iv_ap_lut_uipc +0x5a0"
+  },
+  {
+   "off": "0x16ed830",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000b051850500000000",
+   "changed": "f44f06a9f303002a6be97b94f403002a",
+   "note": "a7iv_ap_lut_uipc +0x5b0"
+  },
+  {
+   "off": "0x16ed840",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "3301003400028852e103142ae2031f2a",
+   "note": "a7iv_ap_lut_uipc +0x5c0"
+  },
+  {
+   "off": "0x16ed850",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "805385050000000001010000e6020000",
+   "changed": "21000094e0058852e103142ae21f8052",
+   "note": "a7iv_ap_lut_uipc +0x5d0"
+  },
+  {
+   "off": "0x16ed860",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000005055850500000000",
+   "changed": "1d000094a8008052f6230091e103132a",
+   "note": "a7iv_ap_lut_uipc +0x5e0"
+  },
+  {
+   "off": "0x16ed870",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "c80aa872c0220091e203152ae8530129",
+   "note": "a7iv_ap_lut_uipc +0x5f0"
+  },
+  {
+   "off": "0x16ed880",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "205785050000000001010000e6020000",
+   "changed": "caffff97c1220091c00a885202068052",
+   "note": "a7iv_ap_lut_uipc +0x600"
+  },
+  {
+   "off": "0x16ed890",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000f058850500000000",
+   "changed": "53e8809420008052e123009102078052",
+   "note": "a7iv_ap_lut_uipc +0x610"
+  },
+  {
+   "off": "0x16ed8a0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "6000b272e3031f2ae4031faae5031faa",
+   "note": "a7iv_ap_lut_uipc +0x620"
+  },
+  {
+   "off": "0x16ed8b0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "c05a85050000000001010000e6020000",
+   "changed": "8cff7b94e003142ae103132aa4ffff97",
+   "note": "a7iv_ap_lut_uipc +0x630"
+  },
+  {
+   "off": "0x16ed8c0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000905c850500000000",
+   "changed": "f44f46a9fe2340f9f65745a9ffc30191",
+   "note": "a7iv_ap_lut_uipc +0x640"
+  },
+  {
+   "off": "0x16ed8d0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "c0035fd6ff8300d1a8008052e20f00b9",
+   "note": "a7iv_ap_lut_uipc +0x650"
+  },
+  {
+   "off": "0x16ed8e0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "605e85050000000001010000e6020000",
+   "changed": "820080520841002afe0b00f9e8870029",
+   "note": "a7iv_ap_lut_uipc +0x660"
+  },
+  {
+   "off": "0x16ed8f0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000003060850500000000",
+   "changed": "e81300910121009139e8809420008052",
+   "note": "a7iv_ap_lut_uipc +0x670"
+  },
+  {
+   "off": "0x16ed900",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e1130091820180526000b272e3031f2a",
+   "note": "a7iv_ap_lut_uipc +0x680"
+  },
+  {
+   "off": "0x16ed910",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "006285050000000001010000e6020000",
+   "changed": "e4031faae5031faa72ff7b94fe0b40f9",
+   "note": "a7iv_ap_lut_uipc +0x690"
+  },
+  {
+   "off": "0x16ed920",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000d063850500000000",
+   "changed": "ff830091c0035fd60804403908050051",
+   "note": "a7iv_ap_lut_uipc +0x6a0"
+  },
+  {
+   "off": "0x16ed930",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "1f490071680000548802805208040039",
+   "note": "a7iv_ap_lut_uipc +0x6b0"
+  },
+  {
+   "off": "0x16ed940",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "a06585050000000001010000e6020000",
+   "changed": "08084039080500511f49007168000054",
+   "note": "a7iv_ap_lut_uipc +0x6c0"
+  },
+  {
+   "off": "0x16ed950",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000007067850500000000",
+   "changed": "88028052080800398822855208300078",
+   "note": "a7iv_ap_lut_uipc +0x6d0"
+  },
+  {
+   "off": "0x16ed960",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "c0035fd6ff0301d1e0031faafe4f03a9",
+   "note": "a7iv_ap_lut_uipc +0x6e0"
+  },
+  {
+   "off": "0x16ed970",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "406985050000000001010000e6020000",
+   "changed": "53ffff97f303002ae0030091e103132a",
+   "note": "a7iv_ap_lut_uipc +0x6f0"
+  },
+  {
+   "off": "0x16ed980",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000106b850500000000",
+   "changed": "460000942b000094e01f00b973000034",
+   "note": "a7iv_ap_lut_uipc +0x700"
+  },
+  {
+   "off": "0x16ed990",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e00740299dffff97e003132a5b000094",
+   "note": "a7iv_ap_lut_uipc +0x710"
+  },
+  {
+   "off": "0x16ed9a0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "e86c85050000000001010000e6020000",
+   "changed": "e10300912000805282018052e3031faa",
+   "note": "a7iv_ap_lut_uipc +0x720"
+  },
+  {
+   "off": "0x16ed9b0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000b86e850500000000",
+   "changed": "07ffff97fe4f43a9ff030191c0035fd6",
+   "note": "a7iv_ap_lut_uipc +0x730"
+  },
+  {
+   "off": "0x16ed9c0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "fe0f1ef8f44f01a9f40300aa33008052",
+   "note": "a7iv_ap_lut_uipc +0x740"
+  },
+  {
+   "off": "0x16ed9d0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "887085050000000001010000e6020000",
+   "changed": "e0330091f30f00b939ffff97e0000034",
+   "note": "a7iv_ap_lut_uipc +0x750"
+  },
+  {
+   "off": "0x16ed9e0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000005872850500000000",
+   "changed": "e10f40b9200080528effff9748c303f0",
+   "note": "a7iv_ap_lut_uipc +0x760"
+  },
+  {
+   "off": "0x16ed9f0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "130900b90b00001448c303f0090940b9",
+   "note": "a7iv_ap_lut_uipc +0x770"
+  },
+  {
+   "off": "0x16eda00",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "287485050000000001010000e6020000",
+   "changed": "e90000341f0900b9880e40b988000035",
+   "note": "a7iv_ap_lut_uipc +0x780"
+  },
+  {
+   "off": "0x16eda10",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000f875850500000000",
+   "changed": "e0031f2ae1031f2a82ffff97f3031f2a",
+   "note": "a7iv_ap_lut_uipc +0x790"
+  },
+  {
+   "off": "0x16eda20",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e003132af44f41a9fe0742f8c0035fd6",
+   "note": "a7iv_ap_lut_uipc +0x7a0"
+  },
+  {
+   "off": "0x16eda30",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "c87785050000000001010000e6020000",
+   "changed": "e84703f0009947b91f08007161000054",
+   "note": "a7iv_ap_lut_uipc +0x7b0"
+  },
+  {
+   "off": "0x16eda40",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000009879850500000000",
+   "changed": "e84703f000a147b9c0035fd6ff8300d1",
+   "note": "a7iv_ap_lut_uipc +0x7c0"
+  },
+  {
+   "off": "0x16eda50",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "fe4f01a9f303002aff0700f951000094",
+   "note": "a7iv_ap_lut_uipc +0x7d0"
+  },
+  {
+   "off": "0x16eda60",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "687b85050000000001010000e6020000",
+   "changed": "e2330091e3230091e003132a21008052",
+   "note": "a7iv_ap_lut_uipc +0x7e0"
+  },
+  {
+   "off": "0x16eda70",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000387d850500000000",
+   "changed": "b0577894ea234129697f97525f01096b",
+   "note": "a7iv_ap_lut_uipc +0x7f0"
+  },
+  {
+   "off": "0x16eda80",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "0488407a00119f1a4e000094fe4f41a9",
+   "note": "a7iv_ap_lut_uipc +0x800"
+  },
+  {
+   "off": "0x16eda90",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "087f85050000000001010000e6020000",
+   "changed": "ff830091c0035fd6fe0f1df8f65701a9",
+   "note": "a7iv_ap_lut_uipc +0x810"
+  },
+  {
+   "off": "0x16edaa0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000d880850500000000",
+   "changed": "f44f02a9f303012af40300aa23000094",
+   "note": "a7iv_ap_lut_uipc +0x820"
+  },
+  {
+   "off": "0x16edab0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "f503002a160c0051000c005131000094",
+   "note": "a7iv_ap_lut_uipc +0x830"
+  },
+  {
+   "off": "0x16edac0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "a88285050000000001010000e6020000",
+   "changed": "95020029084803b0e94703f008c94ab9",
+   "note": "a7iv_ap_lut_uipc +0x840"
+  },
+  {
+   "off": "0x16edad0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000008084850500000000",
+   "changed": "e003162a9f220129287147b9887e0229",
+   "note": "a7iv_ap_lut_uipc +0x850"
+  },
+  {
+   "off": "0x16edae0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "ebfeff9700e4006f932600b9801a00b9",
+   "note": "a7iv_ap_lut_uipc +0x860"
+  },
+  {
+   "off": "0x16edaf0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "588685050000000001010000e6020000",
+   "changed": "f65741a980c201fc801600fdf44f42a9",
+   "note": "a7iv_ap_lut_uipc +0x870"
+  },
+  {
+   "off": "0x16edb00",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000004088850500000000",
+   "changed": "fe0743f8c0035fd6fe0f1ff848c303f0",
+   "note": "a7iv_ap_lut_uipc +0x880"
+  },
+  {
+   "off": "0x16edb10",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "000900b99cfeff97e00f00b9e1330091",
+   "note": "a7iv_ap_lut_uipc +0x890"
+  },
+  {
+   "off": "0x16edb20",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "288a85050000000001010000e6020000",
+   "changed": "4000805222008052e3031faaa8feff97",
+   "note": "a7iv_ap_lut_uipc +0x8a0"
+  },
+  {
+   "off": "0x16edb30",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000108c850500000000",
+   "changed": "fe0741f8c0035fd6084803b0e94703f0",
+   "note": "a7iv_ap_lut_uipc +0x8b0"
+  },
+  {
+   "off": "0x16edb40",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "08c94ab9297147b94901003508310051",
+   "note": "a7iv_ap_lut_uipc +0x8c0"
+  },
+  {
+   "off": "0x16edb50",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "f88d85050000000001010000e6020000",
+   "changed": "1f0d0071e8000054096d1c532805084b",
+   "note": "a7iv_ap_lut_uipc +0x8d0"
+  },
+  {
+   "off": "0x16edb60",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000e08f850500000000",
+   "changed": "e94b03f029e13d912849288b03000014",
+   "note": "a7iv_ap_lut_uipc +0x8e0"
+  },
+  {
+   "off": "0x16edb70",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "084803b008e12b91000140b9c0035fd6",
+   "note": "a7iv_ap_lut_uipc +0x8f0"
+  },
+  {
+   "off": "0x16edb80",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "c89185050000000001010000e6020000",
+   "changed": "1f3c0071a8000054e84b03b008410991",
+   "note": "a7iv_ap_lut_uipc +0x900"
+  },
+  {
+   "off": "0x16edb90",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000b893850500000000",
+   "changed": "005960b8c0035fd6e0031f2ac0035fd6",
+   "note": "a7iv_ap_lut_uipc +0x910"
+  },
+  {
+   "off": "0x16edba0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e89c03d008fd40b9a8000034e89c03d0",
+   "note": "a7iv_ap_lut_uipc +0x920"
+  },
+  {
+   "off": "0x16edbb0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "a09585050000000001010000e6020000",
+   "changed": "081541b948000034c0035fd67f316914",
+   "note": "a7iv_ap_lut_uipc +0x930"
+  },
+  {
+   "off": "0x16edbc0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000000000008897850500000000",
+   "changed": "ff8300d1fffb00a9ff0300f960010034",
+   "note": "a7iv_ap_lut_uipc +0x940"
+  },
+  {
+   "off": "0x16edbd0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "e89c03d008fd40b91f00086be1000054",
+   "note": "a7iv_ap_lut_uipc +0x950"
+  },
+  {
+   "off": "0x16edbe0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "709985050000000001010000e6020000",
+   "changed": "e89c03d0088140f9e80300f9680000b4",
+   "note": "a7iv_ap_lut_uipc +0x960"
+  },
+  {
+   "off": "0x16edbf0",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000589b850500000000",
+   "changed": "08709752e80700f9e103009160008052",
+   "note": "a7iv_ap_lut_uipc +0x970"
+  },
+  {
+   "off": "0x16edc00",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "62008052e3031faa71feff97fe0b40f9",
+   "note": "a7iv_ap_lut_uipc +0x980"
+  },
+  {
+   "off": "0x16edc10",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "409d85050000000001010000e6020000",
+   "changed": "ff830091c0035fd60804005109180011",
+   "note": "a7iv_ap_lut_uipc +0x990"
+  },
+  {
+   "off": "0x16edc20",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000289f850500000000",
+   "changed": "1fa5007120319f1ac0035fd6fe0f1ef8",
+   "note": "a7iv_ap_lut_uipc +0x9a0"
+  },
+  {
+   "off": "0x16edc30",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "f44f01a9084803b0f30300aa1f0000f9",
+   "note": "a7iv_ap_lut_uipc +0x9b0"
+  },
+  {
+   "off": "0x16edc40",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "f8a085050000000001010000e6020000",
+   "changed": "f403012a00d942b9f4ffff97084a03b0",
+   "note": "a7iv_ap_lut_uipc +0x9c0"
+  },
+  {
+   "off": "0x16edc50",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000d0a2850500000000",
+   "changed": "6002003900694db9f0ffff97084a03b0",
+   "note": "a7iv_ap_lut_uipc +0x9d0"
+  },
+  {
+   "off": "0x16edc60",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "01010000e60200000000000000000000",
+   "changed": "6006003900414eb9ecffff97600a0039",
+   "note": "a7iv_ap_lut_uipc +0x9e0"
+  },
+  {
+   "off": "0x16edc70",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "a0a485050000000001010000e6020000",
+   "changed": "b4000034e00313aaf44f41a9fe0742f8",
+   "note": "a7iv_ap_lut_uipc +0x9f0"
+  },
+  {
+   "off": "0x16edc80",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "000000000000000070a6850500000000",
+   "changed": "2affff17f44f41a9fe0742f8c0035fd6",
+   "note": "a7iv_ap_lut_uipc +0xa00"
+  },
+  {
+   "off": "0x4b95c59",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "2f7573722f646174612f6c75742f4141",
+   "changed": "2f746d705f77627368642f6c2f414141",
+   "note": "STR_LUT_AAA -> /tmp_wbshd/l/AAA +0x0"
+  },
+  {
+   "off": "0x4b95c69",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "4100",
+   "changed": "0000",
+   "note": "STR_LUT_AAA -> /tmp_wbshd/l/AAA +0x10"
+  },
+  {
+   "off": "0x4b95c6b",
+   "len": 14,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "2f7573722f646174612f6c757400",
+   "changed": "2f746d705f77627368642f6c0000",
+   "note": "STR_LUT_DIR -> /tmp_wbshd/l"
+  },
+  {
+   "off": "0x313a8e8",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "fd7bbea9c1d200f0c0d200f021ac3191",
+   "changed": "fd7bbfa9fd030091c0d200f000ac3191",
+   "note": "mount_lut -> mkdir tmpfs /tmp_wbshd/l +0x0"
+  },
+  {
+   "off": "0x313a8f8",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "fd03009100f42d91f30b00f9e0a71794",
+   "changed": "a13d8052a9759797c0d200f000643191",
+   "note": "mount_lut -> mkdir tmpfs /tmp_wbshd/l +0x10"
+  },
+  {
+   "off": "0x313a908",
+   "len": 16,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "f303002a00010035c0d200f000302e91",
+   "changed": "a13d8052a575979700008052fd7bc1a8",
+   "note": "mount_lut -> mkdir tmpfs /tmp_wbshd/l +0x20"
+  },
+  {
+   "off": "0x313a918",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "efab1794",
+   "changed": "c0035fd6",
+   "note": "mount_lut -> mkdir tmpfs /tmp_wbshd/l +0x30"
+  },
+  {
+   "off": "0x313a938",
+   "len": 8,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "fd7bbea9c0d200f0",
+   "changed": "00008052c0035fd6",
+   "note": "umount_lut -> return 0"
+  },
+  {
+   "off": "0x4ab7cbc",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "00000000",
+   "changed": "01010101",
+   "note": "PP_TABLE[12..15] enable"
+  },
+  {
+   "off": "0x59586c0",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 LogShootSet_0x9b"
+  },
+  {
+   "off": "0x590ab2a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 LogShooting_0x9c"
+  },
+  {
+   "off": "0x58ff05a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 ColorGamut_0x9d"
+  },
+  {
+   "off": "0x5910a3a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 EmbedLutFile_0x9e"
+  },
+  {
+   "off": "0x5907342",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 SelectLUT_0x1f5"
+  },
+  {
+   "off": "0x5928ab0",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 ManageUserLUT_0x1f6"
+  },
+  {
+   "off": "0x592f002",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 ManageUserLUT_1_0x1f7"
+  },
+  {
+   "off": "0x592ae4a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 ManageUserLUT_2_0x1f8"
+  },
+  {
+   "off": "0x5904962",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "menu col19 DisplayLUT_0x43c"
+  },
+  {
+   "off": "0x404b4da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 LogShooting_opt[0]"
+  },
+  {
+   "off": "0x404b55a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 LogShooting_opt[1]"
+  },
+  {
+   "off": "0x4032b5a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 ColorGamut_opt[0]"
+  },
+  {
+   "off": "0x4032bda",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 ColorGamut_opt[1]"
+  },
+  {
+   "off": "0x4032c5a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 ColorGamut_opt[2]"
+  },
+  {
+   "off": "0x4051eda",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 EmbedLutFile_opt[0]"
+  },
+  {
+   "off": "0x4051f5a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 EmbedLutFile_opt[1]"
+  },
+  {
+   "off": "0x4051fda",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 EmbedLutFile_opt[2]"
+  },
+  {
+   "off": "0x3fef2da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 PictureProfile_opt[12]"
+  },
+  {
+   "off": "0x3fef35a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 PictureProfile_opt[13]"
+  },
+  {
+   "off": "0x3fef3da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 PictureProfile_opt[14]"
+  },
+  {
+   "off": "0x3fef45a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 PictureProfile_opt[15]"
+  },
+  {
+   "off": "0x3fd61da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[0]"
+  },
+  {
+   "off": "0x3fd625a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[1]"
+  },
+  {
+   "off": "0x3fd62da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[2]"
+  },
+  {
+   "off": "0x3fd635a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[3]"
+  },
+  {
+   "off": "0x3fd63da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[4]"
+  },
+  {
+   "off": "0x3fd645a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[5]"
+  },
+  {
+   "off": "0x3fd64da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[6]"
+  },
+  {
+   "off": "0x3fd655a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[7]"
+  },
+  {
+   "off": "0x3fd65da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[8]"
+  },
+  {
+   "off": "0x3fd665a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[9]"
+  },
+  {
+   "off": "0x3fd66da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[10]"
+  },
+  {
+   "off": "0x3fd675a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[11]"
+  },
+  {
+   "off": "0x3fd67da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[12]"
+  },
+  {
+   "off": "0x3fd685a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[13]"
+  },
+  {
+   "off": "0x3fd68da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[14]"
+  },
+  {
+   "off": "0x3fd695a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[15]"
+  },
+  {
+   "off": "0x3fd69da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[16]"
+  },
+  {
+   "off": "0x3fd6a5a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[17]"
+  },
+  {
+   "off": "0x3fd6ada",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 SelectLUT_opt[18]"
+  },
+  {
+   "off": "0x3fd19da",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 DisplayLUT_opt[0]"
+  },
+  {
+   "off": "0x3fd1a5a",
+   "len": 2,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000",
+   "changed": "0100",
+   "note": "opt col19 DisplayLUT_opt[1]"
+  },
+  {
+   "off": "0x56147e0",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "f0d16e0100000000",
+   "note": "HAITA prmid 1438 (setting_log_shooting) < 2"
+  },
+  {
+   "off": "0x56147f8",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "fcd16e0100000000",
+   "note": "HAITA prmid 1439 (setting_gamut) < 3"
+  },
+  {
+   "off": "0x5614810",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "fcd16e0100000000",
+   "note": "HAITA prmid 1440 (setting_embed_lut_file) < 3"
+  },
+  {
+   "off": "0x5615ed8",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "08d26e0100000000",
+   "note": "HAITA prmid 1683 (setting_select_lut) < 19"
+  },
+  {
+   "off": "0x56182f0",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "f0d16e0100000000",
+   "note": "HAITA prmid 2068 (setting_apply_lut) < 2"
+  },
+  {
+   "off": "0x5639e30",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "08d26e0100000000",
+   "note": "HAITA prmid 7820 (cube_file_import_req) < 19"
+  },
+  {
+   "off": "0x563b618",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "fcd16e0100000000",
+   "note": "HAITA prmid 8075 (setting_base_sensitivity) < 3"
+  },
+  {
+   "off": "0x563b630",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "08d26e0100000000",
+   "note": "HAITA prmid 8076 (setting_pplut1_link) < 19"
+  },
+  {
+   "off": "0x563b648",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "08d26e0100000000",
+   "note": "HAITA prmid 8077 (setting_pplut2_link) < 19"
+  },
+  {
+   "off": "0x563b660",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "08d26e0100000000",
+   "note": "HAITA prmid 8078 (setting_pplut3_link) < 19"
+  },
+  {
+   "off": "0x563b678",
+   "len": 8,
+   "kind": "site",
+   "reloc": 1,
+   "stock": "0cff940200000000",
+   "changed": "08d26e0100000000",
+   "note": "HAITA prmid 8079 (setting_pplut4_link) < 19"
+  },
+  {
+   "off": "0x35e7a64",
+   "len": 4,
+   "kind": "guard",
+   "reloc": 0,
+   "stock": "c0035fd6",
+   "changed": "c0035fd6",
+   "note": "SetDisplayLut+4 ret guard"
+  },
+  {
+   "off": "0x35e7a60",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "3f0000b9",
+   "changed": "08168417",
+   "note": "hook SetDisplayLut"
+  },
+  {
+   "off": "0x35e7a6c",
+   "len": 4,
+   "kind": "guard",
+   "reloc": 0,
+   "stock": "c0035fd6",
+   "changed": "c0035fd6",
+   "note": "SetLutParam+4 ret guard"
+  },
+  {
+   "off": "0x35e7a68",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "3f0000b9",
+   "changed": "ab168417",
+   "note": "hook SetLutParam"
+  },
+  {
+   "off": "0x35e7a74",
+   "len": 4,
+   "kind": "guard",
+   "reloc": 0,
+   "stock": "c0035fd6",
+   "changed": "c0035fd6",
+   "note": "ApplyLut+4 ret guard"
+  },
+  {
+   "off": "0x35e7a70",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "3f0000b9",
+   "changed": "04168417",
+   "note": "hook ApplyLut"
+  },
+  {
+   "off": "0x35e7a7c",
+   "len": 4,
+   "kind": "guard",
+   "reloc": 0,
+   "stock": "c0035fd6",
+   "changed": "c0035fd6",
+   "note": "SetUserLut+4 ret guard"
+  },
+  {
+   "off": "0x35e7a78",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "3f0000b9",
+   "changed": "0f168417",
+   "note": "hook SetUserLut"
+  },
+  {
+   "off": "0x35f4a60",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "000440b9",
+   "changed": "ede18397",
+   "note": "hook PPClamp"
+  },
+  {
+   "off": "0x35ee5b0",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "600641b9",
+   "changed": "1dfb8397",
+   "note": "hook PPClamp4063"
+  },
+  {
+   "off": "0x35f4a74",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "dacb0494",
+   "changed": "23e28397",
+   "note": "hook PP4056"
+  },
+  {
+   "off": "0x35f5560",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "1fc90494",
+   "changed": "82df8397",
+   "note": "hook CL402F"
+  },
+  {
+   "off": "0x35f66fc",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "b8c40494",
+   "changed": "3cdb8397",
+   "note": "hook ISO4029"
+  },
+  {
+   "off": "0x35f7cbc",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "48bf0494",
+   "changed": "bcd58397",
+   "note": "hook DRO4010"
+  },
+  {
+   "off": "0x35eee70",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "dbe20494",
+   "changed": "72f98397",
+   "note": "hook Bulk4063"
+  },
+  {
+   "off": "0x359efb4",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "6b3a0194",
+   "changed": "50398597",
+   "note": "hook Bulk4063Post"
+  }
+ ]
+}

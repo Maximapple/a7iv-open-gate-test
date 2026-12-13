@@ -1,0 +1,220 @@
+{
+ "name": "user3dlut_cp_hooks_a7iv_v1",
+ "camera": "ILCE-7M4",
+ "firmware": "6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
+ "cp_base": "0x108000",
+ "sites": [
+  {
+   "ram_address": "0xa94a0c",
+   "file_off": "0x98ca0c",
+   "old": "80b56f46",
+   "new": "02f7be9e",
+   "note": "ddl_VfxSetMlutPre entry -> b.w k60_mlut_pre"
+  },
+  {
+   "ram_address": "0xa94a34",
+   "file_off": "0x98ca34",
+   "old": "6f4684b0",
+   "new": "b4f6fcb2",
+   "note": "ddl_VfxSetMlutLookname +2 (mod4=0) -> skip-push trampoline"
+  },
+  {
+   "ram_address": "0xa94a58",
+   "file_off": "0x98ca58",
+   "old": "80b56f46",
+   "new": "64f6ecbe",
+   "note": "ddl_VfxSetMlutEiGain entry -> b.w k60_mlut_ei_gain"
+  },
+  {
+   "ram_address": "0xa94a80",
+   "file_off": "0x98ca80",
+   "old": "6f4684b0",
+   "new": "c7f6dc9b",
+   "note": "ddl_VfxSetMlutUserLut +2 (mod4=0) -> skip-push trampoline"
+  },
+  {
+   "ram_address": "0xa94aa4",
+   "file_off": "0x98caa4",
+   "old": "80b56f46",
+   "new": "3df450bd",
+   "note": "ddl_VfxSetMlutOff entry -> b.w k60_mlut_off"
+  },
+  {
+   "ram_address": "0xa95200",
+   "file_off": "0x98d200",
+   "old": "fff716ff",
+   "new": "3df4eef9",
+   "note": "sub_A95144 bl sub_A95030 (mod4=0) -> bl frame_bridge"
+  },
+  {
+   "ram_address": "0xa97e74",
+   "file_off": "0x98fe74",
+   "old": "d0b502af",
+   "new": "42f74eb6",
+   "note": "sub_A97E74 entry (mod4=0) -> b.w preserve_entry_bridge"
+  },
+  {
+   "ram_address": "0xa97ea0",
+   "file_off": "0x98fea0",
+   "old": "fbf79efd",
+   "new": "8ff668f7",
+   "note": "sub_A97E8E bl sub_A939E0 (mod4=0) -> bl preserve_e8e_bridge"
+  },
+  {
+   "ram_address": "0xa64b04",
+   "file_off": "0x95cb04",
+   "old": "d0b502af",
+   "new": "77f780b9",
+   "note": "sub_A64B04 entry (mod4=0) -> b.w uipc_bridge"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0xa94a08",
+   "file_off": "0x98ca08",
+   "len": 4,
+   "bytes": "0007f0bd",
+   "note": "pre-guard for 0xa94a0c"
+  },
+  {
+   "ram_address": "0xa94a10",
+   "file_off": "0x98ca10",
+   "len": 4,
+   "bytes": "84b00368",
+   "note": "post-guard for 0xa94a0c"
+  },
+  {
+   "ram_address": "0xa94a30",
+   "file_off": "0x98ca30",
+   "len": 4,
+   "bytes": "80bd80b5",
+   "note": "pre-guard for 0xa94a34"
+  },
+  {
+   "ram_address": "0xa94a38",
+   "file_off": "0x98ca38",
+   "len": 4,
+   "bytes": "13680021",
+   "note": "post-guard for 0xa94a34"
+  },
+  {
+   "ram_address": "0xa94a54",
+   "file_off": "0x98ca54",
+   "len": 4,
+   "bytes": "04b080bd",
+   "note": "pre-guard for 0xa94a58"
+  },
+  {
+   "ram_address": "0xa94a5c",
+   "file_off": "0x98ca5c",
+   "len": 4,
+   "bytes": "84b01368",
+   "note": "post-guard for 0xa94a58"
+  },
+  {
+   "ram_address": "0xa94a7c",
+   "file_off": "0x98ca7c",
+   "len": 4,
+   "bytes": "80bd80b5",
+   "note": "pre-guard for 0xa94a80"
+  },
+  {
+   "ram_address": "0xa94a84",
+   "file_off": "0x98ca84",
+   "len": 4,
+   "bytes": "1b680021",
+   "note": "post-guard for 0xa94a80"
+  },
+  {
+   "ram_address": "0xa94aa0",
+   "file_off": "0x98caa0",
+   "len": 4,
+   "bytes": "04b080bd",
+   "note": "pre-guard for 0xa94aa4"
+  },
+  {
+   "ram_address": "0xa94aa8",
+   "file_off": "0x98caa8",
+   "len": 4,
+   "bytes": "84b00368",
+   "note": "post-guard for 0xa94aa4"
+  },
+  {
+   "ram_address": "0xa951fc",
+   "file_off": "0x98d1fc",
+   "len": 4,
+   "bytes": "03223146",
+   "note": "pre-guard for 0xa95200"
+  },
+  {
+   "ram_address": "0xa95204",
+   "file_off": "0x98d204",
+   "len": 4,
+   "bytes": "a0b90ca8",
+   "note": "post-guard for 0xa95200"
+  },
+  {
+   "ram_address": "0xa97e70",
+   "file_off": "0x98fe70",
+   "len": 4,
+   "bytes": "000bf0bd",
+   "note": "pre-guard for 0xa97e74"
+  },
+  {
+   "ram_address": "0xa97e78",
+   "file_off": "0x98fe78",
+   "len": 4,
+   "bytes": "0c46faf7",
+   "note": "post-guard for 0xa97e74"
+  },
+  {
+   "ram_address": "0xa97e9c",
+   "file_off": "0x98fe9c",
+   "len": 4,
+   "bytes": "19702146",
+   "note": "pre-guard for 0xa97ea0"
+  },
+  {
+   "ram_address": "0xa97ea4",
+   "file_off": "0x98fea4",
+   "len": 4,
+   "bytes": "00202146",
+   "note": "post-guard for 0xa97ea0"
+  },
+  {
+   "ram_address": "0xa64b00",
+   "file_off": "0x95cb00",
+   "len": 4,
+   "bytes": "fef9c5e7",
+   "note": "pre-guard for 0xa64b04"
+  },
+  {
+   "ram_address": "0xa64b08",
+   "file_off": "0x95cb08",
+   "len": 4,
+   "bytes": "84b00446",
+   "note": "post-guard for 0xa64b04"
+  }
+ ],
+ "summary": {
+  "hook_count": 9,
+  "syms": {
+   "k60_mlut_pre": "0x19778d",
+   "k60_mlut_ei_gain": "0x8f9835",
+   "k60_mlut_config_enable": "0x51cc41",
+   "k60_mlut_off": "0x6d2549",
+   "k60_mlut_frame_apply": "0x591581",
+   "k60_mlut_preserve_bits": "0xaba275",
+   "k60_mlut_preserve_bits_sub": "0x7bc449",
+   "k60_mlut_uipc_ctl": "0x59149d",
+   "k60_mlut_lookname_skip_push": "0x549031",
+   "k60_mlut_user_lut_skip_push": "0x15c23d",
+   "k60_mlut_frame_bridge": "0x6d25e1",
+   "k60_mlut_preserve_entry_bridge": "0x5dab15",
+   "k60_mlut_preserve_e8e_bridge": "0x527d75",
+   "k60_mlut_uipc_bridge": "0x9dbe09"
+  }
+ }
+}

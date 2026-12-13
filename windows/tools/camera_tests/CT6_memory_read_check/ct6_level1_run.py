@@ -709,6 +709,26 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
 }
+# Native 17^3 User 3D-LUT bundle (contrib/a7iv/user3dlut): lutclamp + cp_cave + cp_hooks + ap (100% volatile RAM-only).
+# OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+DESIGN_LIBS["lutclamp_a7iv_v1"] = {
+    36: ("libJit_level36_lutclamp_a7iv_v1.so", "9984c584130548cf29412897ce56ed688f0af2d6e1b42a5e34b9311f7c598b5e"),
+    37: ("libJit_level37_lutclamp_a7iv_v1.so", "dea80168af2d6cde8daeff782ee2f0e0647dcf73727ac6d8a2c8d42feede9d11"),
+    38: ("libJit_level38_lutclamp_a7iv_v1.so", "a9b14c5df438831b7cfe63ada981ccdd7e4193d24cf066990c451111dbc52911"),
+}
+DESIGN_LIBS["user3dlut_ap_a7iv_v1"] = {
+    36: ("libJit_level36_user3dlut_ap_a7iv_v1.so", "eafc2b098cf4ceec294b96b644382ef3c37175659bd38e02406c4eb5c3340475"),
+    37: ("libJit_level37_user3dlut_ap_a7iv_v1.so", "557b8184c7075530b0ffcfb5464b2432cd390616c99b8843df30d9ce3731b08f"),
+    38: ("libJit_level38_user3dlut_ap_a7iv_v1.so", "4d198977779eb651efac10dd89f41536970ed998c8a20c457a3308f9699df419"),
+}
+DESIGN_LIBS["user3dlut_cp_cave_a7iv_v1"] = {
+    16: ("libJit_level16_user3dlut_cp_cave_a7iv_v1.so", "4e52e077f9fd86879e502872594da08dd196e5502ca832ceb30b49c8d67387cc"),
+    17: ("libJit_level17_user3dlut_cp_cave_a7iv_v1.so", "fed30f37433bcf39f0ad7a7680e1e8e0eee1b565b163b8bb3ba419894c91553e"),
+}
+DESIGN_LIBS["user3dlut_cp_hooks_a7iv_v1"] = {
+    16: ("libJit_level16_user3dlut_cp_hooks_a7iv_v1.so", "f00f3f6e4a24581437a18e3764946ccddf5e3f8062da1fafde008c65779d0dfa"),
+    17: ("libJit_level17_user3dlut_cp_hooks_a7iv_v1.so", "5fb6c3926f6652bf1d4d2fb22488b21585b4a660255d983ec36ccf9aca68cf8e"),
+}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]

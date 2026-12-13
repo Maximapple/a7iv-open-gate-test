@@ -35,6 +35,9 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --user-3dlut              append Native 17^3 User 3D-LUT (PPLUT1-4, Display LUT, User1-16 .cube; OFFLINE-EMULATED ONLY)
+    --user-3dlut-only         apply only the 4-step Native 17^3 User 3D-LUT bundle (standalone or with --check / --putback)
+    --user-3dlut-putback      put back the 4-step Native 17^3 User 3D-LUT bundle in reverse order
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -261,6 +264,34 @@ IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# Native 17^3 User 3D-LUT bundle (contrib/a7iv/user3dlut): 100% volatile RAM-only + Backup_write@PLT + 8 clamp.
+# OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+LUTCLAMP_CHECK = (36, "lutclamp_a7iv_v1", "9984c584130548cf29412897ce56ed688f0af2d6e1b42a5e34b9311f7c598b5e", "level3638",
+                  "check lutclamp Backup_write@PLT + 8 clamp sites in appFw.so (read-only)")
+USER3DLUT_AP_CHECK = (36, "user3dlut_ap_a7iv_v1", "eafc2b098cf4ceec294b96b644382ef3c37175659bd38e02406c4eb5c3340475", "level3638",
+                      "check user3dlut AP unlock + /tmp_wbshd/l redirect sites in appFw.so (read-only)")
+LUTCLAMP_APPLY = (37, "lutclamp_a7iv_v1", "dea80168af2d6cde8daeff782ee2f0e0647dcf73727ac6d8a2c8d42feede9d11", "level3638",
+                  "apply lutclamp_a7iv_v1 (Backup_write@PLT + 8 clamp -> 0x016ED010, .bss 0x08F58010..28)")
+USER3DLUT_CP_CAVE = (16, "user3dlut_cp_cave_a7iv_v1", "4e52e077f9fd86879e502872594da08dd196e5502ca832ceb30b49c8d67387cc", "level1617",
+                     "apply user3dlut_cp_cave_a7iv_v1 (CP VFX MLUT engine into 44 isolated XN=0 dead slots)")
+USER3DLUT_CP_HOOKS = (16, "user3dlut_cp_hooks_a7iv_v1", "f00f3f6e4a24581437a18e3764946ccddf5e3f8062da1fafde008c65779d0dfa", "level1617",
+                      "apply user3dlut_cp_hooks_a7iv_v1 (9 aligned CP VFX MLUT hook words)")
+USER3DLUT_AP_APPLY = (37, "user3dlut_ap_a7iv_v1", "557b8184c7075530b0ffcfb5464b2432cd390616c99b8843df30d9ce3731b08f", "level3638",
+                      "apply user3dlut_ap_a7iv_v1 (PPLUT1-4, Display LUT, UIPC bridge, /tmp_wbshd/l RAM redirect)")
+USER3DLUT_AP_PB = (38, "user3dlut_ap_a7iv_v1", "4d198977779eb651efac10dd89f41536970ed998c8a20c457a3308f9699df419", "level3638",
+                   "put back user3dlut_ap_a7iv_v1 (restores hooks, tables, HAITA relocs, and /usr/data/lut strings)")
+USER3DLUT_CP_HOOKS_PB = (17, "user3dlut_cp_hooks_a7iv_v1", "5fb6c3926f6652bf1d4d2fb22488b21585b4a660255d983ec36ccf9aca68cf8e", "level1617",
+                         "put back user3dlut_cp_hooks_a7iv_v1 (restores 9 CP hook words first)")
+USER3DLUT_CP_CAVE_PB = (17, "user3dlut_cp_cave_a7iv_v1", "fed30f37433bcf39f0ad7a7680e1e8e0eee1b565b163b8bb3ba419894c91553e", "level1617",
+                        "put back user3dlut_cp_cave_a7iv_v1 (restores 44 CP dead slots)")
+LUTCLAMP_PB = (38, "lutclamp_a7iv_v1", "a9b14c5df438831b7cfe63ada981ccdd7e4193d24cf066990c451111dbc52911", "level3638",
+               "put back lutclamp_a7iv_v1 (restores Backup_write@PLT + 8 first, then cave)")
+USER3DLUT_STEPS = [LUTCLAMP_APPLY, USER3DLUT_CP_CAVE, USER3DLUT_CP_HOOKS, USER3DLUT_AP_APPLY]
+USER3DLUT_NOTES = [
+    "Native 17^3 User 3D-LUT (PPLUT1-4, Log Shooting Display LUT, User1-16 .cube import from SD /PRIVATE/SONY/PRO/LUT).",
+    "100% volatile RAM-only: redirects LUT cache /usr/data/lut to tmpfs /tmp_wbshd/l and clamps 73 LUT/PP/Log/UserLUT Backup writes at Backup_write@PLT+8.",
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware.",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
 # 2026-12-01 (the owner: "port the additional open gate modes and framerates from the FX2 repo ... add them all as options"): open gate BEYOND 5.7K on a
@@ -863,10 +894,79 @@ def ibisroll_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def user3dlut_standalone(putback, argv):
+    """Standalone apply (--user-3dlut-only), read-only check (--user-3dlut-only --check), or putback (--user-3dlut-putback)."""
+    check_only = "--check" in argv
+    replug = "--replug" in argv
+    if putback:
+        steps = [USER3DLUT_AP_PB, USER3DLUT_CP_HOOKS_PB, USER3DLUT_CP_CAVE_PB, LUTCLAMP_PB]
+        title = "Sony A7 IV (firmware %s) — put back Native 17^3 User 3D-LUT" % FIRMWARE
+    elif check_only:
+        steps = [LUTCLAMP_CHECK, USER3DLUT_AP_CHECK]
+        title = "Sony A7 IV (firmware %s) — check User 3D-LUT AP sites (read-only)" % FIRMWARE
+    else:
+        steps = list(USER3DLUT_STEPS)
+        title = "Sony A7 IV (firmware %s) — Native 17^3 User 3D-LUT (OFFLINE-EMULATED ONLY)" % FIRMWARE
+    if "--selftest" in argv:
+        return offline("--selftest", steps, one=not replug)
+    if "--dry-run" in argv:
+        return offline("--dry-run", steps, one=not replug)
+    say(title)
+    say("-" * 78)
+    say()
+    say("This %s camera RAM in %d steps (%s)." % (
+        "reads (writes nothing)" if check_only else "writes TEMPORARY bytes into",
+        len(steps),
+        "one USB session per step, with a replug in between" if replug else "all in ONE USB session"))
+    say("Nothing is written to flash. A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in USER3DLUT_NOTES:
+        say("  - " + line)
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    verb = "check" if check_only else ("put back" if putback else "apply")
+    if input("Type YES to %s Native 17^3 User 3D-LUT in RAM only: " % verb).strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        import one_session
+        ok, res = one_session.run_steps(steps, shown, clear)
+        if not ok:
+            say()
+            say("STOPPED: %s" % res.get("one_session_stop", "failed"))
+            say(COLD_BOOT)
+            raise SystemExit(1)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            ready = wait_for_drive(first=(n == 1))
+            if not ready:
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            if got:
+                clear = got
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s" % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+    say()
+    say("=" * 78)
+    say("DONE: Native 17^3 User 3D-LUT %s." % ("CHECKED" if check_only else ("PUT BACK" if putback else "APPLIED (RAM only)")))
+    say("=" * 78)
+    say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     say()
+    if "--user-3dlut-only" in sys.argv[1:] or "--user-3dlut-putback" in sys.argv[1:]:
+        if "--user-3dlut-only" in sys.argv[1:] and "--user-3dlut-putback" in sys.argv[1:]:
+            raise SystemExit("--user-3dlut-only and --user-3dlut-putback do not go together. Nothing was sent.")
+        return user3dlut_standalone("--user-3dlut-putback" in sys.argv[1:], sys.argv[1:])
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
@@ -932,6 +1032,7 @@ def main():
     ap.add_argument("--big6", action="store_true", help="one more step at the end: Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (big6_v1; ran on an A7 IV: works)")
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--user-3dlut", action="store_true", help="append Native 17^3 User 3D-LUT (PPLUT1-4, Display LUT, User1-16 .cube; OFFLINE-EMULATED ONLY)")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
@@ -1057,9 +1158,10 @@ def main():
         ddx_extra = [DDX_CAVE, DDX_COMMIT] if ddx_fix else []
         dsq_extra = [DSQ_MENU] if args.dsq_menu else []
         ibis_extra = [IBIS_ROLL_LOCK] if args.ibis_roll_lock else []
+        lut_extra = list(USER3DLUT_STEPS) if args.user_3dlut else []
         big6_extra = [BIG6] if args.big6 else []                                    # last, as in the real run
         return offline("--dry-run" if args.dry_run else "--selftest",
-                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + big6_extra,
+                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + lut_extra + big6_extra,
                        one=not args.replug)
 
     say(st["title"])
@@ -1080,6 +1182,9 @@ def main():
     if args.ibis_roll_lock:
         tail.append(IBIS_ROLL_LOCK)
         st = dict(st, notes=st["notes"] + IBIS_ROLL_LOCK_NOTES)
+    if args.user_3dlut:
+        tail += USER3DLUT_STEPS
+        st = dict(st, notes=st["notes"] + USER3DLUT_NOTES)
     if args.big6:
         tail.append(BIG6)                                                           # last: nothing depends on it
     if st.get("ntsc_only") and family != "NTSC":
