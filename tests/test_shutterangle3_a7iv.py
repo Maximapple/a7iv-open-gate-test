@@ -278,7 +278,8 @@ class ShutterAngle3A7IVTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf8", errors="replace",
         )
         self.assertEqual(r.returncode, 0, (r.stdout[-500:], r.stderr[-500:]))
-        self.assertIn("[PASS] C1 key toggle, dual-plane OSD", r.stdout)
+        self.assertIn("[PASS] real-dispatch C1 key toggle (buf/out cleared), dual-plane OSD", r.stdout)
+        self.assertIn("[PASS] sync hooks (A/B/FF/SQ) + w2=0/1 dial stepping + 3 LR bypasses verified", r.stdout)
 
 
 if __name__ == "__main__":

@@ -712,11 +712,11 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
 # shutterangle3_a7iv_v1 (contrib/a7iv/shutterangle3): True Shutter Angle 3.0 in appFw.so
 # (RX cave at 0x016d3000..0x016d3a40 in dead .rela.dyn ABS64 tail + 15 code hooks, RW state at 0x08f50000).
 # Auto-syncs across File Format / Movie FPS / S&Q FPS, C1 toggles Angle <-> Time in Movie/S&Q S/M/Flex Tv manual,
-# dual-plane angle OSD + FooterTouch. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+# dual-plane angle OSD + FooterTouch. OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
 DESIGN_LIBS["shutterangle3_a7iv_v1"] = {
-    36: ("libJit_level36_shutterangle3_a7iv_v1.so", "1ffacba384d46a904cdbec5a0d09e0a78c3fa8c99bc3d7306de21d9aab45fd94"),
-    37: ("libJit_level37_shutterangle3_a7iv_v1.so", "70ac88acc596f6f223f1c304f3a3b17a603a2532275469bbb71efbb5b411386d"),
-    38: ("libJit_level38_shutterangle3_a7iv_v1.so", "5b52b171e5faf98bf7a0cb0d869ffc68268b13fe09f84bf0e3597cb1dfb56e28"),
+    36: ("libJit_level36_shutterangle3_a7iv_v1.so", "c6232fb745f13cfbe7483b489fd8555da77fe18f168a0300b89dd90a84942dec"),
+    37: ("libJit_level37_shutterangle3_a7iv_v1.so", "e09fa75397ab6a68c557a65dd84a805fb5c75e8f2ec870fbeaec78e906e3cae0"),
+    38: ("libJit_level38_shutterangle3_a7iv_v1.so", "4a357fac5f4d5cc2475404e57cfe7968530acdb25fcb5d2fe5ef016b3f5b0d26"),
 }
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]

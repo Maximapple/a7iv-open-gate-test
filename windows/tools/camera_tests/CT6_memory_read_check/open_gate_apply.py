@@ -266,16 +266,16 @@ IBIS_ROLL_LOCK_NOTES = [
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
 ]
 # True Shutter Angle 3.0 (contrib/a7iv/shutterangle3): 15 hooks + RX cave in appFw.so (180deg..5.6deg, C1 toggle, dual OSD + FooterTouch).
-# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
-SHUTTERANGLE3 = (37, "shutterangle3_a7iv_v1", "70ac88acc596f6f223f1c304f3a3b17a603a2532275469bbb71efbb5b411386d", "level3638",
+# OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+SHUTTERANGLE3 = (37, "shutterangle3_a7iv_v1", "e09fa75397ab6a68c557a65dd84a805fb5c75e8f2ec870fbeaec78e906e3cae0", "level3638",
                  "apply shutterangle3_a7iv_v1 (True Shutter Angle 3.0 in appFw.so: 179 entries; offline-emulated only)")
-SHUTTERANGLE3_PB = (38, "shutterangle3_a7iv_v1", "5b52b171e5faf98bf7a0cb0d869ffc68268b13fe09f84bf0e3597cb1dfb56e28", "level3638",
+SHUTTERANGLE3_PB = (38, "shutterangle3_a7iv_v1", "4a357fac5f4d5cc2475404e57cfe7968530acdb25fcb5d2fe5ef016b3f5b0d26", "level3638",
                     "put back shutterangle3_a7iv_v1 (restore 15 appFw.so hooks and zero RX cave)")
 SHUTTERANGLE3_NOTES = [
     "True Shutter Angle 3.0 (shutterangle3_a7iv_v1): Movie S/M, S&Q S/M, and Flexible Exposure Tv manual lock shutter angle (180deg default; C1 toggles Angle <-> Time).",
     "Auto-adjusts shutter speed on File Format, Movie FPS, and S&Q FPS changes; renders degree symbol on OSD & FooterTouch.",
     "100% volatile RAM-only; a cold boot restores stock.",
-    "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware.",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
 # 2026-12-01 (the owner: "port the additional open gate modes and framerates from the FX2 repo ... add them all as options"): open gate BEYOND 5.7K on a
