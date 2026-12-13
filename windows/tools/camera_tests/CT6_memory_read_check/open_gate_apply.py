@@ -15,6 +15,8 @@ It also asks whether to switch the camera's movie noise reduction off (temporal 
 All the steps go to the camera in ONE USB connection (one_session.py): no unplugging between steps.
 
     --ntsc / --pal   answer that question on the command line
+    --firmware VERSION   the firmware version the camera shows (must be 6.02), so the script does not ask for it
+    -y, --yes        confirmed already: do not ask to type YES (the other checks still run)
     --nr-off / --nr-on   temporal + spatial noise reduction off, or kept, without the question
     --nrv-off / --nrs-off   temporal 3DNR off alone / spatial CamNrs off alone
     --lim28-off      high-ISO post-spatial limiter LIM28 off (combines with --nr-off or --nrs-off via nrslim28off_v1)
@@ -441,6 +443,36 @@ def ask_nr():
     raise SystemExit("Neither OFF, ALL nor Enter. Nothing was sent.")
 
 
+def confirmed(argv):
+    """YES before anything is sent: typed, or -y / --yes on the command line (confirmed beforehand, e.g. in the desktop window's
+    Apply popup). Every other check still runs and still stops the run."""
+    if "-y" in argv or "--yes" in argv:
+        say("Confirmed on the command line (-y): writing these temporary settings to the camera.")
+        return True
+    return input("Type YES to write these temporary settings to the camera: ").strip() == "YES"
+
+
+def firmware_shown(argv):
+    """The firmware version the camera shows: from --firmware VERSION (or --firmware=VERSION) if given, else asked.
+    Either way it must be FIRMWARE, or nothing is sent."""
+    shown = None
+    for i, a in enumerate(argv):
+        if a == "--firmware":
+            if i + 1 >= len(argv):
+                raise SystemExit("--firmware needs the version the camera shows, e.g. --firmware %s. Nothing was sent." % FIRMWARE)
+            shown = argv[i + 1]
+        elif a.startswith("--firmware="):
+            shown = a.split("=", 1)[1]
+    if shown is None:
+        shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ")
+    else:
+        say("Firmware version the camera's menu (--firmware): %s" % shown.strip())
+    shown = shown.strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    return shown
+
+
 def ask_ddx():
     say()
     say("Open-gate dead/hot-pixel fix (ddxbase_a7iv_v1, Issue #18): 2 RAM-only steps redirecting open-gate defect")
@@ -678,10 +710,8 @@ def ddx_fix_standalone(putback, argv):
         say("  - Apply order: writes the 39 dead-code cave words FIRST (unreachable), then the single commit word at 0x7d9ea4.")
     say()
     check_libraries(steps)
-    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
-    if shown != FIRMWARE:
-        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
-    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+    shown = firmware_shown(sys.argv[1:])
+    if not confirmed(sys.argv[1:]):
         raise SystemExit("Not confirmed. Nothing was sent.")
     clear = last_result_sha()
     if not replug:
@@ -731,10 +761,8 @@ def big6_standalone(putback, argv):
         say("  - Before putting back, set the key back to another function: a key left on HOME does nothing afterwards.")
     say()
     check_libraries(steps)
-    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
-    if shown != FIRMWARE:
-        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
-    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+    shown = firmware_shown(sys.argv[1:])
+    if not confirmed(sys.argv[1:]):
         raise SystemExit("Not confirmed. Nothing was sent.")
     one_session_apply(steps, shown, "ALL", last_result_sha())
     say()
@@ -774,10 +802,8 @@ def nr_standalone(putback, argv):
         say("  - Putback uses level-17 helpers to restore stock 0x00 bytes on the selected switches.")
     say()
     check_libraries(steps)
-    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
-    if shown != FIRMWARE:
-        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
-    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+    shown = firmware_shown(sys.argv[1:])
+    if not confirmed(sys.argv[1:]):
         raise SystemExit("Not confirmed. Nothing was sent.")
     clear = last_result_sha()
     if not replug:
@@ -829,10 +855,8 @@ def ibisroll_standalone(putback, argv):
         say("  - " + line)
     say()
     check_libraries(steps)
-    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
-    if shown != FIRMWARE:
-        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
-    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+    shown = firmware_shown(sys.argv[1:])
+    if not confirmed(sys.argv[1:]):
         raise SystemExit("Not confirmed. Nothing was sent.")
     clear = last_result_sha()
     if not replug:
@@ -934,6 +958,9 @@ def main():
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
+    ap.add_argument("-y", "--yes", action="store_true", help="confirmed already: do not ask to type YES before sending (every other check still runs)")
+    ap.add_argument("--firmware", metavar="VERSION", help="the firmware version the camera shows (Menu > Setup > Version), "
+                                                         "so the script does not ask; it must be %s or nothing is sent" % FIRMWARE)
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
     ap.add_argument("--pal", action="store_true", help="the camera's NTSC/PAL Selector is on PAL (25p, XAVC S 4K): step 2 is the design for drive mode 0x880 (F965)")
     ap.add_argument("--dry-run", action="store_true", help="show what each step would send, on a simulated camera; nothing is sent")
@@ -1136,10 +1163,8 @@ def main():
         say("    If the picture looks stretched or the camera restarts, say so.")
     say()
     check_libraries(steps)
-    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
-    if shown != FIRMWARE:
-        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
-    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+    shown = firmware_shown(sys.argv[1:])
+    if not confirmed(sys.argv[1:]):
         raise SystemExit("Not confirmed. Nothing was sent.")
 
     clear = last_result_sha()
