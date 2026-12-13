@@ -140,6 +140,15 @@ Ported from the FX2 and A7C II kits and from the A7 IV's own private tests. **Ev
 
 Please report what ran, with the camera_private folders, and the clip's properties (MediaInfo: size, frame rate, codec).
 
+### Suppress Common Modal Popups (`--suppress-popups`, `--suppress-hs10bit`, `--suppress-ntsc-pal`)
+
+**OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
+
+100% volatile RAM-only `appFw.so` patches implementing Erlla Method 13 (`contrib/a7iv/suppress_popups`, zero flash/NAND/`Backup.bin`/`sdboot-loader` writes):
+
+- `hs10bit_a7iv_v1` (31 sites, `0x45c` → `0x4cf`): suppresses the XAVC HS 4:2:2 10bit playback environment popup across File Format, Rec Setting option rows, Fn, S&Q, and Timelapse. **`hs10bit` takes effect immediately in RAM.**
+- `ntscpal_a7iv_v1` (2 sites, `0x379` / `0x381`): skips `"Running on NTSC."` / `"Running on PAL."` checks in `rep_boot_controller::init`. **`ntsc-pal` applies to warm standby/resume cycles only** (not cold boot, because a cold boot reloads `appFw.so` from flash).
+
 ## Licence and credit
 
 Copyright (C) 2026 Arcane Lantern — https://github.com/ArcaneLantern

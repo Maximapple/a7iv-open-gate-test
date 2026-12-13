@@ -151,6 +151,55 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "Suppress Popups check (read-only)",
+   "args": [
+    "--suppress-popups-check"
+   ],
+   "text": "READ-ONLY check (level 36) for hs10bit_a7iv_v1 (31 sites) and ntscpal_a7iv_v1 (2 sites) in appFw.so. Zero writes. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Suppress XAVC HS 4:2:2 10bit popup only (RAM-only)",
+   "args": [
+    "--suppress-hs10bit-only"
+   ],
+   "text": "Standalone RAM-only appFw.so patch (hs10bit_a7iv_v1, level 37, 31 sites 0x45c -> 0x4cf): takes effect immediately in RAM. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Put back XAVC HS 4:2:2 10bit popup",
+   "args": [
+    "--suppress-hs10bit-putback"
+   ],
+   "text": "Put back hs10bit_a7iv_v1 (level 38): restores 31 sites to stock in appFw.so. Cold boot also restores stock."
+  },
+  {
+   "name": "Suppress NTSC/PAL popup only (warm resume only)",
+   "args": [
+    "--suppress-ntsc-pal-only"
+   ],
+   "text": "Standalone RAM-only appFw.so patch (ntscpal_a7iv_v1, level 37, 2 sites 0x379/0x381): applies to warm standby/resume cycles only (not cold boot). OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Put back NTSC/PAL popup",
+   "args": [
+    "--suppress-ntsc-pal-putback"
+   ],
+   "text": "Put back ntscpal_a7iv_v1 (level 38): restores 2 cbz w21 branches in appFw.so."
+  },
+  {
+   "name": "Suppress both popups (hs10bit + ntsc-pal, RAM-only)",
+   "args": [
+    "--suppress-popups-only"
+   ],
+   "text": "Standalone RAM-only appFw.so patches (hs10bit_a7iv_v1 + ntscpal_a7iv_v1): hs10bit takes effect immediately in RAM while ntsc-pal applies to warm standby/resume cycles only (not cold boot). OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Put back both popups",
+   "args": [
+    "--suppress-popups-putback"
+   ],
+   "text": "Put back hs10bit_a7iv_v1 and ntscpal_a7iv_v1 (level 38) in appFw.so."
   }
  ],
  "choices": [
@@ -295,6 +344,22 @@
    ],
    "default": false,
    "text": "The old way: each step in its own USB connection, with an unplug and replug of the cable in between. Off: every step in ONE connection (faster, no replugging)."
+  },
+  {
+   "name": "Suppress XAVC HS 4:2:2 10bit popup (RAM-only)",
+   "args": [
+    "--suppress-hs10bit"
+   ],
+   "default": false,
+   "text": "Appends hs10bit_a7iv_v1 (level 37, 31 sites 0x45c -> 0x4cf in appFw.so): takes effect immediately in RAM. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Suppress NTSC/PAL popup (warm resume only)",
+   "args": [
+    "--suppress-ntsc-pal"
+   ],
+   "default": false,
+   "text": "Appends ntscpal_a7iv_v1 (level 37, 2 sites 0x379/0x381 in appFw.so): applies to warm standby/resume cycles only (not cold boot). OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
   }
  ],
  "extra": [
@@ -311,7 +376,10 @@
   "--no-lcd32",
   "--old-lcd",
   "--no-meta",
-  "--rate100"
+  "--rate100",
+  "--suppress-hs10bit",
+  "--suppress-ntsc-pal",
+  "--suppress-popups"
  ],
  "modes": [
   {

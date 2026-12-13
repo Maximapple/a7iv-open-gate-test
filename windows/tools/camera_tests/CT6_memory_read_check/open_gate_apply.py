@@ -35,6 +35,15 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --suppress-popups         append Erlla Method 13 popup suppression (hs10bit_a7iv_v1 + ntscpal_a7iv_v1, or filtered by --popup-mode;
+                              hs10bit takes effect immediately in RAM; ntsc-pal applies to warm standby/resume cycles only, not cold boot;
+                              OFFLINE-EMULATED ONLY — not yet tested on physical hardware)
+    --suppress-hs10bit        append XAVC HS 4:2:2 10bit caution 0x45c -> 0x4cf suppression (hs10bit_a7iv_v1, level 37; immediate in RAM)
+    --suppress-ntsc-pal       append NTSC/PAL caution 0x379/0x381 suppression (ntscpal_a7iv_v1, level 37; warm standby/resume cycles only)
+    --popup-mode MODE         select popup group for --suppress-popups*: both (default), hs10bit, or ntsc-pal
+    --suppress-popups-check / --suppress-hs10bit-check / --suppress-ntsc-pal-check       read-only level 36 check
+    --suppress-popups-only / --suppress-hs10bit-only / --suppress-ntsc-pal-only          apply standalone (level 37)
+    --suppress-popups-putback / --suppress-hs10bit-putback / --suppress-ntsc-pal-putback put back (level 38)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -261,6 +270,26 @@ IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# Erlla Method 13 popup suppression (contrib/a7iv/suppress_popups): volatile RAM-only appFw.so patches (zero flash/Backup writes).
+# OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+HS10BIT_CHECK = (36, "hs10bit_a7iv_v1", "ed2186940630aae77694239edb2f724a30f08255aee15e39f42ddcea3ea142a0", "level3638",
+                 "check (read-only) hs10bit_a7iv_v1: 18 guards and 31 sites (caution 0x45c -> 0x4cf) in appFw.so")
+HS10BIT_APPLY = (37, "hs10bit_a7iv_v1", "f6f36ba3d2600efa287115518d9e738cd859c8075a12ef695200cad5fcb42b16", "level3638",
+                 "apply hs10bit_a7iv_v1 (suppress XAVC HS 4:2:2 10bit caution 0x45c -> 0x4cf in appFw.so; immediate in RAM; offline-emulated only)")
+HS10BIT_PUTBACK = (38, "hs10bit_a7iv_v1", "c88bb01fde1062d81a345268dbdc9c98e60eb60ff731b057fb8cbc33c92e9ae7", "level3638",
+                   "put back hs10bit_a7iv_v1 (restore 31 sites to stock 0x45c / branches in appFw.so)")
+NTSCPAL_CHECK = (36, "ntscpal_a7iv_v1", "6d695c7e80e551d93525429a9169011019da57bc045bafc12429ac800547e181", "level3638",
+                 "check (read-only) ntscpal_a7iv_v1: 5 guards and 2 sites (0x2108ad0, 0x2108fdc) in appFw.so")
+NTSCPAL_APPLY = (37, "ntscpal_a7iv_v1", "5224a6193c3100ce10907fc161cec368b64d70949bf43a93ac6cfd8d03895099", "level3638",
+                 "apply ntscpal_a7iv_v1 (skip NTSC/PAL cautions 0x379/0x381 in appFw.so; warm standby/resume cycles only; offline-emulated only)")
+NTSCPAL_PUTBACK = (38, "ntscpal_a7iv_v1", "ed337297b4c356ebbf6c2738cfb1d549bfc6e519640dd3cb0ba5ffd9b4be44c8", "level3638",
+                   "put back ntscpal_a7iv_v1 (restore 2 cbz w21 branches in appFw.so)")
+SUPPRESS_POPUPS_NOTES = [
+    "Suppress Popups (Erlla Method 13): 100% volatile RAM-only appFw.so patches (zero flash, NAND, Backup.bin, or sdboot-loader writes).",
+    "hs10bit (hs10bit_a7iv_v1, 31 sites, 0x45c -> 0x4cf): takes effect immediately in RAM.",
+    "ntsc-pal (ntscpal_a7iv_v1, 2 sites, 0x379/0x381): applies to warm standby/resume cycles only (not cold boot).",
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware.",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
 # 2026-12-01 (the owner: "port the additional open gate modes and framerates from the FX2 repo ... add them all as options"): open gate BEYOND 5.7K on a
@@ -542,6 +571,8 @@ def outcome(folder, facts_key):
         return True, "done", sha
     if f.get("nothing_to_do"):
         return True, "already in place, nothing to do", sha
+    if facts_key == "level3638" and f.get("verb") == "check (read-only)" and f.get("verdict") in ("READY", "APPLIED", "PARTLY APPLIED"):
+        return True, "check " + f["verdict"], sha
     why = "; ".join((f.get("refused") or []) + (f.get("problems") or [])) or "see the lines above"
     return False, ("a step failed and was put back: " if f.get("undone") else "not done: ") + why, sha
 
@@ -863,10 +894,93 @@ def ibisroll_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def _popup_steps(action_kind: str, mode: str) -> list:
+    idx = {"check": 0, "apply": 1, "putback": 2}[action_kind]
+    pairs = {
+        "hs10bit": [(HS10BIT_CHECK, HS10BIT_APPLY, HS10BIT_PUTBACK)],
+        "ntsc-pal": [(NTSCPAL_CHECK, NTSCPAL_APPLY, NTSCPAL_PUTBACK)],
+        "both": [(HS10BIT_CHECK, HS10BIT_APPLY, HS10BIT_PUTBACK), (NTSCPAL_CHECK, NTSCPAL_APPLY, NTSCPAL_PUTBACK)],
+    }
+    return [t[idx] for t in pairs[mode]]
+
+
+def _parse_popup_mode(argv: list[str]) -> str:
+    if "--popup-mode" in argv:
+        i = argv.index("--popup-mode")
+        if i + 1 >= len(argv) or argv[i + 1] not in ("both", "hs10bit", "ntsc-pal"):
+            raise SystemExit("--popup-mode requires one of: both, hs10bit, ntsc-pal. Nothing was sent.")
+        return argv[i + 1]
+    return "both"
+
+
+def suppress_popups_standalone(action_kind: str, mode: str, argv: list[str]):
+    """Standalone Erlla Method 13 popup suppression check / apply / put back."""
+    replug = "--replug" in argv
+    steps = _popup_steps(action_kind, mode)
+    title = f"Sony A7 IV (firmware {FIRMWARE}) — suppress popups ({mode}) {action_kind} (OFFLINE-EMULATED ONLY)"
+    if "--selftest" in argv:
+        return offline("--selftest", steps, one=not replug)
+    if "--dry-run" in argv:
+        return offline("--dry-run", steps, one=not replug)
+    say(title)
+    say("-" * 78)
+    say()
+    if action_kind == "check":
+        say("This is READ-ONLY (zero memory writes): checks guards and sites in appFw.so.")
+    else:
+        say("This writes TEMPORARY bytes into appFw.so in camera RAM (zero flash, NAND, or Backup.bin writes).")
+        say("A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in SUPPRESS_POPUPS_NOTES:
+        say("  - " + line)
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if action_kind != "check" and input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            ready = wait_for_drive(first=(n == 1))
+            if not ready:
+                raise SystemExit("STOPPED before step %d: the camera did not show as a USB drive." % n)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            if got:
+                clear = got
+            if not ok:
+                raise SystemExit("STOPPED at step %d: %s" % (n, text))
+    say()
+    say("=" * 78)
+    say(f"DONE: suppress popups ({mode}) {action_kind} complete.")
+    say("=" * 78)
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     say()
+    popup_standalone_flags = [
+        ("--suppress-popups-check", "check", None),
+        ("--suppress-popups-only", "apply", None),
+        ("--suppress-popups-putback", "putback", None),
+        ("--suppress-hs10bit-check", "check", "hs10bit"),
+        ("--suppress-hs10bit-only", "apply", "hs10bit"),
+        ("--suppress-hs10bit-putback", "putback", "hs10bit"),
+        ("--suppress-ntsc-pal-check", "check", "ntsc-pal"),
+        ("--suppress-ntsc-pal-only", "apply", "ntsc-pal"),
+        ("--suppress-ntsc-pal-putback", "putback", "ntsc-pal"),
+    ]
+    chosen_pop = [(f, act, m) for f, act, m in popup_standalone_flags if f in sys.argv[1:]]
+    if len(chosen_pop) > 1:
+        raise SystemExit("Choose only one --suppress-*-check / -only / -putback flag. Nothing was sent.")
+    if chosen_pop:
+        _, act, fixed_mode = chosen_pop[0]
+        mode = fixed_mode or _parse_popup_mode(sys.argv[1:])
+        return suppress_popups_standalone(act, mode, sys.argv[1:])
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
@@ -932,6 +1046,13 @@ def main():
     ap.add_argument("--big6", action="store_true", help="one more step at the end: Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (big6_v1; ran on an A7 IV: works)")
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--suppress-popups", action="store_true", help="append popup suppression (hs10bit_a7iv_v1 + ntscpal_a7iv_v1, or filtered by --popup-mode; "
+                                                                  "hs10bit takes effect immediately in RAM; ntsc-pal applies to warm standby/resume cycles only, not cold boot; "
+                                                                  "OFFLINE-EMULATED ONLY — not yet tested on physical hardware)")
+    ap.add_argument("--suppress-hs10bit", action="store_true", help="append XAVC HS 4:2:2 10bit caution 0x45c -> 0x4cf suppression (hs10bit_a7iv_v1, level 37; immediate in RAM; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--suppress-ntsc-pal", action="store_true", help="append NTSC/PAL caution 0x379/0x381 suppression (ntscpal_a7iv_v1, level 37; warm standby/resume cycles only, not cold boot; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--popup-mode", choices=("both", "hs10bit", "ntsc-pal"), default="both",
+                    help="popup group for --suppress-popups (default: both); hs10bit is immediate in RAM, ntsc-pal applies to warm standby/resume cycles only")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
@@ -1057,9 +1178,16 @@ def main():
         ddx_extra = [DDX_CAVE, DDX_COMMIT] if ddx_fix else []
         dsq_extra = [DSQ_MENU] if args.dsq_menu else []
         ibis_extra = [IBIS_ROLL_LOCK] if args.ibis_roll_lock else []
+        pop_extra = []
+        if args.suppress_popups:
+            pop_extra += _popup_steps("apply", args.popup_mode)
+        if args.suppress_hs10bit and HS10BIT_APPLY not in pop_extra:
+            pop_extra.append(HS10BIT_APPLY)
+        if args.suppress_ntsc_pal and NTSCPAL_APPLY not in pop_extra:
+            pop_extra.append(NTSCPAL_APPLY)
         big6_extra = [BIG6] if args.big6 else []                                    # last, as in the real run
         return offline("--dry-run" if args.dry_run else "--selftest",
-                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + big6_extra,
+                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + pop_extra + big6_extra,
                        one=not args.replug)
 
     say(st["title"])
@@ -1080,6 +1208,16 @@ def main():
     if args.ibis_roll_lock:
         tail.append(IBIS_ROLL_LOCK)
         st = dict(st, notes=st["notes"] + IBIS_ROLL_LOCK_NOTES)
+    if args.suppress_popups or args.suppress_hs10bit or args.suppress_ntsc_pal:
+        pop_steps = []
+        if args.suppress_popups:
+            pop_steps += _popup_steps("apply", args.popup_mode)
+        if args.suppress_hs10bit and HS10BIT_APPLY not in pop_steps:
+            pop_steps.append(HS10BIT_APPLY)
+        if args.suppress_ntsc_pal and NTSCPAL_APPLY not in pop_steps:
+            pop_steps.append(NTSCPAL_APPLY)
+        tail += pop_steps
+        st = dict(st, notes=st["notes"] + SUPPRESS_POPUPS_NOTES)
     if args.big6:
         tail.append(BIG6)                                                           # last: nothing depends on it
     if st.get("ntsc_only") and family != "NTSC":
