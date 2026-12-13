@@ -151,6 +151,34 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "5.7K open gate volatile apply",
+   "args": [
+    "--real57-vol"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware: 5.7K (5760x3840) using volatile Movie-only HsTypeToIndex (og57cp_volatile_a7iv_v1, zero BKID 0x00030072 NVRAM writes; Still and S&Q remain 100% stock)."
+  },
+  {
+   "name": "5.7K open gate volatile putback",
+   "args": [
+    "--real57-vol-putback"
+   ],
+   "text": "Put back og57cp_volatile_a7iv_v1 (level 17): restores the 4 HsTypeToIndex .text sites and 4 RAM table words."
+  },
+  {
+   "name": "Volatile HsTypeToIndex apply",
+   "args": [
+    "--vol-hstype"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware: standalone volatile Movie-only HsTypeToIndex .text patch (volatile_hstype_a7iv_602, zero BKID 0x00030072 NVRAM writes)."
+  },
+  {
+   "name": "Volatile HsTypeToIndex putback",
+   "args": [
+    "--vol-hstype-putback"
+   ],
+   "text": "Put back standalone volatile Movie-only HsTypeToIndex (volatile_hstype_a7iv_602, level 17)."
   }
  ],
  "choices": [

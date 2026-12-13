@@ -35,6 +35,12 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --vol-hstype              apply standalone volatile Movie-only HsTypeToIndex (volatile_hstype_a7iv_602, level 16;
+                              zero BKID 0x00030072 NVRAM writes; OFFLINE-EMULATED ONLY)
+    --vol-hstype-putback      put back standalone volatile Movie-only HsTypeToIndex (level 17)
+    --real57-vol              5.7K (5760x3840) using drop-in volatile og57cp_volatile_a7iv_v1 (zero BKID 0x00030072
+                              NVRAM writes; OFFLINE-EMULATED ONLY — not yet tested on physical hardware)
+    --real57-vol-putback      put back og57cp_volatile_a7iv_v1 (level 17)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -261,6 +267,21 @@ IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# Volatile Movie-only HsTypeToIndex & drop-in volatile 5.7K og57cp (contrib/a7iv/volatile_hstype).
+# Zero writes to 0x0143c9b8 / BKID 0x00030072. OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+VOL_HSTYPE = (16, "volatile_hstype_a7iv_602", "a3956fe5043903b7a55ba24760fc9705160f421a6e8da7a01cce410f100c5c9b", "level1617",
+              "apply volatile Movie-only HsTypeToIndex volatile_hstype_a7iv_602 (zero BKID 0x00030072 NVRAM writes; OFFLINE-EMULATED ONLY)")
+VOL_HSTYPE_PB = (17, "volatile_hstype_a7iv_602", "732e09eb492be8c547a2962ec8f12205201aa7d0837f54b9c589c93cf57a7167", "level1617",
+                 "put back volatile Movie-only HsTypeToIndex volatile_hstype_a7iv_602")
+OUT_57_VOL = (16, "og57cp_volatile_a7iv_v1", "47c503481264cc8fe902810e5db9a3a7a2b74051cad21784478bdb64a4301979", "level1617",
+              "apply drop-in volatile 5.7K og57cp_volatile_a7iv_v1 (4 .text + 4 RAM words; zero BKID 0x00030072 NVRAM writes; OFFLINE-EMULATED ONLY)")
+OUT_57_VOL_PB = (17, "og57cp_volatile_a7iv_v1", "d249802cfedeafc1ae96c6cc8f4b07ddbb0ec094e8dcd474863d76ef24daf26e", "level1617",
+                 "put back drop-in volatile 5.7K og57cp_volatile_a7iv_v1")
+VOL_HSTYPE_NOTES = [
+    "Volatile Movie-only HsTypeToIndex (0x00430da2..0x00430db2): enables 4 scaler units in Movie 4K while Still & S&Q remain 100% stock.",
+    "Zero writes to 0x0143c9b8 (BKID 0x00030072 CamShadow); guarded on 0x0143c9b8 == 0x00000000.",
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware.",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
 # 2026-12-01 (the owner: "port the additional open gate modes and framerates from the FX2 repo ... add them all as options"): open gate BEYOND 5.7K on a
@@ -863,10 +884,75 @@ def ibisroll_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def vol_hstype_standalone(putback, argv, combined=False):
+    """Standalone apply/putback for volatile_hstype_a7iv_602 or og57cp_volatile_a7iv_v1."""
+    replug = "--replug" in argv
+    if combined:
+        steps = [OUT_57_VOL_PB if putback else OUT_57_VOL]
+        label = "og57cp_volatile_a7iv_v1"
+    else:
+        steps = [VOL_HSTYPE_PB if putback else VOL_HSTYPE]
+        label = "volatile_hstype_a7iv_602"
+    title = ("Sony A7 IV (firmware %s) — put back %s" % (FIRMWARE, label) if putback
+             else "Sony A7 IV (firmware %s) — %s (OFFLINE-EMULATED ONLY)" % (FIRMWARE, label))
+    if "--selftest" in argv:
+        return offline("--selftest", steps, one=not replug)
+    if "--dry-run" in argv:
+        return offline("--dry-run", steps, one=not replug)
+    say(title)
+    say("-" * 78)
+    say()
+    say("This writes TEMPORARY bytes into coprocessor RAM via DMA (zero 0x0143c9b8 / BKID 0x00030072 NVRAM writes).")
+    say("A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in VOL_HSTYPE_NOTES:
+        say("  - " + line)
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            if got:
+                clear = got
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s" % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+    say()
+    say("=" * 78)
+    say("DONE: %s PUT BACK." % label if putback else "DONE: %s APPLIED (RAM only)." % label)
+    say("=" * 78)
+    say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     say()
+    if "--vol-hstype" in sys.argv[1:] or "--vol-hstype-putback" in sys.argv[1:]:
+        if "--vol-hstype" in sys.argv[1:] and "--vol-hstype-putback" in sys.argv[1:]:
+            raise SystemExit("--vol-hstype and --vol-hstype-putback do not go together. Nothing was sent.")
+        return vol_hstype_standalone("--vol-hstype-putback" in sys.argv[1:], sys.argv[1:], combined=False)
+    if "--real57-vol-putback" in sys.argv[1:]:
+        return vol_hstype_standalone(True, sys.argv[1:], combined=True)
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
@@ -886,6 +972,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.set_defaults(hs_only=False, with_xavc_s=False, test=None, lcd32=False, cycle=False, spatial=False, spatial_only=False)
     ap.add_argument("--real57", action="store_true", help="the real 5760x3840 state (F906): first scaler 5760x3840 (og57n_v1), XAVC HS 4K at 24p, with the rear-screen steps")
+    ap.add_argument("--real57-vol", action="store_true", help="5.7K (5760x3840) using drop-in volatile og57cp_volatile_a7iv_v1 (zero BKID 0x00030072 NVRAM writes; OFFLINE-EMULATED ONLY — not yet tested on physical hardware)")
     ap.add_argument("--si", action="store_true", help="XAVC S-I 4K (All-Intra, AVC 4:2:2 10-bit, both encoder cores) as well: one more encoder step after the state's, at 3840x2560 or "
                     "5760x3840 (the 5.7K one ran at 24p, F1014; the 3840x2560 one has not run). Set File Format XAVC S-I 4K. A V90 card")
     ap.add_argument("--si-hevc", dest="si_hevc", action="store_true", help="XAVC S-I 4K recorded as HEVC (H.265), I pictures only (every frame a sync sample): one more encoder step "
@@ -939,8 +1026,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="show what each step would send, on a simulated camera; nothing is sent")
     ap.add_argument("--selftest", action="store_true", help="run each step's self-test on a simulated camera; nothing is sent")
     args = ap.parse_args()
-    if sum(bool(x) for x in (args.test, args.hs_only, args.real57, args.size)) > 1:
-        raise SystemExit("--test, --hs-only, --real57 and --size do not go together. Nothing was sent.")
+    if sum(bool(x) for x in (args.test, args.hs_only, args.real57, args.real57_vol, args.size)) > 1:
+        raise SystemExit("--test, --hs-only, --real57, --real57-vol and --size do not go together. Nothing was sent.")
     beyond = args.size in BEYOND_SIZES
     if beyond and (args.rate100 or args.no_meta):
         raise SystemExit("--rate100 and --no-meta do not go with these sizes: they have one encoder step (300 Mbps, headers at the real size). Nothing was sent.")
@@ -948,7 +1035,12 @@ def main():
         raise SystemExit("--rate100 does not go with 6912x2880 (--no-meta gives the classic step with the menu's bit rate). Nothing was sent.")
     if beyond and args.ntsc:
         raise SystemExit("--size %s is for a camera set to PAL (XAVC S 4K 25p, drive mode 0x880): the sensor steps of these sizes exist for PAL only. Nothing was sent." % args.size)
-    st = STATES[args.test or (("beyond-" if beyond else "size-") + args.size if args.size else "real57" if args.real57 else "hs-only" if args.hs_only else "default")]
+    st = STATES[args.test or (("beyond-" if beyond else "size-") + args.size if args.size else "real57" if (args.real57 or args.real57_vol) else "hs-only" if args.hs_only else "default")]
+    if args.real57_vol:
+        st = dict(st,
+                  steps=[OUT_57_VOL if x == OUT_57 else x for x in st["steps"]],
+                  title="Open gate for the Sony A7 IV: 5.7K (5760x3840) volatile HsTypeToIndex (OFFLINE-EMULATED ONLY)",
+                  notes=list(st["notes"]) + ["OFFLINE-EMULATED ONLY — not yet tested on physical hardware (og57cp_volatile_a7iv_v1; zero 0x0143c9b8 / BKID 0x00030072 writes)."])
     steps, formats, size = st["steps"], st["formats"], st["size"]
     if args.lcd32 and LCD_32 not in steps:
         steps = steps + [LCD_32]

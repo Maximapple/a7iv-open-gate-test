@@ -709,6 +709,17 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
 }
+# volatile_hstype_a7iv_602 & og57cp_volatile_a7iv_v1 (contrib/a7iv/volatile_hstype):
+# Movie-only HsTypeToIndex (0x00430da2..0x00430db2) with ZERO writes to 0x0143c9b8 (BKID 0x00030072).
+# OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+DESIGN_LIBS["volatile_hstype_a7iv_602"] = {
+    16: ("libJit_level16_volatile_hstype_a7iv_602.so", "a3956fe5043903b7a55ba24760fc9705160f421a6e8da7a01cce410f100c5c9b"),
+    17: ("libJit_level17_volatile_hstype_a7iv_602.so", "732e09eb492be8c547a2962ec8f12205201aa7d0837f54b9c589c93cf57a7167"),
+}
+DESIGN_LIBS["og57cp_volatile_a7iv_v1"] = {
+    16: ("libJit_level16_og57cp_volatile_a7iv_v1.so", "47c503481264cc8fe902810e5db9a3a7a2b74051cad21784478bdb64a4301979"),
+    17: ("libJit_level17_og57cp_volatile_a7iv_v1.so", "d249802cfedeafc1ae96c6cc8f4b07ddbb0ec094e8dcd474863d76ef24daf26e"),
+}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]

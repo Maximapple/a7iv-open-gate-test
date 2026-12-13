@@ -1,0 +1,183 @@
+{
+ "design": "og57cp_volatile_a7iv_v1",
+ "model": "ILCE-7M4 (A7 IV)",
+ "firmware": "6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "persistent_writes": false,
+ "replaces": "og57cp_v3 (omits 0x0143c9b8 / BKID 0x00030072 write; uses volatile Movie-only HsTypeToIndex)",
+ "artifact_sha256": {
+  "cpapp-b.bin": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b"
+ },
+ "sites": [
+  {
+   "id": "H1",
+   "ram_address": "0x00430da2",
+   "file_off": "0x00328da2",
+   "length": 4,
+   "old": "4cf6a812",
+   "new": "01280ad1",
+   "note": "H1: cmp r0, #1; bne #0x430dbc (Movie vs Still/S&Q)",
+   "kind": "code"
+  },
+  {
+   "id": "H2",
+   "ram_address": "0x00430da6",
+   "file_off": "0x00328da6",
+   "length": 4,
+   "old": "c0f24312",
+   "new": "aa1e012a",
+   "note": "H2: subs r2, r5, #2; cmp r2, #1 (r5 in {2,3}?)",
+   "kind": "code"
+  },
+  {
+   "id": "H3",
+   "ram_address": "0x00430daa",
+   "file_off": "0x00328daa",
+   "length": 4,
+   "old": "127c013a",
+   "new": "98bf0421",
+   "note": "H3: it ls; movls r1, #4 (Movie 4K -> 4 scaler units)",
+   "kind": "code"
+  },
+  {
+   "id": "H4",
+   "ram_address": "0x00430dae",
+   "file_off": "0x00328dae",
+   "length": 4,
+   "old": "d3b2022b",
+   "new": "00f005b8",
+   "note": "H4: b.w #0x430dbc (skip dead CamShadow 0x0143c9b8 lookup)",
+   "kind": "code"
+  },
+  {
+   "id": "W1",
+   "kind": "ram_table",
+   "ram_address": "0x01faeb0c",
+   "length": 4,
+   "old": "080bfb01",
+   "new": "e00bfb01",
+   "note": "id table row 241 (0x446 -> 0x498 key-list 0x5f2, 30.8 MB units)"
+  },
+  {
+   "id": "W2",
+   "kind": "ram_table",
+   "ram_address": "0x01faeb08",
+   "length": 4,
+   "old": "46040000",
+   "new": "3f040000",
+   "note": "id table row 241: id 0x446 -> 0x43f"
+  },
+  {
+   "id": "W3",
+   "kind": "ram_table",
+   "ram_address": "0x0143c7c0",
+   "length": 4,
+   "old": "d9020000",
+   "new": "3f040000",
+   "note": "size class 3 entry 1: output buffer id 0x2d9 -> 0x43f"
+  },
+  {
+   "id": "W4",
+   "kind": "ram_table",
+   "ram_address": "0x0143c7bc",
+   "length": 4,
+   "old": "000f7008",
+   "new": "8016000f",
+   "note": "size class 3 entry 1: output size 3840x2160 -> 5760x3840"
+  }
+ ],
+ "guards": [
+  {
+   "id": "A1",
+   "kind": "code_anchor",
+   "ram_address": "0x00430d5c",
+   "file_off": "0x00328d5c",
+   "bytes": "b0b502af14460d46002b4dd195f238fb",
+   "note": "HsTypeToIndex entry prologue"
+  },
+  {
+   "id": "A2",
+   "kind": "code_anchor",
+   "ram_address": "0x00430d92",
+   "file_off": "0x00328d92",
+   "bytes": "042105e0042103e00121062c08bf0221",
+   "note": "HsTypeToIndex pre-CamShadow branch"
+  },
+  {
+   "id": "A3",
+   "kind": "code_anchor",
+   "ram_address": "0x00430db2",
+   "file_off": "0x00328db2",
+   "bytes": "03d851b214a252f82110012804d1481e",
+   "note": "HsTypeToIndex post-branch & r0==1 check"
+  },
+  {
+   "id": "A4",
+   "kind": "code_anchor",
+   "ram_address": "0x00430dc2",
+   "file_off": "0x00328dc2",
+   "bytes": "022807d20320b0bd01291ad0022905d1",
+   "note": "HsTypeToIndex Still/FATAL return paths"
+  },
+  {
+   "id": "N1",
+   "kind": "nvram_guard",
+   "ram_address": "0x0143c9b0",
+   "bytes": "0000000000000000",
+   "note": "CamShadow +0x08..+0x0f untouched"
+  },
+  {
+   "id": "N2",
+   "kind": "nvram_guard",
+   "ram_address": "0x0143c9b8",
+   "bytes": "00000000",
+   "note": "CamShadow +0x10 (BKID 0x00030072) stock zero untouched"
+  },
+  {
+   "id": "N3",
+   "kind": "nvram_guard",
+   "ram_address": "0x0143c9bc",
+   "bytes": "00000000",
+   "note": "CamShadow +0x14..+0x17 untouched"
+  },
+  {
+   "id": "R1",
+   "kind": "ram_guard",
+   "ram_address": "0x01faeb00",
+   "bytes": "45040000000bfb01",
+   "note": "id table row 240 (0x445) neighbor"
+  },
+  {
+   "id": "R2",
+   "kind": "ram_guard",
+   "ram_address": "0x01faebe0",
+   "bytes": "98040000e00bfb01",
+   "note": "id table row 248 (0x498) neighbor"
+  },
+  {
+   "id": "R3",
+   "kind": "ram_guard",
+   "ram_address": "0x01fb0be0",
+   "bytes": "f2050000ffffffff",
+   "note": "key list 0x5f2 terminator"
+  },
+  {
+   "id": "R4",
+   "kind": "ram_guard",
+   "ram_address": "0x0143c7b4",
+   "bytes": "000f70083e040000",
+   "note": "size class 3 entry 0 neighbor"
+  }
+ ],
+ "summary": {
+  "sites": 8,
+  "code_sites": 4,
+  "ram_sites": 4,
+  "output_size": [
+   5760,
+   3840
+  ],
+  "scaler_units": 4,
+  "nvram_writes": 0
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "design": "volatile_hstype_a7iv_602",
+ "model": "ILCE-7M4 (A7 IV)",
+ "firmware": "6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "persistent_writes": false,
+ "artifact_sha256": {
+  "cpapp-b.bin": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b"
+ },
+ "patches": [
+  {
+   "id": "H1",
+   "ram_address": "0x00430da2",
+   "file_off": "0x00328da2",
+   "length": 4,
+   "old": "4cf6a812",
+   "new": "01280ad1",
+   "note": "H1: cmp r0, #1; bne #0x430dbc (Movie vs Still/S&Q)"
+  },
+  {
+   "id": "H2",
+   "ram_address": "0x00430da6",
+   "file_off": "0x00328da6",
+   "length": 4,
+   "old": "c0f24312",
+   "new": "aa1e012a",
+   "note": "H2: subs r2, r5, #2; cmp r2, #1 (r5 in {2,3}?)"
+  },
+  {
+   "id": "H3",
+   "ram_address": "0x00430daa",
+   "file_off": "0x00328daa",
+   "length": 4,
+   "old": "127c013a",
+   "new": "98bf0421",
+   "note": "H3: it ls; movls r1, #4 (Movie 4K -> 4 scaler units)"
+  },
+  {
+   "id": "H4",
+   "ram_address": "0x00430dae",
+   "file_off": "0x00328dae",
+   "length": 4,
+   "old": "d3b2022b",
+   "new": "00f005b8",
+   "note": "H4: b.w #0x430dbc (skip dead CamShadow 0x0143c9b8 lookup)"
+  }
+ ],
+ "sites": [
+  {
+   "id": "H1",
+   "ram_address": "0x00430da2",
+   "file_off": "0x00328da2",
+   "length": 4,
+   "old": "4cf6a812",
+   "new": "01280ad1",
+   "note": "H1: cmp r0, #1; bne #0x430dbc (Movie vs Still/S&Q)"
+  },
+  {
+   "id": "H2",
+   "ram_address": "0x00430da6",
+   "file_off": "0x00328da6",
+   "length": 4,
+   "old": "c0f24312",
+   "new": "aa1e012a",
+   "note": "H2: subs r2, r5, #2; cmp r2, #1 (r5 in {2,3}?)"
+  },
+  {
+   "id": "H3",
+   "ram_address": "0x00430daa",
+   "file_off": "0x00328daa",
+   "length": 4,
+   "old": "127c013a",
+   "new": "98bf0421",
+   "note": "H3: it ls; movls r1, #4 (Movie 4K -> 4 scaler units)"
+  },
+  {
+   "id": "H4",
+   "ram_address": "0x00430dae",
+   "file_off": "0x00328dae",
+   "length": 4,
+   "old": "d3b2022b",
+   "new": "00f005b8",
+   "note": "H4: b.w #0x430dbc (skip dead CamShadow 0x0143c9b8 lookup)"
+  }
+ ],
+ "guards": [
+  {
+   "id": "A1",
+   "kind": "code_anchor",
+   "ram_address": "0x00430d5c",
+   "file_off": "0x00328d5c",
+   "bytes": "b0b502af14460d46002b4dd195f238fb",
+   "note": "HsTypeToIndex entry prologue"
+  },
+  {
+   "id": "A2",
+   "kind": "code_anchor",
+   "ram_address": "0x00430d92",
+   "file_off": "0x00328d92",
+   "bytes": "042105e0042103e00121062c08bf0221",
+   "note": "HsTypeToIndex pre-CamShadow branch"
+  },
+  {
+   "id": "A3",
+   "kind": "code_anchor",
+   "ram_address": "0x00430db2",
+   "file_off": "0x00328db2",
+   "bytes": "03d851b214a252f82110012804d1481e",
+   "note": "HsTypeToIndex post-branch & r0==1 check"
+  },
+  {
+   "id": "A4",
+   "kind": "code_anchor",
+   "ram_address": "0x00430dc2",
+   "file_off": "0x00328dc2",
+   "bytes": "022807d20320b0bd01291ad0022905d1",
+   "note": "HsTypeToIndex Still/FATAL return paths"
+  },
+  {
+   "id": "N1",
+   "kind": "nvram_guard",
+   "ram_address": "0x0143c9b0",
+   "bytes": "0000000000000000",
+   "note": "CamShadow +0x08..+0x0f untouched"
+  },
+  {
+   "id": "N2",
+   "kind": "nvram_guard",
+   "ram_address": "0x0143c9b8",
+   "bytes": "00000000",
+   "note": "CamShadow +0x10 (BKID 0x00030072) stock zero untouched"
+  },
+  {
+   "id": "N3",
+   "kind": "nvram_guard",
+   "ram_address": "0x0143c9bc",
+   "bytes": "00000000",
+   "note": "CamShadow +0x14..+0x17 untouched"
+  }
+ ],
+ "summary": {
+  "sites": 4,
+  "bytes": 16,
+  "code_range": "0x00430da2..0x00430db2",
+  "hstype_fn": "0x00430d5c",
+  "camshadow_nvram_word": "0x0143c9b8",
+  "bkid": "0x00030072",
+  "nvram_writes": 0
+ }
+}
