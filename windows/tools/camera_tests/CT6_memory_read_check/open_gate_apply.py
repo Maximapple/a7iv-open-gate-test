@@ -35,6 +35,8 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --ff4k60-58k50-only       apply Uncropped FF 4K 60p/50p + 3.5K 60p OG + 3.5K HD + 5.8K PAL 50p (4 atomic RAM-only steps; OFFLINE-EMULATED ONLY)
+    --ff4k60-58k50-putback    put back the 4 ff4k60_58k50 steps in reverse order (appFw.so -> av-cam/libmpr -> cpapp-b commit -> cpapp-b cave)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -261,6 +263,31 @@ IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# Uncropped FF 4K 60p/50p (0x5002) + 3.5K 60p/50p OG + 3.5K HD (0xA6/A7/A8) + 5.8K PAL 50p (0x0882, 0xA9/AA).
+# Four atomic 100% volatile RAM-only steps (zero flash, NAND, Backup.bin, or BKID 0x00030072 NVRAM writes).
+# OFFLINE-EMULATED ONLY — NOT YET TESTED ON PHYSICAL HARDWARE.
+FF4K60_CAVE = (16, "ff4k60_58k50_a7iv_cave_v1", "66c5b73df7aec8d6a0538cfa23b459cd28e3038c3819e9a452f5f8b94c581569", "level1617",
+               "cpapp-b.bin step 1 (write 15 dead UART shell RX caves + 16 B .bss.bound)")
+FF4K60_COMMIT = (16, "ff4k60_58k50_a7iv_commit_v1", "b2aa71d80597ae1a5368bb9b10e43a31f1619f1c6f4cd1af16d95d17d09f98fb", "level1617",
+                 "cpapp-b.bin step 2 (commit 61 Thumb-2 hook/branch words; zero BKID 0x00030072 NVRAM writes)")
+FF4K60_MP = (19, "og35k_mpr_av_a7iv_v1", "8d6d56d88601a22b93eca47d32815875c8c9a941c925b0ffe9c856684c64df41", "level1920",
+             "main processor step 3 (17 av-cam.bin + 37 libmpr.so reloc/3456px words)")
+FF4K60_UI = (37, "extfmt_a7iv_v1", "3a8a84103aa1c313b2e0b31ef450474a9bcd5cf0a4c553d3c302386e4640c5db", "level3638",
+             "appFw.so step 4 (Extended Format UI in Menu > Shooting > Image Quality > File Format; RAM-only)")
+FF4K60_UI_PB = (38, "extfmt_a7iv_v1", "6b0edd1107e5c4db54ebbbf845aee94a67c261d71758224e7212232d4e4a07ae", "level3638",
+                "put back appFw.so Extended Format UI step 1 (restores appFw.so hooks)")
+FF4K60_MP_PB = (20, "og35k_mpr_av_a7iv_v1", "48afaa67d5a82630918041085b88b2474b0681ef98147385a33e796971486152", "level1920",
+                "put back av-cam.bin + libmpr.so step 2 (restores 54 words)")
+FF4K60_COMMIT_PB = (17, "ff4k60_58k50_a7iv_commit_v1", "8483e878dc3a760c3e77f4cdc283f158297520f9b4ce4ddf17f985667b1aeaeb", "level1617",
+                    "put back cpapp-b.bin commit step 3 (restores 61 hook words before cave wipe)")
+FF4K60_CAVE_PB = (17, "ff4k60_58k50_a7iv_cave_v1", "66098ea31faa2784d207c9692e8588ee99a81a2dbebf4a1a3247d6debe6a0446", "level1617",
+                  "put back cpapp-b.bin cave step 4 (zeroes 15 RX caves + 16 B .bss.bound)")
+FF4K60_NOTES = [
+    "Uncropped FF 4K 60p/50p (0x5002) + 3.5K 60p/50p OG + 3.5K HD (0xA6/A7/A8) + 5.8K PAL 50p (0x0882, 0xA9/AA).",
+    "Volatile 4-step RAM-only kit: cpapp-b cave -> cpapp-b commit -> av-cam/libmpr -> appFw.so Extended Format UI.",
+    "Zero flash/NAND/Backup.bin/sdboot writes and zero BKID 0x00030072 NVRAM writes; a cold boot returns the camera to stock.",
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware.",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
 # 2026-12-01 (the owner: "port the additional open gate modes and framerates from the FX2 repo ... add them all as options"): open gate BEYOND 5.7K on a
@@ -863,10 +890,73 @@ def ibisroll_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def ff4k60_standalone(putback, argv):
+    """Standalone apply (--ff4k60-58k50-only) or putback (--ff4k60-58k50-putback) of ff4k60_58k50 on A7 IV 6.02."""
+    replug = "--replug" in argv
+    steps = ([FF4K60_UI_PB, FF4K60_MP_PB, FF4K60_COMMIT_PB, FF4K60_CAVE_PB] if putback
+             else [FF4K60_CAVE, FF4K60_COMMIT, FF4K60_MP, FF4K60_UI])
+    if "--selftest" in argv:
+        return offline("--selftest", steps, one=not replug)
+    if "--dry-run" in argv:
+        return offline("--dry-run", steps, one=not replug)
+    title = ("Sony A7 IV (firmware %s) — put back FF 4K 60p/50p & 5.8K 50p (4 steps)" % FIRMWARE if putback
+             else "Sony A7 IV (firmware %s) — FF 4K 60p/50p, 3.5K OG & 5.8K 50p (OFFLINE-EMULATED ONLY)" % FIRMWARE)
+    say(title)
+    say("-" * 78)
+    say()
+    say("This writes TEMPORARY bytes into camera RAM in 4 atomic steps (%s)." % (
+        "one USB session per step, with a replug in between" if replug else "all in ONE USB connection"))
+    say("Nothing is written to flash or NVRAM. A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in FF4K60_NOTES:
+        say("  - " + line)
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            clear = got or clear
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s." % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            say()
+            say("Step %d: %s." % (n, text))
+    say()
+    say("=" * 78)
+    say("DONE: FF 4K 60p/50p & 5.8K 50p PUT BACK." if putback else "DONE: FF 4K 60p/50p & 5.8K 50p APPLIED (RAM only).")
+    say("=" * 78)
+    if not putback:
+        say("  MENU > Shooting > Image Quality > File Format -> Extended Format (Stock / FF 4K 60p / 3.5K OG 60p / 3.5K HD 60p / 5.8K PAL 50p / 5.8K PAL C60 50p).")
+    say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     say()
+    if "--ff4k60-58k50-only" in sys.argv[1:] or "--ff4k60-58k50-putback" in sys.argv[1:]:
+        if "--ff4k60-58k50-only" in sys.argv[1:] and "--ff4k60-58k50-putback" in sys.argv[1:]:
+            raise SystemExit("--ff4k60-58k50-only and --ff4k60-58k50-putback do not go together. Nothing was sent.")
+        return ff4k60_standalone("--ff4k60-58k50-putback" in sys.argv[1:], sys.argv[1:])
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")

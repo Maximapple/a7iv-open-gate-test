@@ -688,7 +688,10 @@ DESIGN_LIBS["big6_v1"] = {36: ("libJit_level36_big6_v1.so", "b0d49c1dfa334db899f
                           38: ("libJit_level38_big6_v1.so", "7d08857346d214de656b9bb4389ddf09bb158e43121bcb46dac41648ef4491c8")}
 # The build id each level 36/37/38 library of a design prints after its first line (designs from 2026-12-05 on). A library that ran and printed
 # another id, or none, is not the one this runner pins: its result is reported as a problem.
-DESIGN_BUILD = {"big6_v1": "bcbdef84076e24a286b90a3b19d6a50a"}
+DESIGN_BUILD = {
+    "big6_v1": "bcbdef84076e24a286b90a3b19d6a50a",
+    "extfmt_a7iv_v1": "8a07814869f4b38bddc2bf10ab79e801",
+}
 # ddxbase_a7iv_v1 (Issue #18, contrib/a7iv/ddxbase): open-gate dead/hot-pixel fix in cpapp-b.bin RAM.
 # Atomic 2-step build: step 1 writes 39 Thumb-2 cave words into dead-zero .text tail 0xb10f40..0xb10fdc (ddxbase_a7iv_cave_v1);
 # step 2 writes 1 single 4-byte-aligned commit word at 0x7d9ea4 -> b.w 0xb10f40 (ddxbase_a7iv_commit_v1) so open-gate
@@ -708,6 +711,31 @@ DESIGN_LIBS["ddxbase_a7iv_commit_v1"] = {
 DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
+}
+
+# ff4k60_58k50_a7iv (Wave 3.3, contrib/a7iv/ff4k60_58k50; OFFLINE-EMULATED ONLY):
+# Uncropped FF 4K 60p/50p (0x5002) + 3.5K 60p/50p OG + 3.5K HD (0xA6/A7/A8) + 5.8K PAL 50p (0x0882, 0xA9/AA).
+# Four atomic RAM-only steps:
+#   1) ff4k60_58k50_a7iv_cave_v1   (levels 16/17): 15 dead UART shell RX caves + 16B .bss.bound in cpapp-b.bin
+#   2) ff4k60_58k50_a7iv_commit_v1 (levels 16/17): 61 Thumb-2 hook/branch words in cpapp-b.bin (no BKID 0x00030072 NVRAM writes)
+#   3) og35k_mpr_av_a7iv_v1        (levels 19/20): 17 av-cam.bin + 37 libmpr.so reloc/3456px words
+#   4) extfmt_a7iv_v1              (levels 36/37/38): Extended Format UI in appFw.so (no sidecar flash writes)
+DESIGN_LIBS["ff4k60_58k50_a7iv_cave_v1"] = {
+    16: ("libJit_level16_ff4k60_58k50_a7iv_cave_v1.so", "66c5b73df7aec8d6a0538cfa23b459cd28e3038c3819e9a452f5f8b94c581569"),
+    17: ("libJit_level17_ff4k60_58k50_a7iv_cave_v1.so", "66098ea31faa2784d207c9692e8588ee99a81a2dbebf4a1a3247d6debe6a0446"),
+}
+DESIGN_LIBS["ff4k60_58k50_a7iv_commit_v1"] = {
+    16: ("libJit_level16_ff4k60_58k50_a7iv_commit_v1.so", "b2aa71d80597ae1a5368bb9b10e43a31f1619f1c6f4cd1af16d95d17d09f98fb"),
+    17: ("libJit_level17_ff4k60_58k50_a7iv_commit_v1.so", "8483e878dc3a760c3e77f4cdc283f158297520f9b4ce4ddf17f985667b1aeaeb"),
+}
+DESIGN_LIBS["og35k_mpr_av_a7iv_v1"] = {
+    19: ("libJit_level19_og35k_mpr_av_a7iv_v1.so", "8d6d56d88601a22b93eca47d32815875c8c9a941c925b0ffe9c856684c64df41"),
+    20: ("libJit_level20_og35k_mpr_av_a7iv_v1.so", "48afaa67d5a82630918041085b88b2474b0681ef98147385a33e796971486152"),
+}
+DESIGN_LIBS["extfmt_a7iv_v1"] = {
+    36: ("libJit_level36_extfmt_a7iv_v1.so", "cd5ff7d28274376048599972f83b1ab88902de4ca06f378d40e9ee19e3958544"),
+    37: ("libJit_level37_extfmt_a7iv_v1.so", "3a8a84103aa1c313b2e0b31ef450474a9bcd5cf0a4c553d3c302386e4640c5db"),
+    38: ("libJit_level38_extfmt_a7iv_v1.so", "6b0edd1107e5c4db54ebbbf845aee94a67c261d71758224e7212232d4e4a07ae"),
 }
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]

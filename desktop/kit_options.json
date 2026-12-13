@@ -151,6 +151,20 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "FF 4K 60p/50p, 3.5K OG & 5.8K 50p (RAM-only)",
+   "args": [
+    "--ff4k60-58k50-only"
+   ],
+   "text": "Uncropped FF 4K 60p/50p (0x5002), 3.5K 60p/50p OG, 3.5K HD (0xA6/A7/A8), and 5.8K PAL 50p (0x0882, 0xA9/AA) in 4 atomic RAM-only steps via Extended Format UI. Zero NVRAM or flash writes. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Put back FF 4K 60p/50p & 5.8K 50p",
+   "args": [
+    "--ff4k60-58k50-putback"
+   ],
+   "text": "Put back the 4 ff4k60_58k50 RAM steps in reverse order (appFw.so -> av-cam/libmpr -> cpapp-b commit -> cpapp-b cave). A cold boot does the same."
   }
  ],
  "choices": [
