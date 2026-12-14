@@ -1,4 +1,4 @@
-emu_a7ivboot.py (OFFLINE-EMULATED ONLY — NOT RUN RAM-ONLY OR ON CAMERA HARDWARE), build a7ivboot_v1
+== GATE 5.1: Full repository emulation (pins, W/X/cp steps, dual-slot SD FAT16/FAT32/exFAT + SETTINGS.TXT, W30 now)
 PASS  5.1a pins exact SHA-256 match (29 payload, 56 steps)
 PASS  5.1b stock camera baseline: ld-2.25.so + libc-2.25.so + busybox + startBTCore.sh clean
 PASS  5.1c W1..W29 staged 29 files to /tmp_wbshd/a7ivboot
@@ -37,8 +37,11 @@ PASS  5.1q wrong /version.txt (30181_18.2025010101) refuses cleanly before any w
 PASS  5.1r fail_cache rollback: X23 restores av-cam.bin + libmpr.so to exact stock
 PASS  5.1s W51 selects og2560 on RAM disk
 PASS  5.1t W30 RAM-only run executes plan og2560, leaves /etc untouched
+== GATE 5.2: Storm test (startBTCore.sh under /etc/ld.so.preload -> strictly 1 helper)
 PASS  5.2 storm test: 9 processes loaded a7ivboot_hook.so -> strictly 1 helper exec, baseline intact
+== GATE 5.3: Broken-claim test (BROKEN_CLAIM a7ivboot_hook.so -> self-removal)
 PASS  5.3 broken-claim test: detected 2nd helper, unlinked /etc/ld.so.preload first, removed /etc/a7ivboot/, 0 cp writes
+== GATE 5.4: Power-on sequences (Rules A, B, C, dual-slot / char ignore, unrecognized/oversized, crash x2, damaged counters)
 PASS  5.4a Rule A boot 1 (cold, no SD; S_IFCHR ignored): empty 0-byte nosd created, stays installed, 0 writes
 PASS  5.4b Rule A boot 2 (cold, no SD): self-removed
 PASS  5.4c Rule A reset: slot-2 SD card without settings file clears nosd and keeps loader installed
@@ -56,5 +59,6 @@ PASS  5.4h Rule C (unreadable try1 (0000)): immediate self-removal, 0 steps run
 PASS  5.4h Rule C (readonly try1 (0444)): immediate self-removal, 0 steps run
 PASS  5.4h Rule C (unexpected try3): immediate self-removal, 0 steps run
 PASS  5.4h Rule C (unwritable /etc/a7ivboot (0555)): immediate self-removal, 0 steps run
-PASS  5.5 trace audit: 771 syscalls verified (0 mounts, 0 symlinks, 0 unauthorized writes)
+== GATE 5.5: Syscall trace audit (AGENTS.md section 1 & 2 allowlist)
+PASS  5.5 trace audit: 772 syscalls verified (0 mounts, 0 symlinks, 0 unauthorized writes)
 ALL PASS (58 checks)

@@ -156,6 +156,14 @@ static int av_verify(const volatile u8 *av, u64 rel, const u8 *want, u32 len)
     return 1;
 }
 
+static int av_verify_both(const volatile u8 *av, int av_fd, u64 off, u64 rel, const u8 *want, u32 len)
+{
+    u8 kbuf[16];
+    if (!av_verify(av, rel, want, len)) return 0;
+    if (len > sizeof kbuf || sc(NR_pread64, av_fd, (i64)kbuf, (i64)len, (i64)((u64)AVCAM_PHYS + off), 0, 0) != (i64)len) return 0;
+    return same(kbuf, want, len);
+}
+
 static void run(void)
 {
     const char *verb = LEVEL == 18 ? "read-only" : LEVEL == 19 ? "apply" : "put back";
@@ -184,7 +192,9 @@ static void run(void)
         return;
     }
 
-    i64 av_fd = sys_open(TEST_ROOT "/dev/mem", LEVEL == 18 ? O_RDONLY : (O_RDWR | O_SYNC), 0);
+    /* Read-write without O_SYNC: for memory the kernel holds in its linear map this gives an
+     * ordinary cached mapping matching c2boot_mp_gen.c / zvboot_mp_gen.c (O_SYNC causes cache-type mismatch). */
+    i64 av_fd = sys_open(TEST_ROOT "/dev/mem", LEVEL == 18 ? O_RDONLY : O_RDWR, 0);
     if (av_fd < 0) {
         put("!! /dev/mem open failed "); putn(av_fd);
         put(LEVEL == 18 ? "\n== level 18 verdict: NOT READY: see the lines above\n" : "; nothing is written\n");
@@ -215,10 +225,10 @@ static void run(void)
         const struct mp_site *e = &mp_av[i];
         u64 rel = e->off - MP_AV_FIRST;
         if (e->len > 16 || e->off < MP_AV_FIRST || rel + e->len > MP_AV_BYTES) { bad_g++; continue; }
-        if (e->kind == 0) { if (!av_verify(av, rel, e->stock, e->len)) bad_g++; }
+        if (e->kind == 0) { if (!av_verify_both(av, (int)av_fd, e->off, rel, e->stock, e->len)) bad_g++; }
         else {
-            if (av_verify(av, rel, e->stock, e->len)) stock_n++;
-            else if (av_verify(av, rel, e->changed, e->len)) target_n++;
+            if (av_verify_both(av, (int)av_fd, e->off, rel, e->stock, e->len)) stock_n++;
+            else if (av_verify_both(av, (int)av_fd, e->off, rel, e->changed, e->len)) target_n++;
             else other_n++;
         }
     }
@@ -253,13 +263,13 @@ static void run(void)
             put("!! av site outside mapped window; nothing is written\n"); goto cleanup;
         }
         if (e->kind == 0) {
-            if (!av_verify(av, rel, e->stock, e->len)) {
+            if (!av_verify_both(av, (int)av_fd, e->off, rel, e->stock, e->len)) {
                 put("!! av guard at "); putx(e->off); put(" mismatch; nothing is written\n"); goto cleanup;
             }
             do_av[i] = 0;
-        } else if (av_verify(av, rel, want, e->len)) {
+        } else if (av_verify_both(av, (int)av_fd, e->off, rel, want, e->len)) {
             do_av[i] = 0;
-        } else if (av_verify(av, rel, other, e->len)) {
+        } else if (av_verify_both(av, (int)av_fd, e->off, rel, other, e->len)) {
             do_av[i] = 1; n_todo++;
         } else {
             put("!! av site at "); putx(e->off); put(" holds unexpected bytes; nothing is written\n"); goto cleanup;
@@ -300,9 +310,8 @@ static void run(void)
         u64 rel = e->off - MP_AV_FIRST;
         av_write(av, rel, want, e->len);
         done_av[i] = 1;
-        if (!av_verify(av, rel, want, e->len)) { failed = 1; break; }
+        if (!av_verify_both(av, (int)av_fd, e->off, rel, want, e->len)) { failed = 1; break; }
     }
-    if (!failed && sc(NR_msync, av_map, (i64)MP_AV_BYTES, MS_SYNC, 0, 0, 0) < 0) failed = 1;
     if (!failed) {
         for (u64 i = 0; i < N_LM; i++) {
             if (!do_lm[i]) continue;
@@ -326,9 +335,8 @@ static void run(void)
             const u8 *orig = LEVEL == 19 ? e->stock : e->changed;
             u64 rel = e->off - MP_AV_FIRST;
             av_write(av, rel, orig, e->len);
-            if (!av_verify(av, rel, orig, e->len)) uok = 0;
+            if (!av_verify_both(av, (int)av_fd, e->off, rel, orig, e->len)) uok = 0;
         }
-        sc(NR_msync, av_map, (i64)MP_AV_BYTES, MS_SYNC, 0, 0, 0);
         put(uok ? "NOT DONE: a step failed; every site this run touched was put back\n" : "!! UNDO INCOMPLETE\n");
     } else {
         put("DONE: every site holds the target bytes ("); put(verb); put(")\n");

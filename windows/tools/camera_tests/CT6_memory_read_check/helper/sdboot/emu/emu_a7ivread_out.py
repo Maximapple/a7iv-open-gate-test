@@ -128,6 +128,14 @@ class Run:
                 ch = self.lm[off : off + a[2]]
                 uc.mem_write(a[1], ch)
                 ret = len(ch)
+            elif f[0] == "mem":
+                off = a[3] - AVCAM_PHYS
+                if 0 <= off and off + a[2] <= len(self.av):
+                    ch = self.av[off : off + a[2]]
+                    uc.mem_write(a[1], ch)
+                    ret = len(ch)
+                else:
+                    ret = -14
         elif nr == 175:
             ret = 0
         elif nr == 222:

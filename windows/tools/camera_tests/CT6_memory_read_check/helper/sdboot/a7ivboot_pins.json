@@ -487,48 +487,48 @@
    "size": 5968
   },
   "a7ivboot_hook.so": {
-   "sha256": "a15804675b35d3a08bfb69b17022fd1f32f9e92545aca0e1a1947fff71b28746",
+   "sha256": "f0b1ecbb127714e92249bf5630607fcd23026fa21721d06aed4f3dd104d307cb",
    "size": 8520
   },
   "libJit_a7iv_X18.so": {
-   "sha256": "d51a19147412869b7b7943a6ee205ed7b644bc05b8bc406d82e15da9ea97db29",
-   "size": 19096
+   "sha256": "cb44f630cabe6a7fe8bb24062240152408cee699fe0f783c04aef04d7083431e",
+   "size": 19320
   },
   "libJit_a7iv_X19.so": {
-   "sha256": "bfb0e7f2058eb2306e278a7c186fe5e7cb6083b8b79fda4c7e171445c07735f5",
-   "size": 21264
+   "sha256": "04a47b1762024df81b05c52e6f8d986ccaf5e50b8e9d550b8d06e775f9ed49ce",
+   "size": 21560
   },
   "libJit_a7iv_X20.so": {
-   "sha256": "6eb66407bdb5e8e9428c76b7445c68afc95c0889b809d1a858e2a92a102aaed2",
-   "size": 21264
+   "sha256": "d7610d398592995fc4258dad219ff262870582548f6faacaa13a22e337910ece",
+   "size": 21560
   },
   "libJit_a7iv_X21.so": {
-   "sha256": "4ec97e53f49724274b263b6f92babdf23143ef18cfd7273062b4f8f073253bf1",
-   "size": 31712
+   "sha256": "819f3b2a920481ef3376a905c6bc2bbfe0481c3616913d3fbeef396169fbc907",
+   "size": 31936
   },
   "libJit_a7iv_X22.so": {
-   "sha256": "61af1f577c29ec9a5da1cbf66ea56cb7d650853ab651a9d7f547c22470b7dcd5",
-   "size": 33920
+   "sha256": "a3ee537870faf8c338f5e54790bcfd4b8b3c85975713b8d45271f702bc083b67",
+   "size": 34232
   },
   "libJit_a7iv_X23.so": {
-   "sha256": "3b434c8e075401b9630400f9919c97982903d753df54f4171e31b7512e26eea2",
-   "size": 33920
+   "sha256": "a02b112ddea10665a1b2384bf60569b4c32ea03d25a2aa00fa77df49382fd69f",
+   "size": 34232
   },
   "libJit_a7iv_X24.so": {
-   "sha256": "8ada633ec6664cf0c5bff115a96754afb2e6ad2e951e904ba89f95a9be389b1a",
-   "size": 33920
+   "sha256": "56e6bee838719fed89f30062502694af3b7c60eb23dd6d13c20219807f388a62",
+   "size": 34232
   },
   "libJit_a7iv_X25.so": {
-   "sha256": "68f1a91df8283f89e9ba99174dc3661dedbd315510be367357082304f45f11d0",
-   "size": 33920
+   "sha256": "a69a7dd96b614990afb165c6bdcf55011a8e1740da0b1b786bd8a9909b2f7351",
+   "size": 34232
   },
   "libJit_a7iv_X26.so": {
-   "sha256": "5df6dff212b2e696a4a324ede2d43f3c6eb6a8a5d2e37ac26836b56172b74294",
-   "size": 33920
+   "sha256": "05087bd08971d716e7869d8e40c2105f333e8a2a5d4b57248884b846f0840d1f",
+   "size": 34232
   },
   "libJit_a7iv_X27.so": {
-   "sha256": "d513b73fad7e738b9cd4bc6ddab8efb67b5e538ab635ff9512cc1b59f9de188c",
-   "size": 33920
+   "sha256": "af014684e3b3b6d2eccfced617ea9ef6183b4b088f321a78c1fd3860782d2be2",
+   "size": 34232
   },
   "libJit_a7iv_L13.so": {
    "sha256": "938f9baf7d9d77a4163cc3568341614e1023dea1a4c4210bc85975ae437a6009",
@@ -598,62 +598,62 @@
  "steps": {
   "X18": {
    "file": "libJit_a7iv_X18.so",
-   "sha256": "d51a19147412869b7b7943a6ee205ed7b644bc05b8bc406d82e15da9ea97db29",
-   "size": 19096,
+   "sha256": "cb44f630cabe6a7fe8bb24062240152408cee699fe0f783c04aef04d7083431e",
+   "size": 19320,
    "what": "outside im.elf: read-only check encoder design (ogfile2560_hs_s_v2)"
   },
   "X19": {
    "file": "libJit_a7iv_X19.so",
-   "sha256": "bfb0e7f2058eb2306e278a7c186fe5e7cb6083b8b79fda4c7e171445c07735f5",
-   "size": 21264,
+   "sha256": "04a47b1762024df81b05c52e6f8d986ccaf5e50b8e9d550b8d06e775f9ed49ce",
+   "size": 21560,
    "what": "outside im.elf: apply encoder design (ogfile2560_hs_s_v2)"
   },
   "X20": {
    "file": "libJit_a7iv_X20.so",
-   "sha256": "6eb66407bdb5e8e9428c76b7445c68afc95c0889b809d1a858e2a92a102aaed2",
-   "size": 21264,
+   "sha256": "d7610d398592995fc4258dad219ff262870582548f6faacaa13a22e337910ece",
+   "size": 21560,
    "what": "outside im.elf: put back encoder design (ogfile2560_hs_s_v2)"
   },
   "X21": {
    "file": "libJit_a7iv_X21.so",
-   "sha256": "4ec97e53f49724274b263b6f92babdf23143ef18cfd7273062b4f8f073253bf1",
-   "size": 31712,
+   "sha256": "819f3b2a920481ef3376a905c6bc2bbfe0481c3616913d3fbeef396169fbc907",
+   "size": 31936,
    "what": "outside im.elf: read-only check encoder design (ogfile57r300m1_v4)"
   },
   "X22": {
    "file": "libJit_a7iv_X22.so",
-   "sha256": "61af1f577c29ec9a5da1cbf66ea56cb7d650853ab651a9d7f547c22470b7dcd5",
-   "size": 33920,
+   "sha256": "a3ee537870faf8c338f5e54790bcfd4b8b3c85975713b8d45271f702bc083b67",
+   "size": 34232,
    "what": "outside im.elf: apply encoder design (ogfile57r300m1_v4)"
   },
   "X23": {
    "file": "libJit_a7iv_X23.so",
-   "sha256": "3b434c8e075401b9630400f9919c97982903d753df54f4171e31b7512e26eea2",
-   "size": 33920,
+   "sha256": "a02b112ddea10665a1b2384bf60569b4c32ea03d25a2aa00fa77df49382fd69f",
+   "size": 34232,
    "what": "outside im.elf: put back encoder design (ogfile57r300m1_v4)"
   },
   "X24": {
    "file": "libJit_a7iv_X24.so",
-   "sha256": "8ada633ec6664cf0c5bff115a96754afb2e6ad2e951e904ba89f95a9be389b1a",
-   "size": 33920,
+   "sha256": "56e6bee838719fed89f30062502694af3b7c60eb23dd6d13c20219807f388a62",
+   "size": 34232,
    "what": "outside im.elf: apply encoder design (ogfile69r300m1_v4)"
   },
   "X25": {
    "file": "libJit_a7iv_X25.so",
-   "sha256": "68f1a91df8283f89e9ba99174dc3661dedbd315510be367357082304f45f11d0",
-   "size": 33920,
+   "sha256": "a69a7dd96b614990afb165c6bdcf55011a8e1740da0b1b786bd8a9909b2f7351",
+   "size": 34232,
    "what": "outside im.elf: put back encoder design (ogfile69r300m1_v4)"
   },
   "X26": {
    "file": "libJit_a7iv_X26.so",
-   "sha256": "5df6dff212b2e696a4a324ede2d43f3c6eb6a8a5d2e37ac26836b56172b74294",
-   "size": 33920,
+   "sha256": "05087bd08971d716e7869d8e40c2105f333e8a2a5d4b57248884b846f0840d1f",
+   "size": 34232,
    "what": "outside im.elf: apply encoder design (ogfile6528x4288_v1)"
   },
   "X27": {
    "file": "libJit_a7iv_X27.so",
-   "sha256": "d513b73fad7e738b9cd4bc6ddab8efb67b5e538ab635ff9512cc1b59f9de188c",
-   "size": 33920,
+   "sha256": "af014684e3b3b6d2eccfced617ea9ef6183b4b088f321a78c1fd3860782d2be2",
+   "size": 34232,
    "what": "outside im.elf: put back encoder design (ogfile6528x4288_v1)"
   },
   "W1": {
@@ -670,69 +670,69 @@
   },
   "W3": {
    "file": "libJit_a7iv_W3.so",
-   "sha256": "0964fb3ccebe92b94ce87c0e75c05c8beec6c0b113f9b2302a4f14548e47ed35",
+   "sha256": "5a7001a4dc3073683ad6f627d7577cb14712682e6d4a5da8bcb2bc782b2d4e18",
    "size": 15112,
    "what": "RAM only: bring a7ivboot_hook.so (8520 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W4": {
    "file": "libJit_a7iv_W4.so",
-   "sha256": "1034e395edf737490aa621d3ef9a160bf74cdf55d1ab0bd0dab2707f31c87e13",
-   "size": 25696,
-   "what": "RAM only: bring libJit_a7iv_X18.so (19096 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "a84717169f6e6487880dc71db322ebe773aaed034b9598f160ecaee2212b7283",
+   "size": 25920,
+   "what": "RAM only: bring libJit_a7iv_X18.so (19320 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W5": {
    "file": "libJit_a7iv_W5.so",
-   "sha256": "8273382a0b835db0b28b585a3042a5f857a65e6a5ca4151206cedba46b8a2b6a",
-   "size": 27792,
-   "what": "RAM only: bring libJit_a7iv_X19.so (21264 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "5d3d0d489a932d6fc89d8da830fa2950fa8a5e3807494737b61aeb8ca4b94e52",
+   "size": 28160,
+   "what": "RAM only: bring libJit_a7iv_X19.so (21560 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W6": {
    "file": "libJit_a7iv_W6.so",
-   "sha256": "7555b7f88103ad068029d2e118e2c55dbbab4531a63c81fe1866799b2c1a0d95",
-   "size": 27792,
-   "what": "RAM only: bring libJit_a7iv_X20.so (21264 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "795f1f830bd4195c711b0f657003b7980374d78d25dfac1a5068520baca9966e",
+   "size": 28160,
+   "what": "RAM only: bring libJit_a7iv_X20.so (21560 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W7": {
    "file": "libJit_a7iv_W7.so",
-   "sha256": "3578a44affa3375964d104358022a22de780f156bedf0257f9cb9458190cd396",
-   "size": 38240,
-   "what": "RAM only: bring libJit_a7iv_X21.so (31712 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "f0b2233ad2016f669984284a6b6bebd324e5a382f3b56bbb590ddef64cf47e13",
+   "size": 38464,
+   "what": "RAM only: bring libJit_a7iv_X21.so (31936 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W8": {
    "file": "libJit_a7iv_W8.so",
-   "sha256": "f3d3b604eb1fd6634951586189e7790f95b3925ed06fd81b81962863774db5e8",
-   "size": 40448,
-   "what": "RAM only: bring libJit_a7iv_X22.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "9e2d4338656b5fe448eecb2be9714eb717f627f43a9d88a909207e3cacae534b",
+   "size": 40832,
+   "what": "RAM only: bring libJit_a7iv_X22.so (34232 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W9": {
    "file": "libJit_a7iv_W9.so",
-   "sha256": "bfb4ed8a35a783da9401b5c003e0448c78e791c5f2ed6c43f0d0865e703bb05d",
-   "size": 40448,
-   "what": "RAM only: bring libJit_a7iv_X23.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "c29fdc861ec9889906f0f471214d7c3ccaedb2c5819157729876319d0a8c26ae",
+   "size": 40832,
+   "what": "RAM only: bring libJit_a7iv_X23.so (34232 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W10": {
    "file": "libJit_a7iv_W10.so",
-   "sha256": "dc9d18508a491962ade872362bd9f75367653a42b8a0c0d8c4e3bd482ebd9665",
-   "size": 40448,
-   "what": "RAM only: bring libJit_a7iv_X24.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "94ce023e2325347759ec5b3eac78318cb91639a603cfd17d053df75fec845417",
+   "size": 40832,
+   "what": "RAM only: bring libJit_a7iv_X24.so (34232 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W11": {
    "file": "libJit_a7iv_W11.so",
-   "sha256": "6f40c17f88201345410a97587130350d7d9cf24e2846838ee72a389f7bdcb6e0",
-   "size": 40448,
-   "what": "RAM only: bring libJit_a7iv_X25.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "383214504ddee3134c441d292f9eeef14c93fe37388c3a9102986b41ab82310c",
+   "size": 40832,
+   "what": "RAM only: bring libJit_a7iv_X25.so (34232 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W12": {
    "file": "libJit_a7iv_W12.so",
-   "sha256": "22318bf583866d401cbc2410d155287788ebf8c729670717a08a4aaec8182e94",
-   "size": 40448,
-   "what": "RAM only: bring libJit_a7iv_X26.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "69716250c44a5cfaecc2dcca59254497cd372d7d9545af7891e5f23dbea8a62e",
+   "size": 40832,
+   "what": "RAM only: bring libJit_a7iv_X26.so (34232 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W13": {
    "file": "libJit_a7iv_W13.so",
-   "sha256": "37184bc4787d9f7de8cc8491948ac8e7387c231226afdf947c25172fe2550cb1",
-   "size": 40448,
-   "what": "RAM only: bring libJit_a7iv_X27.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "b6f5118ad4a7b0a8463d0f0fd8118e153c3c83ea5a725ae93ce68a8aaf7d9cc6",
+   "size": 40832,
+   "what": "RAM only: bring libJit_a7iv_X27.so (34232 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W14": {
    "file": "libJit_a7iv_W14.so",
@@ -832,13 +832,13 @@
   },
   "W30": {
    "file": "libJit_a7iv_W30.so",
-   "sha256": "02d080986ae972d8e02f21a554171ee7daca5eef68c150d4305122229f56afad",
+   "sha256": "54b7e269ab6932c7691d4e623e61771ceab2e552c603ef43c9de70bb95cd6673",
    "size": 12952,
    "what": "RAM only: start a7ivboot_helper once, now, from /tmp_wbshd/a7ivboot (no flash written)"
   },
   "W40": {
    "file": "libJit_a7iv_W40.so",
-   "sha256": "689ad8e78b098608810a56fe8a36189bcd72d6d42db951c1c3c6121e992c9f91",
+   "sha256": "36067ed8ac6994da18ca35da8e51a72b4c5cb3e044523291ac7655e60ad76598",
    "size": 15192,
    "what": "FLASH: install start-up loader (/etc/a7ivboot and /etc/ld.so.preload)"
   },
@@ -850,7 +850,7 @@
   },
   "W42": {
    "file": "libJit_a7iv_W42.so",
-   "sha256": "97455b92358cc382434e875daf41e5d21432a453bcf2c1e2e51f775a6d6950ca",
+   "sha256": "2108af638abd1895d769686169dc324ad1944b53e3c0298f566d87bd992809cf",
    "size": 21936,
    "what": "read-only: status of start-up loader"
   },

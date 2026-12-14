@@ -1083,6 +1083,7 @@ class Proc:
                     uc.mem_write(addr, bytes(self.k.buf_phys[off - BUF_PHYS : off - BUF_PHYS + min(ln, 0x2000)]).ljust(ln, b"\0"))
                     self.devmem_maps.append((addr, off, min(ln, 0x2000), _prot))
                 elif f.kind == "devmem" and AVCAM_PHYS <= off < AVCAM_PHYS + len(self.k.avcam_mem):
+                    self._trace("mmap_avcam", f"{hex(off)} fl={oct(f.flags)}")
                     o = off - AVCAM_PHYS
                     uc.mem_write(addr, bytes(self.k.avcam_mem[o : o + ln]).ljust(ln, b"\0"))
                     self.devmem_maps.append((addr, off, ln, _prot))
@@ -1643,6 +1644,10 @@ def gate_5_5_trace(hc: dict, pins: dict, models: dict):
             if path.startswith("/proc/") and path.endswith("/mem") and int(path.split("/")[2]) == app_pid:
                 continue
             bad.append(("open_w", pid, exe, detail))
+        elif op == "mmap_avcam":
+            fl_val = int(detail.split(" fl=")[1], 8)
+            if fl_val & 0x101000:
+                bad.append(("mmap_avcam_osync", pid, exe, detail))
         elif op == "unlink":
             if detail.startswith("/tmp_wbshd/") or detail in allowed_removal_paths:
                 continue
