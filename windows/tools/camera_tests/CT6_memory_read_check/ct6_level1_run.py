@@ -686,9 +686,24 @@ DESIGN_LIBS["dsqmenu_v7"] = {36: ("libJit_level36_dsqmenu_v7.so", "7963e1ac4afd7
 DESIGN_LIBS["big6_v1"] = {36: ("libJit_level36_big6_v1.so", "b0d49c1dfa334db899fa297f0eb201ca9c8c08b9c89c629655a94e59dbb8cd4e"),
                           37: ("libJit_level37_big6_v1.so", "9a9fb4da235bb91a25652af56f7606af22dc623dc12a78559e5bce7a1f3038cd"),
                           38: ("libJit_level38_big6_v1.so", "7d08857346d214de656b9bb4389ddf09bb158e43121bcb46dac41648ef4491c8")}
+# aspect_bkclamp_a7iv_v1 / aspect16_a7iv_v1 (Full 16-Ratio Movie Aspect Markers + Backup_write clamp; OFFLINE-EMULATED ONLY — not yet tested on physical hardware)
+DESIGN_LIBS["aspect_bkclamp_a7iv_v1"] = {
+    36: ("libJit_level36_aspect_bkclamp_a7iv_v1.so", "f6d2309135b781cb03e885608926304c18774811f944ad34344abaf67f1e1f86"),
+    37: ("libJit_level37_aspect_bkclamp_a7iv_v1.so", "5c42eeb539767dceab938907709dcfd141dd9985aa3a7cb674d8042ea5d885c2"),
+    38: ("libJit_level38_aspect_bkclamp_a7iv_v1.so", "8769a2fa48f11e19fa339a8f9bb5f516ae58a8cb09bb26b1663ff6a3e6cce498"),
+}
+DESIGN_LIBS["aspect16_a7iv_v1"] = {
+    36: ("libJit_level36_aspect16_a7iv_v1.so", "04e426b330965467a55efd495b0aa0cdd4c7a458319f86019c67ec0337547cfd"),
+    37: ("libJit_level37_aspect16_a7iv_v1.so", "5a696b1919cfef804a74f215c5c89946382bc23c774546ec2c1301abd1c9347d"),
+    38: ("libJit_level38_aspect16_a7iv_v1.so", "f6906023121d8027a55efd495b0aa0cdd4c7a458319f86019c67ec0337547cfd" if False else "f6906023121d8027a395f633ec4bbd7fb877244247c657f4380989a1fb469fdc"),
+}
 # The build id each level 36/37/38 library of a design prints after its first line (designs from 2026-12-05 on). A library that ran and printed
 # another id, or none, is not the one this runner pins: its result is reported as a problem.
-DESIGN_BUILD = {"big6_v1": "bcbdef84076e24a286b90a3b19d6a50a"}
+DESIGN_BUILD = {
+    "big6_v1": "bcbdef84076e24a286b90a3b19d6a50a",
+    "aspect_bkclamp_a7iv_v1": "6d2b5cd86f8dd3e76cb67cf4f4e284b4",
+    "aspect16_a7iv_v1": "1f7e1dbbcc53e8f56e7cd0d142763ffe",
+}
 # ddxbase_a7iv_v1 (Issue #18, contrib/a7iv/ddxbase): open-gate dead/hot-pixel fix in cpapp-b.bin RAM.
 # Atomic 2-step build: step 1 writes 39 Thumb-2 cave words into dead-zero .text tail 0xb10f40..0xb10fdc (ddxbase_a7iv_cave_v1);
 # step 2 writes 1 single 4-byte-aligned commit word at 0x7d9ea4 -> b.w 0xb10f40 (ddxbase_a7iv_commit_v1) so open-gate

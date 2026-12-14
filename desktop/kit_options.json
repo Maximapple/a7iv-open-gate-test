@@ -151,6 +151,27 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "Check Aspect Markers (read-only)",
+   "args": [
+    "--aspect-markers-check"
+   ],
+   "text": "Read-only check of Backup_write clamp (aspect_bkclamp_a7iv_v1) and Full 16-Ratio Aspect Markers (aspect16_a7iv_v1) in appFw.so RAM. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Apply Aspect Markers (16 ratios)",
+   "args": [
+    "--aspect-markers-only"
+   ],
+   "text": "Unlock all 8 stock-gated Aspect Marker options (val=1,2,3,8,11,12,14,15 -> 16/16 total; Variable Shutter already stock on A7 IV 6.02). Level-37 clamp + unlock in appFw.so RAM. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
+   "name": "Put back Aspect Markers",
+   "args": [
+    "--aspect-markers-putback"
+   ],
+   "text": "Put Aspect Markers and Backup_write clamp back to stock (level-38 aspect16_a7iv_v1 + aspect_bkclamp_a7iv_v1) in appFw.so RAM."
   }
  ],
  "choices": [
@@ -289,6 +310,14 @@
    "text": "One RAM-only step in cpapp-b.bin (ibisroll_a7iv_v1, level 16): disables Roll IBIS while preserving Pitch/Yaw/X/Y for anamorphic desqueeze. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   },
   {
+   "name": "Unlock 16-ratio Aspect Markers",
+   "args": [
+    "--aspect-markers"
+   ],
+   "default": false,
+   "text": "Append Backup_write clamp + 8-ratio Aspect Marker unlock (level 37, 16/16 ratios) in appFw.so RAM (Variable Shutter already stock on A7 IV 6.02). OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+  },
+  {
    "name": "Replug between steps",
    "args": [
     "--replug"
@@ -307,6 +336,7 @@
   "--no-ddx-fix",
   "--big6",
   "--ibis-roll-lock",
+  "--aspect-markers",
   "--no-cycle",
   "--no-lcd32",
   "--old-lcd",

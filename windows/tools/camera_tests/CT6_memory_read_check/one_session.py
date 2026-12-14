@@ -51,6 +51,8 @@ class DesignAdapter:
             return True, "done", False
         if f.get("nothing_to_do"):
             return True, "already in place, nothing to do", False
+        if step[0] == 36 and f.get("verdict") in ("READY", "APPLIED", "PARTLY APPLIED") and not f.get("problems"):
+            return True, "check " + f["verdict"].lower(), False
         why = "; ".join((f.get("refused") or []) + (f.get("problems") or [])) or "see the lines above"
         return False, ("a step failed and was put back: " if f.get("undone") else "not done: ") + why, False
 

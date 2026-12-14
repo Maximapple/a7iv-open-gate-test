@@ -35,6 +35,10 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --aspect-markers          append Full 16-Ratio Aspect Markers + Backup_write clamp (OFFLINE-EMULATED ONLY)
+    --aspect-markers-check    read-only check for Aspect Markers + Backup_write clamp (level 36)
+    --aspect-markers-only     apply only Aspect Markers + Backup_write clamp (level 37)
+    --aspect-markers-putback  put back Aspect Markers + Backup_write clamp (level 38)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -261,6 +265,24 @@ IBIS_ROLL_LOCK_NOTES = [
     "4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1): disables Roll IBIS filter & zeroes Roll getters in cpapp-b.bin (Pitch/Yaw/X/Y untouched).",
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
+]
+# Full 16-Ratio Movie Aspect Markers + Backup_write safety clamp (contrib/a7iv/aspect_markers; OFFLINE-EMULATED ONLY)
+ASPECT_BKCLAMP_CHK = (36, "aspect_bkclamp_a7iv_v1", "f6d2309135b781cb03e885608926304c18774811f944ad34344abaf67f1e1f86", "level3638",
+                      "check (read-only) Backup_write clamp for Aspect Marker BKIDs 0x02CF02C4/0x02CF02C5 (aspect_bkclamp_a7iv_v1)")
+ASPECT_16_CHK = (36, "aspect16_a7iv_v1", "04e426b330965467a55efd495b0aa0cdd4c7a458319f86019c67ec0337547cfd", "level3638",
+                 "check (read-only) Full 16-Ratio Movie Aspect Markers (aspect16_a7iv_v1)")
+ASPECT_BKCLAMP = (37, "aspect_bkclamp_a7iv_v1", "5c42eeb539767dceab938907709dcfd141dd9985aa3a7cb674d8042ea5d885c2", "level3638",
+                  "apply Backup_write clamp at THREAD_PRE/WRAPPER (aspect_bkclamp_a7iv_v1; OFFLINE-EMULATED ONLY)")
+ASPECT_16 = (37, "aspect16_a7iv_v1", "5a696b1919cfef804a74f215c5c89946382bc23c774546ec2c1301abd1c9347d", "level3638",
+             "apply Full 16-Ratio Movie Aspect Markers (aspect16_a7iv_v1; OFFLINE-EMULATED ONLY)")
+ASPECT_16_PB = (38, "aspect16_a7iv_v1", "f6906023121d8027a395f633ec4bbd7fb877244247c657f4380989a1fb469fdc", "level3638",
+                "put back Full 16-Ratio Movie Aspect Markers (aspect16_a7iv_v1)")
+ASPECT_BKCLAMP_PB = (38, "aspect_bkclamp_a7iv_v1", "8769a2fa48f11e19fa339a8f9bb5f516ae58a8cb09bb26b1663ff6a3e6cce498", "level3638",
+                     "put back Backup_write clamp (aspect_bkclamp_a7iv_v1)")
+ASPECT_NOTES = [
+    "Full 16-Ratio Movie Aspect Markers (aspect_bkclamp_a7iv_v1 + aspect16_a7iv_v1): unlocks all 8 stock-gated Aspect Marker options (16/16 total).",
+    "Variable Shutter (HIGH_RES_SS, BKID 0x02CF0285/0x02CF0286) is already 100% enabled in stock A7 IV 6.02 firmware.",
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware (100% volatile RAM-only; Backup_write clamp stops non-stock BKIDs reaching Backup.bin).",
 ]
 NR_TESTS = ("nr-4k", "nr-5.7k")
 # 2026-12-01 (the owner: "port the additional open gate modes and framerates from the FX2 repo ... add them all as options"): open gate BEYOND 5.7K on a
@@ -542,6 +564,8 @@ def outcome(folder, facts_key):
         return True, "done", sha
     if f.get("nothing_to_do"):
         return True, "already in place, nothing to do", sha
+    if facts_key == "level3638" and f.get("verdict") in ("READY", "APPLIED", "PARTLY APPLIED") and not f.get("problems"):
+        return True, "check " + f["verdict"].lower(), sha
     why = "; ".join((f.get("refused") or []) + (f.get("problems") or [])) or "see the lines above"
     return False, ("a step failed and was put back: " if f.get("undone") else "not done: ") + why, sha
 
@@ -863,10 +887,77 @@ def ibisroll_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def aspect_markers_standalone(mode, argv):
+    """Standalone --aspect-markers-check / --aspect-markers-only / --aspect-markers-putback."""
+    replug = "--replug" in argv
+    if mode == "check":
+        steps = [ASPECT_BKCLAMP_CHK, ASPECT_16_CHK]
+        title = "Sony A7 IV (firmware %s) — Aspect Markers Check (read-only, OFFLINE-EMULATED ONLY)" % FIRMWARE
+    elif mode == "putback":
+        steps = [ASPECT_16_PB, ASPECT_BKCLAMP_PB]
+        title = "Sony A7 IV (firmware %s) — Put Back Aspect Markers & Backup_write clamp" % FIRMWARE
+    else:
+        steps = [ASPECT_BKCLAMP, ASPECT_16]
+        title = "Sony A7 IV (firmware %s) — Apply Full 16-Ratio Aspect Markers (OFFLINE-EMULATED ONLY)" % FIRMWARE
+    if "--selftest" in argv:
+        return offline("--selftest", steps, one=not replug)
+    if "--dry-run" in argv:
+        return offline("--dry-run", steps, one=not replug)
+    say(title)
+    say("-" * 78)
+    say()
+    say("This %s appFw.so RAM (zero flash, NAND, Backup.bin, or sdboot-loader writes)." % (
+        "READS" if mode == "check" else "writes TEMPORARY bytes into"))
+    say("A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in ASPECT_NOTES:
+        say("  - " + line)
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if mode != "check" and input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            if got:
+                clear = got
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s" % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+    say()
+    say("=" * 78)
+    say("DONE: Aspect Markers %s." % ("check finished (read-only)" if mode == "check" else "PUT BACK" if mode == "putback" else "APPLIED (RAM only)"))
+    say("=" * 78)
+    say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     say()
+    asp_flags = [f for f in ("--aspect-markers-check", "--aspect-markers-only", "--aspect-markers-putback") if f in sys.argv[1:]]
+    if len(asp_flags) > 1:
+        raise SystemExit("Choose only one --aspect-markers-check / -only / -putback flag. Nothing was sent.")
+    if asp_flags:
+        mode = "check" if asp_flags[0].endswith("-check") else "putback" if asp_flags[0].endswith("-putback") else "apply"
+        return aspect_markers_standalone(mode, sys.argv[1:])
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
@@ -932,6 +1023,7 @@ def main():
     ap.add_argument("--big6", action="store_true", help="one more step at the end: Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (big6_v1; ran on an A7 IV: works)")
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--aspect-markers", action="store_true", help="append Full 16-Ratio Movie Aspect Markers + Backup_write clamp (OFFLINE-EMULATED ONLY — not yet tested on physical hardware)")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
@@ -1057,9 +1149,10 @@ def main():
         ddx_extra = [DDX_CAVE, DDX_COMMIT] if ddx_fix else []
         dsq_extra = [DSQ_MENU] if args.dsq_menu else []
         ibis_extra = [IBIS_ROLL_LOCK] if args.ibis_roll_lock else []
+        asp_extra = [ASPECT_BKCLAMP, ASPECT_16] if args.aspect_markers else []
         big6_extra = [BIG6] if args.big6 else []                                    # last, as in the real run
         return offline("--dry-run" if args.dry_run else "--selftest",
-                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + big6_extra,
+                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + asp_extra + big6_extra,
                        one=not args.replug)
 
     say(st["title"])
@@ -1080,6 +1173,9 @@ def main():
     if args.ibis_roll_lock:
         tail.append(IBIS_ROLL_LOCK)
         st = dict(st, notes=st["notes"] + IBIS_ROLL_LOCK_NOTES)
+    if args.aspect_markers:
+        tail += [ASPECT_BKCLAMP, ASPECT_16]
+        st = dict(st, notes=st["notes"] + ASPECT_NOTES)
     if args.big6:
         tail.append(BIG6)                                                           # last: nothing depends on it
     if st.get("ntsc_only") and family != "NTSC":

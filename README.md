@@ -99,6 +99,10 @@ macos/open_gate_4k.command and macos/open_gate_5.7k.command: the same two, on a 
 <p>It has run on an A7 IV and works: the key opens the Big 6 screen and its tiles work. Like every step of this kit it is in memory only: a cold boot (battery out for 10 seconds) removes it; set the key back to another function first.</p>
 
 
+<h3>Full 16-Ratio Movie Aspect Markers (optional; OFFLINE-EMULATED ONLY — not yet tested on physical hardware)</h3>
+<p>Unlocks all 8 stock-gated Aspect Marker options (val=1, 2, 3, 8, 11, 12, 14, 15; 16/16 total ratios in <code>appFw.so</code> RAM) and installs a <code>Backup_write</code> safety clamp (<code>aspect_bkclamp_a7iv_v1</code>) so non-stock values clamp to 0 (Off) before reaching <code>Backup.bin</code>. Variable Shutter (<code>HIGH_RES_SS</code>) is already 100% enabled in stock A7 IV 6.02 firmware. Standalone launchers: <code>windows/aspect_markers_check.cmd</code>, <code>windows/aspect_markers_apply.cmd</code>, <code>windows/aspect_markers_putback.cmd</code> (and <code>macos/aspect_markers_*.command</code>), or <code>--aspect-markers</code> on open-gate apply. 100% volatile RAM-only; a cold boot returns it to stock.</p>
+
+
 <h3>Desktop window (Windows and macOS)</h3>
 <p>A window with the same two applies and their options as buttons and boxes: "windows/open_gate_window.cmd" or "macos/open_gate_window.command", after the setup script. It runs the same scripts as the launchers, and shows the command line it runs. The firmware version and YES questions come up as dialogs. On a Mac it asks for your password for the apply, as the .command launchers do. See desktop/README.md, which also explains how to build a packaged app.</p>
 
