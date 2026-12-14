@@ -717,16 +717,16 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
 # Uncropped FF 4K 60p/50p (0x5002) + 3.5K 60p/50p OG + 3.5K HD (0xA6/A7/A8) + 5.8K PAL 50p (0x0882, 0xA9/AA).
 # Four atomic RAM-only steps:
 #   1) ff4k60_58k50_a7iv_cave_v1   (levels 16/17): 15 dead UART shell RX caves + 16B .bss.bound in cpapp-b.bin
-#   2) ff4k60_58k50_a7iv_commit_v1 (levels 16/17): 61 Thumb-2 hook/branch words in cpapp-b.bin (no BKID 0x00030072 NVRAM writes)
+#   2) ff4k60_58k50_a7iv_commit_v1 (levels 16/17): 62 Thumb-2 hook/branch words in cpapp-b.bin (no BKID 0x00030072 NVRAM writes)
 #   3) og35k_mpr_av_a7iv_v1        (levels 19/20): 17 av-cam.bin + 37 libmpr.so reloc/3456px words
 #   4) extfmt_a7iv_v1              (levels 36/37/38): Extended Format UI in appFw.so (no sidecar flash writes)
 DESIGN_LIBS["ff4k60_58k50_a7iv_cave_v1"] = {
-    16: ("libJit_level16_ff4k60_58k50_a7iv_cave_v1.so", "66c5b73df7aec8d6a0538cfa23b459cd28e3038c3819e9a452f5f8b94c581569"),
-    17: ("libJit_level17_ff4k60_58k50_a7iv_cave_v1.so", "66098ea31faa2784d207c9692e8588ee99a81a2dbebf4a1a3247d6debe6a0446"),
+    16: ("libJit_level16_ff4k60_58k50_a7iv_cave_v1.so", "530194512681d42715da521b7f3b95b50077bdd0f83f404c5a3c6f026bfaa362"),
+    17: ("libJit_level17_ff4k60_58k50_a7iv_cave_v1.so", "9a8afd1dcd345cffc6b69aaddd9ca46256620a81d3af525a6d1eb631f1463f29"),
 }
 DESIGN_LIBS["ff4k60_58k50_a7iv_commit_v1"] = {
-    16: ("libJit_level16_ff4k60_58k50_a7iv_commit_v1.so", "b2aa71d80597ae1a5368bb9b10e43a31f1619f1c6f4cd1af16d95d17d09f98fb"),
-    17: ("libJit_level17_ff4k60_58k50_a7iv_commit_v1.so", "8483e878dc3a760c3e77f4cdc283f158297520f9b4ce4ddf17f985667b1aeaeb"),
+    16: ("libJit_level16_ff4k60_58k50_a7iv_commit_v1.so", "a3990ce0ab254e3ce402db5a3eebc249b84500cd45af9cffc34db0c89126ef03"),
+    17: ("libJit_level17_ff4k60_58k50_a7iv_commit_v1.so", "a2d95a9e682c2bd739f3d310c538ce1031f5c7bc669c65b0c4f7e01a541bbc30"),
 }
 DESIGN_LIBS["og35k_mpr_av_a7iv_v1"] = {
     19: ("libJit_level19_og35k_mpr_av_a7iv_v1.so", "8d6d56d88601a22b93eca47d32815875c8c9a941c925b0ffe9c856684c64df41"),

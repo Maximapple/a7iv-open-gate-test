@@ -16,8 +16,8 @@
   {
    "ram_address": "0x12de94",
    "old": "aaf169f1",
-   "new": "b3f3fcf9",
-   "note": "hook k60_stream_bridge_ipl0 -> 0x4e1291"
+   "new": "b3f330fa",
+   "note": "hook k60_stream_bridge_ipl0 -> 0x4e12f9"
   },
   {
    "ram_address": "0x1e59a8",
@@ -28,7 +28,7 @@
   {
    "ram_address": "0x2411b8",
    "old": "286ac4f8",
-   "new": "a0f272b8",
+   "new": "a0f2a6b8",
    "note": "cache k60_stream_bridge_receiver"
   },
   {
@@ -40,7 +40,7 @@
   {
    "ram_address": "0x2412b8",
    "old": "286ac4f8",
-   "new": "9ff2f6bf",
+   "new": "a0f22ab8",
    "note": "cache k60_stream_bridge_ipl0key"
   },
   {
@@ -52,7 +52,7 @@
   {
    "ram_address": "0x2415fc",
    "old": "286ac4f8",
-   "new": "9ff258be",
+   "new": "9ff28cbe",
    "note": "cache k60_stream_bridge_ipl1key"
   },
   {
@@ -64,7 +64,7 @@
   {
    "ram_address": "0x241934",
    "old": "286ac4f8",
-   "new": "9ff2c0bc",
+   "new": "9ff2f4bc",
    "note": "cache k60_stream_bridge_ipl2key"
   },
   {
@@ -76,32 +76,32 @@
   {
    "ram_address": "0x255988",
    "old": "016845f2",
-   "new": "1ff03e9a",
-   "note": "k58 k58_main_descriptor_bridge -> 0xa74e09"
+   "new": "1ff0c499",
+   "note": "k58 k58_main_descriptor_bridge -> 0xa74d15"
   },
   {
    "ram_address": "0x25598c",
    "old": "20029142",
    "new": "00bf9142",
-   "note": "k58 k58_main_descriptor_bridge -> 0xa74e09"
+   "note": "k58 k58_main_descriptor_bridge -> 0xa74d15"
   },
   {
    "ram_address": "0x255fe4",
    "old": "016845f2",
-   "new": "1ef02b9f",
-   "note": "k58 k58_zaf_table_bridge -> 0xa74e3f"
+   "new": "1ef0b19e",
+   "note": "k58 k58_zaf_table_bridge -> 0xa74d4b"
   },
   {
    "ram_address": "0x255fe8",
    "old": "1f029142",
    "new": "00bf9142",
-   "note": "k58 k58_zaf_table_bridge -> 0xa74e3f"
+   "note": "k58 k58_zaf_table_bridge -> 0xa74d4b"
   },
   {
    "ram_address": "0x2562e4",
    "old": "45f22001",
-   "new": "1ef09b9d",
-   "note": "k58 k58_defaults_bridge -> 0xa74e1f"
+   "new": "1ef0219d",
+   "note": "k58 k58_defaults_bridge -> 0xa74d2b"
   },
   {
    "ram_address": "0x30448a",
@@ -118,8 +118,8 @@
   {
    "ram_address": "0x3459bc",
    "old": "53f14ef6",
-   "new": "2ff374b2",
-   "note": "k58 k58_slvsec_policy_bridge -> 0xa74ea9"
+   "new": "2ff3feb1",
+   "note": "k58 k58_slvsec_policy_bridge -> 0xa74dbd"
   },
   {
    "ram_address": "0x4312a2",
@@ -136,14 +136,14 @@
   {
    "ram_address": "0x439990",
    "old": "e1f11ff6",
-   "new": "a7f0a6fe",
-   "note": "BL k60_terminal_active_bridge -> 0x4e16e1"
+   "new": "c0f080f9",
+   "note": "BL k60_terminal_active_bridge -> 0x4f9c95"
   },
   {
    "ram_address": "0x441200",
    "old": "85f211f8",
-   "new": "a0f03ef8",
-   "note": "hook k60_stream_bridge_geometry -> 0x4e1281"
+   "new": "a0f072f8",
+   "note": "hook k60_stream_bridge_geometry -> 0x4e12e9"
   },
   {
    "ram_address": "0x44159a",
@@ -190,8 +190,8 @@
   {
    "ram_address": "0x44a5a0",
    "old": "fbf700f8",
-   "new": "96f06eff",
-   "note": "BL k60_rc_prepare_call -> 0x4e1481"
+   "new": "96f0a4ff",
+   "note": "BL k60_rc_prepare_call -> 0x4e14ed"
   },
   {
    "ram_address": "0x44a5ae",
@@ -202,26 +202,26 @@
   {
    "ram_address": "0x453384",
    "old": "0aae00e0",
-   "new": "8df09cbf",
-   "note": "hook k60_stream_bridge_subout -> 0x4e12c1"
+   "new": "8df0d0bf",
+   "note": "hook k60_stream_bridge_subout -> 0x4e1329"
   },
   {
    "ram_address": "0x4539ac",
    "old": "72f2eefb",
-   "new": "8df06cfc",
-   "note": "hook k60_stream_bridge_nrv -> 0x4e1289"
+   "new": "8df0a0fc",
+   "note": "hook k60_stream_bridge_nrv -> 0x4e12f1"
   },
   {
    "ram_address": "0x454952",
    "old": "71f268fc",
-   "new": "8cf095fc",
-   "note": "hook k60_stream_bridge_geometry -> 0x4e1281"
+   "new": "8cf0c9fc",
+   "note": "hook k60_stream_bridge_geometry -> 0x4e12e9"
   },
   {
    "ram_address": "0x457c9c",
    "old": "f0b503af",
-   "new": "1df2eab0",
-   "note": "k58 k58_upm_mode_bridge -> 0xa74e75"
+   "new": "1df270b0",
+   "note": "k58 k58_upm_mode_bridge -> 0xa74d81"
   },
   {
    "ram_address": "0x631a90",
@@ -232,8 +232,8 @@
   {
    "ram_address": "0x6d86a8",
    "old": "40f04781",
-   "new": "08f6f6bd",
-   "note": "hook k60_stream_bridge_coefficients -> 0x4e1299"
+   "new": "08f62abe",
+   "note": "hook k60_stream_bridge_coefficients -> 0x4e1301"
   },
   {
    "ram_address": "0x7d50fa",
@@ -262,14 +262,14 @@
   {
    "ram_address": "0x89b9ea",
    "old": "4cf2b061",
-   "new": "d9f122ba",
-   "note": "k58 k58_log_index_bridge -> 0xa74e33"
+   "new": "d9f1a8b9",
+   "note": "k58 k58_log_index_bridge -> 0xa74d3f"
   },
   {
    "ram_address": "0x89b9ee",
    "old": "c0f20411",
    "new": "00bf00bf",
-   "note": "k58 k58_log_index_bridge -> 0xa74e33"
+   "note": "k58 k58_log_index_bridge -> 0xa74d3f"
   },
   {
    "ram_address": "0x8aa9ea",
@@ -278,16 +278,22 @@
    "note": "hook k60_af_aspect_bridge -> 0x604259"
   },
   {
+   "ram_address": "0x91238a",
+   "old": "b0b502af",
+   "new": "79f71fb7",
+   "note": "k58 k58_zpd_scale_bridge -> 0x48c1cd"
+  },
+  {
    "ram_address": "0x93d37a",
    "old": "f0b503af",
-   "new": "37f171bd",
-   "note": "k58 k58_zpd_range_bridge -> 0xa74e61"
+   "new": "37f1f7bc",
+   "note": "k58 k58_zpd_range_bridge -> 0xa74d6d"
   },
   {
    "ram_address": "0x9452c4",
    "old": "f0b503af",
-   "new": "2ff1eabd",
-   "note": "k58 k58_arfocus_window_bridge -> 0xa74e9d"
+   "new": "2ff170bd",
+   "note": "k58 k58_arfocus_window_bridge -> 0xa74da9"
   },
   {
    "ram_address": "0xa1e48e",
@@ -328,8 +334,8 @@
   {
    "ram_address": "0xa24e68",
    "old": "f0b503af",
-   "new": "50f00eb8",
-   "note": "k58 k58_upm_check_bridge -> 0xa74e89"
+   "new": "4ff094bf",
+   "note": "k58 k58_upm_check_bridge -> 0xa74d95"
   },
   {
    "ram_address": "0xa3c976",
@@ -352,8 +358,8 @@
   {
    "ram_address": "0xaff302",
    "old": "fdf73cf9",
-   "new": "8cf5a3f7",
-   "note": "hook k60_pfr_read_group_row -> 0x48c24d"
+   "new": "8cf5e3f7",
+   "note": "hook k60_pfr_read_group_row -> 0x48c2cd"
   },
   {
    "ram_address": "0xbf27fc",
@@ -467,8 +473,8 @@
   }
  ],
  "summary": {
-  "sites": 61,
-  "bytes": 244,
+  "sites": 62,
+  "bytes": 248,
   "nvram_writes": 0,
   "goes_with": [
    "ff4k60_58k50_a7iv_cave_v1",

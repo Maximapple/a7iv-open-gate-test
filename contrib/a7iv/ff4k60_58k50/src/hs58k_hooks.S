@@ -119,6 +119,81 @@ k58_arfocus_orig_call:
     ldr pc,=0x9452c9
 .size k58_arfocus_orig_call,.-k58_arfocus_orig_call
 
+.global k58_zpd_scale_orig_call
+.type k58_zpd_scale_orig_call,%function
+.thumb_func
+k58_zpd_scale_orig_call:
+    push {r4,r5,r7,lr}
+    add r7,sp,#8
+k58_zpd_scale_cont:
+    ldr pc,=0x91238f
+.size k58_zpd_scale_orig_call,.-k58_zpd_scale_orig_call
+
+/* 0x0882 PDAF off-center crop translation at 0x91238A (cp_ZpdScaleRectAroundCenter).
+ * Fast-paths all non-0x0882 modes straight into 0x91238F with zero extra stack frame. */
+.arch_extension idiv
+.section .text.k58_stream,"ax",%progbits
+.global k58_zpd_scale_bridge
+.type k58_zpd_scale_bridge,%function
+.thumb_func
+k58_zpd_scale_bridge:
+    push {r4,r5,r7,lr}
+    add r7,sp,#8
+    ldr r5,=0x011d09e8
+    ldr r4,[r5]
+    sub.w r4,r4,#0x880
+    cmp r4,#2
+    bne 1f
+    ldr r4,[r7,#8]
+    cmp r4,#4096
+    bne 1f
+    push {r4,r6}                @ [sp]=4096 (arg4), [sp,#4]=saved r6, 8B aligned
+    addw r6, r5, #0x90c          @ 0x011d12f4 (rc_sensor)
+    mov r5,r0                   @ box
+    mov r4,r1                   @ center
+    bl k58_zpd_scale_orig_call
+    movs r7,#4
+2:  adds r1,r6,r7
+    ldr r0,[r1]                 @ pos
+    ldr r1,[r1,#8]              @ len
+    ldr r2,[r4,r7]              @ c
+    cbz r1,3f
+    adds r1,r0,r1               @ pos + len
+    movw r3,#7032
+    cbz r7,4f
+    movw r3,#4688
+    subs r0,r0,#8               @ Y guard delta: +24 - 8 = +16 (2*8)
+4:  cmp r1,r3
+    bhi 3f
+    adds r0,r0,r1               @ 2*pos + len (or -8 for Y)
+    subs r1,r2,#1
+    lsrs r1,r1,#16
+    bne 3f                      @ !(1 <= c <= 65536)
+    adds r0,r0,#24              @ +24 (X) / +16 (Y)
+    subs r0,r0,r3               @ - full
+    lsrs r1,r3,#1
+    muls r0,r2,r0               @ sets N flag for sign of p
+    it mi
+    negmi r1,r1
+    adds r0,r0,r1
+    sdiv r0,r0,r3
+    adds r2,r5,r7
+    ldr r1,[r2]
+    adds r1,r1,r0
+    str r1,[r2]
+    ldr r1,[r2,#8]
+    adds r1,r1,r0
+    str r1,[r2,#8]
+3:  subs r7,r7,#4
+    bpl 2b
+    pop {r4,r6}
+    adds r0,r5,#12
+    pop {r4,r5,r7,pc}
+1:  b.w k58_zpd_scale_cont
+.size k58_zpd_scale_bridge,.-k58_zpd_scale_bridge
+.ltorg
+
+.section .text.k58_hooks,"ax",%progbits
 /* 0x0882 SLVS-EC ESD safeguard at 0x3459BC: in active 0x0882 only, skip
  * synchronous backup stall (0x89965C) and ESD null-deref crash (0x3459D8) so
  * cumulative H=420 RX0 (~0.06/chk) never trips reboot on long recordings (>75s)

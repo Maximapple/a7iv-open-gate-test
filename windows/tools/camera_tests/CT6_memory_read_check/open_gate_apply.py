@@ -267,10 +267,10 @@ IBIS_ROLL_LOCK_NOTES = [
 # Uncropped FF 4K 60p/50p (0x5002) + 3.5K 60p/50p OG + 3.5K HD (0xA6/A7/A8) + 5.8K PAL 50p (0x0882, 0xA9/AA).
 # Four atomic 100% volatile RAM-only steps (zero flash, NAND, Backup.bin, or BKID 0x00030072 NVRAM writes).
 # OFFLINE-EMULATED ONLY — NOT YET TESTED ON PHYSICAL HARDWARE.
-FF4K60_CAVE = (16, "ff4k60_58k50_a7iv_cave_v1", "66c5b73df7aec8d6a0538cfa23b459cd28e3038c3819e9a452f5f8b94c581569", "level1617",
+FF4K60_CAVE = (16, "ff4k60_58k50_a7iv_cave_v1", "530194512681d42715da521b7f3b95b50077bdd0f83f404c5a3c6f026bfaa362", "level1617",
                "cpapp-b.bin step 1 (write 15 dead UART shell RX caves + 16 B .bss.bound)")
-FF4K60_COMMIT = (16, "ff4k60_58k50_a7iv_commit_v1", "b2aa71d80597ae1a5368bb9b10e43a31f1619f1c6f4cd1af16d95d17d09f98fb", "level1617",
-                 "cpapp-b.bin step 2 (commit 61 Thumb-2 hook/branch words; zero BKID 0x00030072 NVRAM writes)")
+FF4K60_COMMIT = (16, "ff4k60_58k50_a7iv_commit_v1", "a3990ce0ab254e3ce402db5a3eebc249b84500cd45af9cffc34db0c89126ef03", "level1617",
+                 "cpapp-b.bin step 2 (commit 62 Thumb-2 hook/branch words; zero BKID 0x00030072 NVRAM writes)")
 FF4K60_MP = (19, "og35k_mpr_av_a7iv_v1", "8d6d56d88601a22b93eca47d32815875c8c9a941c925b0ffe9c856684c64df41", "level1920",
              "main processor step 3 (17 av-cam.bin + 37 libmpr.so reloc/3456px words)")
 FF4K60_UI = (37, "extfmt_a7iv_v1", "3a8a84103aa1c313b2e0b31ef450474a9bcd5cf0a4c553d3c302386e4640c5db", "level3638",
@@ -279,9 +279,9 @@ FF4K60_UI_PB = (38, "extfmt_a7iv_v1", "6b0edd1107e5c4db54ebbbf845aee94a67c261d71
                 "put back appFw.so Extended Format UI step 1 (restores appFw.so hooks)")
 FF4K60_MP_PB = (20, "og35k_mpr_av_a7iv_v1", "48afaa67d5a82630918041085b88b2474b0681ef98147385a33e796971486152", "level1920",
                 "put back av-cam.bin + libmpr.so step 2 (restores 54 words)")
-FF4K60_COMMIT_PB = (17, "ff4k60_58k50_a7iv_commit_v1", "8483e878dc3a760c3e77f4cdc283f158297520f9b4ce4ddf17f985667b1aeaeb", "level1617",
-                    "put back cpapp-b.bin commit step 3 (restores 61 hook words before cave wipe)")
-FF4K60_CAVE_PB = (17, "ff4k60_58k50_a7iv_cave_v1", "66098ea31faa2784d207c9692e8588ee99a81a2dbebf4a1a3247d6debe6a0446", "level1617",
+FF4K60_COMMIT_PB = (17, "ff4k60_58k50_a7iv_commit_v1", "a2d95a9e682c2bd739f3d310c538ce1031f5c7bc669c65b0c4f7e01a541bbc30", "level1617",
+                    "put back cpapp-b.bin commit step 3 (restores 62 hook words before cave wipe)")
+FF4K60_CAVE_PB = (17, "ff4k60_58k50_a7iv_cave_v1", "9a8afd1dcd345cffc6b69aaddd9ca46256620a81d3af525a6d1eb631f1463f29", "level1617",
                   "put back cpapp-b.bin cave step 4 (zeroes 15 RX caves + 16 B .bss.bound)")
 FF4K60_NOTES = [
     "Uncropped FF 4K 60p/50p (0x5002) + 3.5K 60p/50p OG + 3.5K HD (0xA6/A7/A8) + 5.8K PAL 50p (0x0882, 0xA9/AA).",

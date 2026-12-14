@@ -809,7 +809,7 @@ u32 k60_preview_cache_key(const u8 *r, void *ctl) {
     if (f && k60_s2_native_span(ctl, 0x11ccu) &&
         (load(c) == 0xbf2784u || load(c) == 0xbf2838u) &&
         load(c + 0x144u) == c + 0x6a8u)
-        return (u32)(uintptr_t)f;
+        return (u32)(uintptr_t)f ^ word(r + 0x20);
     return word(r + 0x20);
 }
 
