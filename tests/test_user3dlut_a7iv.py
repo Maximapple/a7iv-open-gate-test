@@ -310,9 +310,23 @@ class TestUser3DLutA7IV(unittest.TestCase):
             for b0, b1 in ap_ranges:
                 self.assertTrue(a1 <= b0 or b1 <= a0, f"overlap {a0:#x}..{a1:#x} vs {b0:#x}..{b1:#x}")
 
-        # Verify RAM-only LUT storage strings
+        # Verify RAM-only LUT storage strings (right-aligned prefix preserves UX_LAYER_AAA_VA "AAA\0")
         aaa = next(s for s in ap["sites"] if int(s["off"], 16) == 0x4B95C59)
-        self.assertEqual(bytes.fromhex(aaa["changed"]), b"/tmp_wbshd/l/AAA")
+        self.assertEqual(bytes.fromhex(aaa["changed"]), b"\x00/tmp_wbshd/l/")
+        ux_aaa = next(s for s in ap["sites"] if int(s["off"], 16) == 0x4B95C67)
+        self.assertEqual(ux_aaa["kind"], "guard")
+        self.assertEqual(bytes.fromhex(ux_aaa["stock"]), b"AAA\x00")
+        for add_va in (0x313A728, 0x313A798):
+            site = next(s for s in ap["sites"] if int(s["off"], 16) == add_va)
+            self.assertEqual(struct.unpack("<I", bytes.fromhex(site["changed"]))[0], 0x91316863)
+
+        # Verify Custom Key col19 unlocks: Display LUT Switch (0x59C) Movie+PB, Select LUT (0x1F5) Movie; Still=0
+        ck_59c = next(s for s in ap["sites"] if int(s["off"], 16) == 0x3F9E6CA)
+        ck_1f5 = next(s for s in ap["sites"] if int(s["off"], 16) == 0x3F44F9E)
+        self.assertEqual(bytes.fromhex(ck_59c["stock"]), b"\x00" * 14)
+        self.assertEqual(bytes.fromhex(ck_59c["changed"]), bytes((0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1)))
+        self.assertEqual(bytes.fromhex(ck_1f5["stock"]), b"\x00" * 14)
+        self.assertEqual(bytes.fromhex(ck_1f5["changed"]), bytes((0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0)))
 
         # Verify CP non-collision with ddxbase & ibisroll
         cc = json.loads((DESIGNS / "user3dlut_cp_cave_a7iv_v1.json").read_text())

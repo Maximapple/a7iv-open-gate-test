@@ -717,9 +717,9 @@ DESIGN_LIBS["lutclamp_a7iv_v1"] = {
     38: ("libJit_level38_lutclamp_a7iv_v1.so", "a9b14c5df438831b7cfe63ada981ccdd7e4193d24cf066990c451111dbc52911"),
 }
 DESIGN_LIBS["user3dlut_ap_a7iv_v1"] = {
-    36: ("libJit_level36_user3dlut_ap_a7iv_v1.so", "eafc2b098cf4ceec294b96b644382ef3c37175659bd38e02406c4eb5c3340475"),
-    37: ("libJit_level37_user3dlut_ap_a7iv_v1.so", "557b8184c7075530b0ffcfb5464b2432cd390616c99b8843df30d9ce3731b08f"),
-    38: ("libJit_level38_user3dlut_ap_a7iv_v1.so", "4d198977779eb651efac10dd89f41536970ed998c8a20c457a3308f9699df419"),
+    36: ("libJit_level36_user3dlut_ap_a7iv_v1.so", "3373faafecc73fc30ceff5614848aa67fe4f99202cf9d5bce9cef59867d4a170"),
+    37: ("libJit_level37_user3dlut_ap_a7iv_v1.so", "084193f6653fb54a3cb7856b90a7b32c8202ab0cb7cc3a12e2e4cb9e5727e139"),
+    38: ("libJit_level38_user3dlut_ap_a7iv_v1.so", "48925587a4a33375c5513a3953717c7521ecfe5c3e4fb968ee32d4504ec438bb"),
 }
 DESIGN_LIBS["user3dlut_cp_cave_a7iv_v1"] = {
     16: ("libJit_level16_user3dlut_cp_cave_a7iv_v1.so", "4e52e077f9fd86879e502872594da08dd196e5502ca832ceb30b49c8d67387cc"),

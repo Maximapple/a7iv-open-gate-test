@@ -1546,21 +1546,21 @@
   },
   {
    "off": "0x4b95c59",
-   "len": 16,
+   "len": 14,
    "kind": "site",
    "reloc": 0,
-   "stock": "2f7573722f646174612f6c75742f4141",
-   "changed": "2f746d705f77627368642f6c2f414141",
-   "note": "STR_LUT_AAA -> /tmp_wbshd/l/AAA +0x0"
+   "stock": "2f7573722f646174612f6c75742f",
+   "changed": "002f746d705f77627368642f6c2f",
+   "note": "STR_LUT_AAA -> right-aligned /tmp_wbshd/l/ (preserve AAA)"
   },
   {
-   "off": "0x4b95c69",
-   "len": 2,
-   "kind": "site",
+   "off": "0x4b95c67",
+   "len": 4,
+   "kind": "guard",
    "reloc": 0,
-   "stock": "4100",
-   "changed": "0000",
-   "note": "STR_LUT_AAA -> /tmp_wbshd/l/AAA +0x10"
+   "stock": "41414100",
+   "changed": "41414100",
+   "note": "UX_LAYER_AAA_VA ('AAA\\0' untouched for 0x1869A84)"
   },
   {
    "off": "0x4b95c6b",
@@ -1570,6 +1570,24 @@
    "stock": "2f7573722f646174612f6c757400",
    "changed": "2f746d705f77627368642f6c0000",
    "note": "STR_LUT_DIR -> /tmp_wbshd/l"
+  },
+  {
+   "off": "0x313a728",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "63643191",
+   "changed": "63683191",
+   "note": "snprintf_aaa_0x313a728"
+  },
+  {
+   "off": "0x313a798",
+   "len": 4,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "63643191",
+   "changed": "63683191",
+   "note": "snprintf_aaa_0x313a798"
   },
   {
    "off": "0x313a8e8",
@@ -1586,7 +1604,7 @@
    "kind": "site",
    "reloc": 0,
    "stock": "fd03009100f42d91f30b00f9e0a71794",
-   "changed": "a13d8052a9759797c0d200f000643191",
+   "changed": "a13d8052a9759797c0d200f000683191",
    "note": "mount_lut -> mkdir tmpfs /tmp_wbshd/l +0x10"
   },
   {
@@ -2002,6 +2020,24 @@
    "stock": "0000",
    "changed": "0100",
    "note": "opt col19 DisplayLUT_opt[1]"
+  },
+  {
+   "off": "0x3f9e6ca",
+   "len": 14,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000000000000000",
+   "changed": "0000000000000101000000010101",
+   "note": "custom key col19 DisplayLUTSwitch_0x59c"
+  },
+  {
+   "off": "0x3f44f9e",
+   "len": 14,
+   "kind": "site",
+   "reloc": 0,
+   "stock": "0000000000000000000000000000",
+   "changed": "0000000000000101000000010000",
+   "note": "custom key col19 SelectLUT_0x1f5"
   },
   {
    "off": "0x56147e0",

@@ -269,7 +269,7 @@ IBIS_ROLL_LOCK_NOTES = [
 # OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
 LUTCLAMP_CHECK = (36, "lutclamp_a7iv_v1", "9984c584130548cf29412897ce56ed688f0af2d6e1b42a5e34b9311f7c598b5e", "level3638",
                   "check lutclamp Backup_write@PLT + 8 clamp sites in appFw.so (read-only)")
-USER3DLUT_AP_CHECK = (36, "user3dlut_ap_a7iv_v1", "eafc2b098cf4ceec294b96b644382ef3c37175659bd38e02406c4eb5c3340475", "level3638",
+USER3DLUT_AP_CHECK = (36, "user3dlut_ap_a7iv_v1", "3373faafecc73fc30ceff5614848aa67fe4f99202cf9d5bce9cef59867d4a170", "level3638",
                       "check user3dlut AP unlock + /tmp_wbshd/l redirect sites in appFw.so (read-only)")
 LUTCLAMP_APPLY = (37, "lutclamp_a7iv_v1", "dea80168af2d6cde8daeff782ee2f0e0647dcf73727ac6d8a2c8d42feede9d11", "level3638",
                   "apply lutclamp_a7iv_v1 (Backup_write@PLT + 8 clamp -> 0x016ED010, .bss 0x08F58010..28)")
@@ -277,9 +277,9 @@ USER3DLUT_CP_CAVE = (16, "user3dlut_cp_cave_a7iv_v1", "4e52e077f9fd86879e5028725
                      "apply user3dlut_cp_cave_a7iv_v1 (CP VFX MLUT engine into 44 isolated XN=0 dead slots)")
 USER3DLUT_CP_HOOKS = (16, "user3dlut_cp_hooks_a7iv_v1", "f00f3f6e4a24581437a18e3764946ccddf5e3f8062da1fafde008c65779d0dfa", "level1617",
                       "apply user3dlut_cp_hooks_a7iv_v1 (9 aligned CP VFX MLUT hook words)")
-USER3DLUT_AP_APPLY = (37, "user3dlut_ap_a7iv_v1", "557b8184c7075530b0ffcfb5464b2432cd390616c99b8843df30d9ce3731b08f", "level3638",
+USER3DLUT_AP_APPLY = (37, "user3dlut_ap_a7iv_v1", "084193f6653fb54a3cb7856b90a7b32c8202ab0cb7cc3a12e2e4cb9e5727e139", "level3638",
                       "apply user3dlut_ap_a7iv_v1 (PPLUT1-4, Display LUT, UIPC bridge, /tmp_wbshd/l RAM redirect)")
-USER3DLUT_AP_PB = (38, "user3dlut_ap_a7iv_v1", "4d198977779eb651efac10dd89f41536970ed998c8a20c457a3308f9699df419", "level3638",
+USER3DLUT_AP_PB = (38, "user3dlut_ap_a7iv_v1", "48925587a4a33375c5513a3953717c7521ecfe5c3e4fb968ee32d4504ec438bb", "level3638",
                    "put back user3dlut_ap_a7iv_v1 (restores hooks, tables, HAITA relocs, and /usr/data/lut strings)")
 USER3DLUT_CP_HOOKS_PB = (17, "user3dlut_cp_hooks_a7iv_v1", "5fb6c3926f6652bf1d4d2fb22488b21585b4a660255d983ec36ccf9aca68cf8e", "level1617",
                          "put back user3dlut_cp_hooks_a7iv_v1 (restores 9 CP hook words first)")
