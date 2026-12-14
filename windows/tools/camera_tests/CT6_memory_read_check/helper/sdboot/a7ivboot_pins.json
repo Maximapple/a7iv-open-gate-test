@@ -1,0 +1,936 @@
+{
+ "build": "a7ivboot_v1",
+ "stage_order": [
+  "W1",
+  "W2",
+  "W3",
+  "W4",
+  "W5",
+  "W6",
+  "W7",
+  "W8",
+  "W9",
+  "W10",
+  "W11",
+  "W12",
+  "W13",
+  "W14",
+  "W15",
+  "W16",
+  "W17",
+  "W18",
+  "W19",
+  "W20",
+  "W21",
+  "W22",
+  "W23",
+  "W24",
+  "W25",
+  "W26",
+  "W27",
+  "W28",
+  "W29"
+ ],
+ "plans": {
+  "check": {
+   "steps": [
+    "X18"
+   ],
+   "backs": [],
+   "is_read": true
+  },
+  "check57": {
+   "steps": [
+    "X21"
+   ],
+   "backs": [],
+   "is_read": true
+  },
+  "og2560": {
+   "steps": [
+    "L13",
+    "H5",
+    "L16",
+    "X19",
+    "S16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "og2560pal": {
+   "steps": [
+    "L13",
+    "P5",
+    "L16",
+    "X19",
+    "S16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "og2560ddx": {
+   "steps": [
+    "L13",
+    "H5",
+    "L16",
+    "X19",
+    "S16",
+    "D16",
+    "C16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "og2560palddx": {
+   "steps": [
+    "L13",
+    "P5",
+    "L16",
+    "X19",
+    "S16",
+    "D16",
+    "C16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "og2560ibis": {
+   "steps": [
+    "L13",
+    "H5",
+    "L16",
+    "X19",
+    "S16",
+    "I16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "og2560palibis": {
+   "steps": [
+    "L13",
+    "P5",
+    "L16",
+    "X19",
+    "S16",
+    "I16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "og2560ddxibis": {
+   "steps": [
+    "L13",
+    "H5",
+    "L16",
+    "X19",
+    "S16",
+    "D16",
+    "C16",
+    "I16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "og2560palddxibis": {
+   "steps": [
+    "L13",
+    "P5",
+    "L16",
+    "X19",
+    "S16",
+    "D16",
+    "C16",
+    "I16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "og57": {
+   "steps": [
+    "L13",
+    "K5",
+    "K16",
+    "X22",
+    "S16"
+   ],
+   "backs": [
+    "X23"
+   ],
+   "is_read": false
+  },
+  "og57pal": {
+   "steps": [
+    "L13",
+    "J5",
+    "K16",
+    "X22",
+    "S16"
+   ],
+   "backs": [
+    "X23"
+   ],
+   "is_read": false
+  },
+  "og57ddx": {
+   "steps": [
+    "L13",
+    "K5",
+    "K16",
+    "X22",
+    "S16",
+    "D16",
+    "C16"
+   ],
+   "backs": [
+    "X23"
+   ],
+   "is_read": false
+  },
+  "og57palddx": {
+   "steps": [
+    "L13",
+    "J5",
+    "K16",
+    "X22",
+    "S16",
+    "D16",
+    "C16"
+   ],
+   "backs": [
+    "X23"
+   ],
+   "is_read": false
+  },
+  "og57ibis": {
+   "steps": [
+    "L13",
+    "K5",
+    "K16",
+    "X22",
+    "S16",
+    "I16"
+   ],
+   "backs": [
+    "X23"
+   ],
+   "is_read": false
+  },
+  "og57palibis": {
+   "steps": [
+    "L13",
+    "J5",
+    "K16",
+    "X22",
+    "S16",
+    "I16"
+   ],
+   "backs": [
+    "X23"
+   ],
+   "is_read": false
+  },
+  "og57ddxibis": {
+   "steps": [
+    "L13",
+    "K5",
+    "K16",
+    "X22",
+    "S16",
+    "D16",
+    "C16",
+    "I16"
+   ],
+   "backs": [
+    "X23"
+   ],
+   "is_read": false
+  },
+  "og57palddxibis": {
+   "steps": [
+    "L13",
+    "J5",
+    "K16",
+    "X22",
+    "S16",
+    "D16",
+    "C16",
+    "I16"
+   ],
+   "backs": [
+    "X23"
+   ],
+   "is_read": false
+  },
+  "og69": {
+   "steps": [
+    "L13",
+    "M5",
+    "M16",
+    "X24",
+    "S16"
+   ],
+   "backs": [
+    "X25"
+   ],
+   "is_read": false
+  },
+  "og69pal": {
+   "steps": [
+    "L13",
+    "N5",
+    "M16",
+    "X24",
+    "S16"
+   ],
+   "backs": [
+    "X25"
+   ],
+   "is_read": false
+  },
+  "og69ddx": {
+   "steps": [
+    "L13",
+    "M5",
+    "M16",
+    "X24",
+    "S16",
+    "D16",
+    "C16"
+   ],
+   "backs": [
+    "X25"
+   ],
+   "is_read": false
+  },
+  "og69palddx": {
+   "steps": [
+    "L13",
+    "N5",
+    "M16",
+    "X24",
+    "S16",
+    "D16",
+    "C16"
+   ],
+   "backs": [
+    "X25"
+   ],
+   "is_read": false
+  },
+  "og69ibis": {
+   "steps": [
+    "L13",
+    "M5",
+    "M16",
+    "X24",
+    "S16",
+    "I16"
+   ],
+   "backs": [
+    "X25"
+   ],
+   "is_read": false
+  },
+  "og69palibis": {
+   "steps": [
+    "L13",
+    "N5",
+    "M16",
+    "X24",
+    "S16",
+    "I16"
+   ],
+   "backs": [
+    "X25"
+   ],
+   "is_read": false
+  },
+  "og69ddxibis": {
+   "steps": [
+    "L13",
+    "M5",
+    "M16",
+    "X24",
+    "S16",
+    "D16",
+    "C16",
+    "I16"
+   ],
+   "backs": [
+    "X25"
+   ],
+   "is_read": false
+  },
+  "og69palddxibis": {
+   "steps": [
+    "L13",
+    "N5",
+    "M16",
+    "X24",
+    "S16",
+    "D16",
+    "C16",
+    "I16"
+   ],
+   "backs": [
+    "X25"
+   ],
+   "is_read": false
+  },
+  "og6528pal": {
+   "steps": [
+    "L13",
+    "B5",
+    "B16",
+    "X26",
+    "S16"
+   ],
+   "backs": [
+    "X27"
+   ],
+   "is_read": false
+  },
+  "og6528palddx": {
+   "steps": [
+    "L13",
+    "B5",
+    "B16",
+    "X26",
+    "S16",
+    "D16",
+    "C16"
+   ],
+   "backs": [
+    "X27"
+   ],
+   "is_read": false
+  },
+  "og6528palibis": {
+   "steps": [
+    "L13",
+    "B5",
+    "B16",
+    "X26",
+    "S16",
+    "I16"
+   ],
+   "backs": [
+    "X27"
+   ],
+   "is_read": false
+  },
+  "og6528palddxibis": {
+   "steps": [
+    "L13",
+    "B5",
+    "B16",
+    "X26",
+    "S16",
+    "D16",
+    "C16",
+    "I16"
+   ],
+   "backs": [
+    "X27"
+   ],
+   "is_read": false
+  },
+  "squeeze": {
+   "steps": [
+    "X20",
+    "L13",
+    "H5",
+    "S16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  },
+  "squeezepal": {
+   "steps": [
+    "X20",
+    "L13",
+    "P5",
+    "S16"
+   ],
+   "backs": [
+    "X20"
+   ],
+   "is_read": false
+  }
+ },
+ "files": {
+  "a7ivboot_helper": {
+   "sha256": "18027b7234b7e7be7335be71f9e82cc39b2661c54525c36fb117e8577740ceb8",
+   "size": 38536
+  },
+  "a7ivboot_cp.so": {
+   "sha256": "2237213071dd4657a96dde013d2e369425b7ad908a90d7eed3209be00c5c4217",
+   "size": 5968
+  },
+  "a7ivboot_hook.so": {
+   "sha256": "a15804675b35d3a08bfb69b17022fd1f32f9e92545aca0e1a1947fff71b28746",
+   "size": 8520
+  },
+  "libJit_a7iv_X18.so": {
+   "sha256": "d51a19147412869b7b7943a6ee205ed7b644bc05b8bc406d82e15da9ea97db29",
+   "size": 19096
+  },
+  "libJit_a7iv_X19.so": {
+   "sha256": "bfb0e7f2058eb2306e278a7c186fe5e7cb6083b8b79fda4c7e171445c07735f5",
+   "size": 21264
+  },
+  "libJit_a7iv_X20.so": {
+   "sha256": "6eb66407bdb5e8e9428c76b7445c68afc95c0889b809d1a858e2a92a102aaed2",
+   "size": 21264
+  },
+  "libJit_a7iv_X21.so": {
+   "sha256": "4ec97e53f49724274b263b6f92babdf23143ef18cfd7273062b4f8f073253bf1",
+   "size": 31712
+  },
+  "libJit_a7iv_X22.so": {
+   "sha256": "61af1f577c29ec9a5da1cbf66ea56cb7d650853ab651a9d7f547c22470b7dcd5",
+   "size": 33920
+  },
+  "libJit_a7iv_X23.so": {
+   "sha256": "3b434c8e075401b9630400f9919c97982903d753df54f4171e31b7512e26eea2",
+   "size": 33920
+  },
+  "libJit_a7iv_X24.so": {
+   "sha256": "8ada633ec6664cf0c5bff115a96754afb2e6ad2e951e904ba89f95a9be389b1a",
+   "size": 33920
+  },
+  "libJit_a7iv_X25.so": {
+   "sha256": "68f1a91df8283f89e9ba99174dc3661dedbd315510be367357082304f45f11d0",
+   "size": 33920
+  },
+  "libJit_a7iv_X26.so": {
+   "sha256": "5df6dff212b2e696a4a324ede2d43f3c6eb6a8a5d2e37ac26836b56172b74294",
+   "size": 33920
+  },
+  "libJit_a7iv_X27.so": {
+   "sha256": "d513b73fad7e738b9cd4bc6ddab8efb67b5e538ab635ff9512cc1b59f9de188c",
+   "size": 33920
+  },
+  "libJit_a7iv_L13.so": {
+   "sha256": "938f9baf7d9d77a4163cc3568341614e1023dea1a4c4210bc85975ae437a6009",
+   "size": 19816
+  },
+  "libJit_a7iv_H5.so": {
+   "sha256": "527c12d151824a5431dafc46693033ea53add09b96dd59e39aa975139e454446",
+   "size": 31664
+  },
+  "libJit_a7iv_P5.so": {
+   "sha256": "f7db0d936713a2a41acdfc7746828ea7d0a201b32fc58a166529bbf519620636",
+   "size": 31664
+  },
+  "libJit_a7iv_K5.so": {
+   "sha256": "2ad88f667330657007d7666a0d88c651d77a7d9f6487b39c88640e85aac1f7b4",
+   "size": 31664
+  },
+  "libJit_a7iv_J5.so": {
+   "sha256": "e2908a73cecab247d5d37be5d757beeb9a1c30fcf60f55aa0a481b93af527760",
+   "size": 31664
+  },
+  "libJit_a7iv_M5.so": {
+   "sha256": "1a38d659b36173dfdbc8f064de324dfde68f0b21d13bdc62919f0e023be974a8",
+   "size": 31664
+  },
+  "libJit_a7iv_N5.so": {
+   "sha256": "c05b6b42a762b0ce1ef13a3923fd792384fda04b74f8fa276029465110fade5f",
+   "size": 31664
+  },
+  "libJit_a7iv_B5.so": {
+   "sha256": "515768c2f58bd26ad1cf442484b2d5aea5273d7f460620ba82a3e683a7f2664c",
+   "size": 31664
+  },
+  "libJit_a7iv_L16.so": {
+   "sha256": "af755e0b5dc17586565947f49cc4be839d1cdef6dfd2db739b9123db53ab59d7",
+   "size": 16232
+  },
+  "libJit_a7iv_K16.so": {
+   "sha256": "eb14cbfff320dd8b23e5fd70326a115fc23350029e7dbe187b9979301dd6d599",
+   "size": 16824
+  },
+  "libJit_a7iv_M16.so": {
+   "sha256": "54f3225321135c6553fa273929502673237357fea9bf4c2c6c52103c61739eb8",
+   "size": 16824
+  },
+  "libJit_a7iv_B16.so": {
+   "sha256": "7a98a8c4ab2d62d1417bb3a8bff55ff10e8c723e17492198d6aacdcb552c3c24",
+   "size": 16744
+  },
+  "libJit_a7iv_S16.so": {
+   "sha256": "1393e38434ac21b2f1050cde5534fb06feed459bd9c837e0d5d69a0a0bd2f22c",
+   "size": 16696
+  },
+  "libJit_a7iv_D16.so": {
+   "sha256": "1b5f515cf435ff90351c68b5032a13c20549d474ac4eff514395af5dd45e6e45",
+   "size": 16904
+  },
+  "libJit_a7iv_C16.so": {
+   "sha256": "f8c422ca08a8d556ba5a3ae4b46a78e52cb57dfede71636afa18927e468cbb62",
+   "size": 16232
+  },
+  "libJit_a7iv_I16.so": {
+   "sha256": "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e",
+   "size": 16560
+  }
+ },
+ "steps": {
+  "X18": {
+   "file": "libJit_a7iv_X18.so",
+   "sha256": "d51a19147412869b7b7943a6ee205ed7b644bc05b8bc406d82e15da9ea97db29",
+   "size": 19096,
+   "what": "outside im.elf: read-only check encoder design (ogfile2560_hs_s_v2)"
+  },
+  "X19": {
+   "file": "libJit_a7iv_X19.so",
+   "sha256": "bfb0e7f2058eb2306e278a7c186fe5e7cb6083b8b79fda4c7e171445c07735f5",
+   "size": 21264,
+   "what": "outside im.elf: apply encoder design (ogfile2560_hs_s_v2)"
+  },
+  "X20": {
+   "file": "libJit_a7iv_X20.so",
+   "sha256": "6eb66407bdb5e8e9428c76b7445c68afc95c0889b809d1a858e2a92a102aaed2",
+   "size": 21264,
+   "what": "outside im.elf: put back encoder design (ogfile2560_hs_s_v2)"
+  },
+  "X21": {
+   "file": "libJit_a7iv_X21.so",
+   "sha256": "4ec97e53f49724274b263b6f92babdf23143ef18cfd7273062b4f8f073253bf1",
+   "size": 31712,
+   "what": "outside im.elf: read-only check encoder design (ogfile57r300m1_v4)"
+  },
+  "X22": {
+   "file": "libJit_a7iv_X22.so",
+   "sha256": "61af1f577c29ec9a5da1cbf66ea56cb7d650853ab651a9d7f547c22470b7dcd5",
+   "size": 33920,
+   "what": "outside im.elf: apply encoder design (ogfile57r300m1_v4)"
+  },
+  "X23": {
+   "file": "libJit_a7iv_X23.so",
+   "sha256": "3b434c8e075401b9630400f9919c97982903d753df54f4171e31b7512e26eea2",
+   "size": 33920,
+   "what": "outside im.elf: put back encoder design (ogfile57r300m1_v4)"
+  },
+  "X24": {
+   "file": "libJit_a7iv_X24.so",
+   "sha256": "8ada633ec6664cf0c5bff115a96754afb2e6ad2e951e904ba89f95a9be389b1a",
+   "size": 33920,
+   "what": "outside im.elf: apply encoder design (ogfile69r300m1_v4)"
+  },
+  "X25": {
+   "file": "libJit_a7iv_X25.so",
+   "sha256": "68f1a91df8283f89e9ba99174dc3661dedbd315510be367357082304f45f11d0",
+   "size": 33920,
+   "what": "outside im.elf: put back encoder design (ogfile69r300m1_v4)"
+  },
+  "X26": {
+   "file": "libJit_a7iv_X26.so",
+   "sha256": "5df6dff212b2e696a4a324ede2d43f3c6eb6a8a5d2e37ac26836b56172b74294",
+   "size": 33920,
+   "what": "outside im.elf: apply encoder design (ogfile6528x4288_v1)"
+  },
+  "X27": {
+   "file": "libJit_a7iv_X27.so",
+   "sha256": "d513b73fad7e738b9cd4bc6ddab8efb67b5e538ab635ff9512cc1b59f9de188c",
+   "size": 33920,
+   "what": "outside im.elf: put back encoder design (ogfile6528x4288_v1)"
+  },
+  "W1": {
+   "file": "libJit_a7iv_W1.so",
+   "sha256": "dbe438c3ff6f68751b10221c5fae1399a8b587ff305429e5b2b0b0eba9f0caea",
+   "size": 45120,
+   "what": "RAM only: bring a7ivboot_helper (38536 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W2": {
+   "file": "libJit_a7iv_W2.so",
+   "sha256": "791d0945c03bada897ad294a6cf3b2c6e0828309cd69ae3ddcf0f26f52b5f390",
+   "size": 12480,
+   "what": "RAM only: bring a7ivboot_cp.so (5968 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W3": {
+   "file": "libJit_a7iv_W3.so",
+   "sha256": "0964fb3ccebe92b94ce87c0e75c05c8beec6c0b113f9b2302a4f14548e47ed35",
+   "size": 15112,
+   "what": "RAM only: bring a7ivboot_hook.so (8520 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W4": {
+   "file": "libJit_a7iv_W4.so",
+   "sha256": "1034e395edf737490aa621d3ef9a160bf74cdf55d1ab0bd0dab2707f31c87e13",
+   "size": 25696,
+   "what": "RAM only: bring libJit_a7iv_X18.so (19096 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W5": {
+   "file": "libJit_a7iv_W5.so",
+   "sha256": "8273382a0b835db0b28b585a3042a5f857a65e6a5ca4151206cedba46b8a2b6a",
+   "size": 27792,
+   "what": "RAM only: bring libJit_a7iv_X19.so (21264 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W6": {
+   "file": "libJit_a7iv_W6.so",
+   "sha256": "7555b7f88103ad068029d2e118e2c55dbbab4531a63c81fe1866799b2c1a0d95",
+   "size": 27792,
+   "what": "RAM only: bring libJit_a7iv_X20.so (21264 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W7": {
+   "file": "libJit_a7iv_W7.so",
+   "sha256": "3578a44affa3375964d104358022a22de780f156bedf0257f9cb9458190cd396",
+   "size": 38240,
+   "what": "RAM only: bring libJit_a7iv_X21.so (31712 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W8": {
+   "file": "libJit_a7iv_W8.so",
+   "sha256": "f3d3b604eb1fd6634951586189e7790f95b3925ed06fd81b81962863774db5e8",
+   "size": 40448,
+   "what": "RAM only: bring libJit_a7iv_X22.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W9": {
+   "file": "libJit_a7iv_W9.so",
+   "sha256": "bfb4ed8a35a783da9401b5c003e0448c78e791c5f2ed6c43f0d0865e703bb05d",
+   "size": 40448,
+   "what": "RAM only: bring libJit_a7iv_X23.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W10": {
+   "file": "libJit_a7iv_W10.so",
+   "sha256": "dc9d18508a491962ade872362bd9f75367653a42b8a0c0d8c4e3bd482ebd9665",
+   "size": 40448,
+   "what": "RAM only: bring libJit_a7iv_X24.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W11": {
+   "file": "libJit_a7iv_W11.so",
+   "sha256": "6f40c17f88201345410a97587130350d7d9cf24e2846838ee72a389f7bdcb6e0",
+   "size": 40448,
+   "what": "RAM only: bring libJit_a7iv_X25.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W12": {
+   "file": "libJit_a7iv_W12.so",
+   "sha256": "22318bf583866d401cbc2410d155287788ebf8c729670717a08a4aaec8182e94",
+   "size": 40448,
+   "what": "RAM only: bring libJit_a7iv_X26.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W13": {
+   "file": "libJit_a7iv_W13.so",
+   "sha256": "37184bc4787d9f7de8cc8491948ac8e7387c231226afdf947c25172fe2550cb1",
+   "size": 40448,
+   "what": "RAM only: bring libJit_a7iv_X27.so (33920 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W14": {
+   "file": "libJit_a7iv_W14.so",
+   "sha256": "9c584ab00db75aded9e7cdef601b1d98eec59b83b7abd1568d1f0832f3d7183c",
+   "size": 26416,
+   "what": "RAM only: bring libJit_a7iv_L13.so (19816 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W15": {
+   "file": "libJit_a7iv_W15.so",
+   "sha256": "ce3f291dae8d637ca284b30d668d152b8ff09c89d5f69aec544ca8b6be94976b",
+   "size": 38184,
+   "what": "RAM only: bring libJit_a7iv_H5.so (31664 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W16": {
+   "file": "libJit_a7iv_W16.so",
+   "sha256": "248273ff84e25fe7f459a1ff57d2fc2332b6ef8e2122636bd200dfe32904fbf9",
+   "size": 38184,
+   "what": "RAM only: bring libJit_a7iv_P5.so (31664 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W17": {
+   "file": "libJit_a7iv_W17.so",
+   "sha256": "dc00cde999575ad7a0de364bf9532038f9c16ef0f5ea805f9c9f1fc2febcdf11",
+   "size": 38184,
+   "what": "RAM only: bring libJit_a7iv_K5.so (31664 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W18": {
+   "file": "libJit_a7iv_W18.so",
+   "sha256": "123db272605b047e69348188a170758c672ccfdbeab77b50457bb09168b5c320",
+   "size": 38184,
+   "what": "RAM only: bring libJit_a7iv_J5.so (31664 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W19": {
+   "file": "libJit_a7iv_W19.so",
+   "sha256": "fdc950d45a63be712014958ee28a0be01893c09f82ac4a7593d9e9dfb41343a4",
+   "size": 38184,
+   "what": "RAM only: bring libJit_a7iv_M5.so (31664 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W20": {
+   "file": "libJit_a7iv_W20.so",
+   "sha256": "1346d86abdc03f3e0b1ad5f8a2708e9f28cbe0cc3403892a8fa8e2f1695042c7",
+   "size": 38184,
+   "what": "RAM only: bring libJit_a7iv_N5.so (31664 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W21": {
+   "file": "libJit_a7iv_W21.so",
+   "sha256": "6eaba6898522d5fcec6d6207dfc165b8af77a040c05f33361da1d8c01f21b98a",
+   "size": 38184,
+   "what": "RAM only: bring libJit_a7iv_B5.so (31664 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W22": {
+   "file": "libJit_a7iv_W22.so",
+   "sha256": "b8470de010880bc038d3d9d8ea9a15561b8e5d6b79064d5b6cb32454871941d8",
+   "size": 22832,
+   "what": "RAM only: bring libJit_a7iv_L16.so (16232 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W23": {
+   "file": "libJit_a7iv_W23.so",
+   "sha256": "f3a2788b4c3ab57c3a06706ffabfef626dbf81befba399f186791a76b1e5ba15",
+   "size": 23424,
+   "what": "RAM only: bring libJit_a7iv_K16.so (16824 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W24": {
+   "file": "libJit_a7iv_W24.so",
+   "sha256": "23429eeb3c5cdac03182a9f065c74ef27136fc6ba057be751a2396f024513df0",
+   "size": 23424,
+   "what": "RAM only: bring libJit_a7iv_M16.so (16824 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W25": {
+   "file": "libJit_a7iv_W25.so",
+   "sha256": "9f2ce647497c4fc53bad82cec677e213ffc0ddfbf2ff8849dd52a105f5e296b8",
+   "size": 23344,
+   "what": "RAM only: bring libJit_a7iv_B16.so (16744 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W26": {
+   "file": "libJit_a7iv_W26.so",
+   "sha256": "da6b33f80d70aba9cdcc2702a9d0e3bcd6077299625bc47bce3b1ea5be555dab",
+   "size": 23296,
+   "what": "RAM only: bring libJit_a7iv_S16.so (16696 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W27": {
+   "file": "libJit_a7iv_W27.so",
+   "sha256": "3835c950e407461a24aaec19673b9567f0efc86ea3775e3dc98d5815670d2d26",
+   "size": 23504,
+   "what": "RAM only: bring libJit_a7iv_D16.so (16904 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W28": {
+   "file": "libJit_a7iv_W28.so",
+   "sha256": "b3ddce7d9b89e9ab8cfaa9655604ba653a01ba99e5a3c10ff988cbc06caafdf9",
+   "size": 22832,
+   "what": "RAM only: bring libJit_a7iv_C16.so (16232 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W29": {
+   "file": "libJit_a7iv_W29.so",
+   "sha256": "db749e9eec7f075fd0cf1b2d1dce8d519e35d4f4bb6d9ac49e82394fb23228b7",
+   "size": 23088,
+   "what": "RAM only: bring libJit_a7iv_I16.so (16560 bytes) to /tmp_wbshd/a7ivboot"
+  },
+  "W30": {
+   "file": "libJit_a7iv_W30.so",
+   "sha256": "02d080986ae972d8e02f21a554171ee7daca5eef68c150d4305122229f56afad",
+   "size": 12952,
+   "what": "RAM only: start a7ivboot_helper once, now, from /tmp_wbshd/a7ivboot (no flash written)"
+  },
+  "W40": {
+   "file": "libJit_a7iv_W40.so",
+   "sha256": "689ad8e78b098608810a56fe8a36189bcd72d6d42db951c1c3c6121e992c9f91",
+   "size": 15192,
+   "what": "FLASH: install start-up loader (/etc/a7ivboot and /etc/ld.so.preload)"
+  },
+  "W41": {
+   "file": "libJit_a7iv_W41.so",
+   "sha256": "bf50a640aeba55ff60f2ce0a6a4623fb95a9efd204d305f71d770771e8c3046f",
+   "size": 8208,
+   "what": "FLASH: uninstall start-up loader (removes /etc/ld.so.preload first, then /etc/a7ivboot)"
+  },
+  "W42": {
+   "file": "libJit_a7iv_W42.so",
+   "sha256": "97455b92358cc382434e875daf41e5d21432a453bcf2c1e2e51f775a6d6950ca",
+   "size": 21936,
+   "what": "read-only: status of start-up loader"
+  },
+  "W50": {
+   "file": "libJit_a7iv_W50.so",
+   "sha256": "694c086fbdf98c0bef90b411aec718d84039d1689d82c0ceadd5ff1993134832",
+   "size": 6040,
+   "what": "RAM only: choose plan for W30: check (read-only 4K encoder check X18)"
+  },
+  "W51": {
+   "file": "libJit_a7iv_W51.so",
+   "sha256": "e2b4ade18e7bd27a6809edc051f1719c597eb02235f85e533c76f567f8eb96e3",
+   "size": 6072,
+   "what": "RAM only: choose plan for W30: og2560 (3840x2560 NTSC 24p)"
+  },
+  "W52": {
+   "file": "libJit_a7iv_W52.so",
+   "sha256": "78ad3cc713b21a300010c4ebb8fc78ad449503103cd6b32f8f1312eddd2d40f5",
+   "size": 6088,
+   "what": "RAM only: choose plan for W30: og2560pal (3840x2560 PAL 25p)"
+  },
+  "W53": {
+   "file": "libJit_a7iv_W53.so",
+   "sha256": "99a7a1e62bf892fdde4d6b844aa53fe2146cea60319e7fa0d4562fddb70594f4",
+   "size": 6048,
+   "what": "RAM only: choose plan for W30: og57 (5760x3840 300 Mbps NTSC 24p)"
+  },
+  "W54": {
+   "file": "libJit_a7iv_W54.so",
+   "sha256": "551ade93b45dfc429121e6b37018e63a323bc956d85deb14fe721e07cf8471f8",
+   "size": 6112,
+   "what": "RAM only: choose plan for W30: og57pal (5760x3840 300 Mbps PAL 25p)"
+  },
+  "W55": {
+   "file": "libJit_a7iv_W55.so",
+   "sha256": "3f67e496e09a4a033a110e0ff9cea2c94f3dceb340cab8ee185a6386f23e06f8",
+   "size": 6048,
+   "what": "RAM only: choose plan for W30: og69 (6912x2880 2.4:1 NTSC 24p)"
+  },
+  "W56": {
+   "file": "libJit_a7iv_W56.so",
+   "sha256": "086ecd2f5261e6d3493454ab307f90c2042ddf42715c43e16906a1e4f9710fc6",
+   "size": 6112,
+   "what": "RAM only: choose plan for W30: og69pal (6912x2880 2.4:1 PAL 25p)"
+  },
+  "W57": {
+   "file": "libJit_a7iv_W57.so",
+   "sha256": "b043eabfc4c69a6d04008c3c51d181f8ca7171b3741896ca9ba5dbe71adf3cae",
+   "size": 6072,
+   "what": "RAM only: choose plan for W30: squeeze (full-sensor squeezed NTSC 24p)"
+  },
+  "W58": {
+   "file": "libJit_a7iv_W58.so",
+   "sha256": "a3ab948703abe9a2b8943b67c5d571a7496147558c986070a112e1b253b98146",
+   "size": 5152,
+   "what": "FLASH (one empty file): switch start-up hook off (/etc/a7ivboot/off)"
+  },
+  "W59": {
+   "file": "libJit_a7iv_W59.so",
+   "sha256": "57dac1fdfc3e8178db30a64bd24873adee1f2348885225b014366bab02f2db7f",
+   "size": 4528,
+   "what": "FLASH: switch start-up hook on (removes /etc/a7ivboot/off)"
+  },
+  "W60": {
+   "file": "libJit_a7iv_W60.so",
+   "sha256": "36c317fca63f1793c8d3bb99204fc0b79ad3448e379208eac1502cd9cf3d29bc",
+   "size": 6112,
+   "what": "RAM only: choose plan for W30: og57ddx (5.7K + DDX dead/hot-pixel fix)"
+  },
+  "W61": {
+   "file": "libJit_a7iv_W61.so",
+   "sha256": "6d41ec491a98b35a4b2b8ab74ccb8b03ba1bdb26c42f569c3211b73308b6f35b",
+   "size": 6120,
+   "what": "RAM only: choose plan for W30: og2560ddx (4K + DDX dead/hot-pixel fix)"
+  },
+  "W62": {
+   "file": "libJit_a7iv_W62.so",
+   "sha256": "59ff27d609b332110225f8007597d1a9e9ed2c317af7a6be90573ae09bc4bcf4",
+   "size": 6112,
+   "what": "RAM only: choose plan for W30: og6528pal (6528x4288 PAL 25p)"
+  }
+ }
+}

@@ -1,0 +1,1067 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>; Copyright (C) 2026 Maximapple (contributor; see NOTICE) */
+/* a7ivboot_helper: freestanding static AArch64 helper for Sony A7 IV 6.02 start-up loader ("a7ivboot").
+ * No PT_INTERP and no dynamic libraries (/etc/ld.so.preload never loads into this binary).
+ * Runs either from /etc/a7ivboot at boot (spawned by a7ivboot_hook.so) or RAM-only via W30 (now).
+ * Strictly obeys AGENTS.md Sections 1-4:
+ *   - Rules A, B, C, E checked BEFORE any step runs.
+ *   - Counters (/etc/a7ivboot/nosd, try1, try2) are strictly 0-byte empty files.
+ *   - SD settings (A7IVBOOT/SETTINGS.TXT or A7IVBOOT.TXT) read O_RDONLY from /dev/mmcb1|/dev/mmcb|/dev/mmcc1|/dev/mmcc, NO mount, <= 256 B.
+ *   - Rule B clears try1/try2 ONLY after im.elf keeps the SAME PID for 60 s after the last step.
+ */
+#include "a7ivboot_sys.h"
+#include "a7ivboot_plans.h"
+
+#define FLASH "/etc/a7ivboot"
+#define RUN_DIR "/tmp_wbshd"
+#define PRELOAD "/etc/ld.so.preload"
+#define LOG RUN_DIR "/a7ivboot.log"
+#define RES RUN_DIR "/readcheck_result.txt"
+#define KEPT RUN_DIR "/a7ivboot.kitresult"
+#define LAST_PLAN RUN_DIR "/a7ivboot.last_plan"
+#define BUSY RUN_DIR "/a7ivboot.busy"
+#define FIRMWARE "30181_18.2026041801"
+#define SD_WAIT 5
+#define SETTLE 3
+#define WATCH_TICKS 12                  /* 12 * 5 s = 60 s after last step (Rule B) */
+#define WATCH_STEP_SEC 5
+#define SD_FILE_CAP 256
+
+static const char *g_dir;
+static const char *g_num;
+static const char *g_build;
+static int g_is_now;
+
+__attribute__((naked)) void _start(void)
+{
+    __asm__ volatile(
+        "ldr x0, [sp]\n"
+        "add x1, sp, #8\n"
+        "bl helper_main\n"
+        "mov x8, #94\n"
+        "svc #0\n"
+        "b .\n"
+    );
+}
+
+/* ------------------------------------------------------------------ logging and time */
+static u64 read_uptime_sec(char *out, u64 cap)
+{
+    char b[48];
+    i64 fd = sys_open("/proc/uptime", O_RDONLY, 0);
+    if (fd < 0) { if (cap >= 2) { out[0] = '?'; out[1] = 0; } return 1; }
+    i64 n = sys_read(fd, b, sizeof b - 1);
+    sys_close(fd);
+    u64 k = 0;
+    for (i64 i = 0; i < n && k + 1 < cap; i++) {
+        if (b[i] == ' ' || b[i] == '\n' || b[i] == '\r') break;
+        out[k++] = b[i];
+    }
+    if (!k && cap >= 2) out[k++] = '?';
+    out[k] = 0;
+    return k;
+}
+
+static void log_raw(const char *a, const char *b, const char *c, const char *d)
+{
+    char up[24], line[512];
+    u64 k = 0;
+    read_uptime_sec(up, sizeof up);
+    const char *parts[] = { "a7ivboot[", g_num ? g_num : "?", "] t=", up, ": ", a, b ? b : "", c ? c : "", d ? d : "", "\n" };
+    for (u64 p = 0; p < sizeof parts / sizeof parts[0]; p++) {
+        const char *s = parts[p];
+        for (u64 i = 0; s[i] && k + 1 < sizeof line; i++) line[k++] = s[i];
+    }
+    i64 fd = sys_open(LOG, O_WRONLY | O_CREAT | O_APPEND, 0600);
+    if (fd >= 0) { sys_write(fd, line, k); sys_close(fd); }
+}
+static void say(const char *s) { log_raw(s, "", "", ""); }
+static void say2(const char *a, const char *b) { log_raw(a, b, "", ""); }
+static void say3(const char *a, const char *b, const char *c) { log_raw(a, b, c, ""); }
+static void say4(const char *a, const char *b, const char *c, const char *d) { log_raw(a, b, c, d); }
+
+static void trim_log(void)
+{
+    struct a7iv_stat st;
+    static u8 buf[20000];
+    if (sys_lstat(LOG, &st) != 0 || a7iv_stat_size(&st) <= 60000) return;
+    i64 fd = sys_open(LOG, O_RDONLY, 0);
+    if (fd < 0) return;
+    i64 sz = a7iv_stat_size(&st);
+    sys_lseek(fd, sz - (i64)sizeof buf, SEEK_SET);
+    i64 n = sys_read(fd, buf, sizeof buf);
+    sys_close(fd);
+    if (n <= 0) return;
+    i64 wfd = sys_open(LOG ".new", O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    if (wfd < 0) return;
+    sys_write(wfd, buf, (u64)n);
+    sys_close(wfd);
+    sc(NR_renameat, AT_FDCWD, (i64)(LOG ".new"), AT_FDCWD, (i64)LOG, 0, 0);
+}
+
+/* ------------------------------------------------------------------ self-removal (AGENTS.md sections 1 & 3) */
+static void self_remove(void)
+{
+    static u8 d[4096];
+    static char names[64][64];
+    char p[160];
+    say("SELF-REMOVE: unlinking " PRELOAD);
+    sys_unlink(PRELOAD);
+    fsync_dir("/etc");
+    say("SELF-REMOVE: emptying " FLASH "/");
+    for (int pass = 0; pass < 16; pass++) {
+        u64 count = 0;
+        i64 fd = sys_open(FLASH, O_RDONLY | O_DIRECTORY, 0), n;
+        if (fd < 0) break;
+        while ((n = sc(NR_getdents64, fd, (i64)d, sizeof d, 0, 0, 0)) > 0) {
+            for (i64 q = 0; q < n; ) {
+                u16 reclen = *(const u16 *)(d + q + 16);
+                if (reclen == 0) break;
+                const char *nm = (const char *)d + q + 19;
+                u64 len = slen(nm);
+                if (!(nm[0] == '.' && (nm[1] == 0 || (nm[1] == '.' && nm[2] == 0))) && len < 64 && count < 64) {
+                    for (u64 k = 0; k <= len; k++) names[count][k] = nm[k];
+                    count++;
+                }
+                q += reclen;
+            }
+        }
+        sys_close(fd);
+        if (!count) break;
+        for (u64 i = 0; i < count; i++) {
+            if (join(p, sizeof p, FLASH "/", names[i])) sys_unlink(p);
+        }
+        if (count < 64) break;
+    }
+    sys_rmdir(FLASH);
+    fsync_dir("/etc");
+    say("SELF-REMOVE: done; next cold boot is stock");
+}
+
+/* ------------------------------------------------------------------ empty-file counters (Rules A, B, C) */
+static int ctr_check(const char *path)
+{
+    struct a7iv_stat st;
+    u8 probe[4];
+    i64 r = sys_lstat(path, &st);
+    if (r == -ENOENT) return 0;
+    if (r < 0) return -1;
+    if ((a7iv_stat_mode(&st) & S_IFMT) != S_IFREG) return -1;
+    if (a7iv_stat_size(&st) != 0) return -1;
+    i64 fd = sys_open(path, O_RDWR | O_NOFOLLOW, 0);
+    if (fd < 0) return -1;
+    i64 nr = sys_read(fd, probe, sizeof probe);
+    sys_close(fd);
+    if (nr != 0) return -1;
+    return 1;
+}
+
+static int ctr_dir_healthy(void)
+{
+    static u8 d[4096];
+    if (sys_access(FLASH, R_OK | W_OK) < 0) return 0;
+    i64 fd = sys_open(FLASH, O_RDONLY | O_DIRECTORY, 0), n;
+    if (fd < 0) return 0;
+    while ((n = sc(NR_getdents64, fd, (i64)d, sizeof d, 0, 0, 0)) > 0) {
+        for (i64 q = 0; q < n; ) {
+            u16 reclen = *(const u16 *)(d + q + 16);
+            if (reclen == 0) break;
+            const char *nm = (const char *)d + q + 19;
+            if ((starts(nm, "try") && !streq(nm, "try1") && !streq(nm, "try2"))
+                || (starts(nm, "nosd") && !streq(nm, "nosd"))
+                || starts(nm, "attempt") || starts(nm, "coldboot")) {
+                sys_close(fd);
+                return 0;
+            }
+            q += reclen;
+        }
+    }
+    sys_close(fd);
+    return n >= 0;
+}
+
+static int ctr_create_empty(const char *path)
+{
+    i64 fd = sys_open(path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0600);
+    if (fd < 0) return 0;
+    sys_fsync(fd);
+    sys_close(fd);
+    fsync_dir(FLASH);
+    return ctr_check(path) == 1;
+}
+
+static int ctr_delete(const char *path)
+{
+    if (ctr_check(path) == 0) return 1;
+    if (sys_unlink(path) < 0) return 0;
+    fsync_dir(FLASH);
+    return ctr_check(path) == 0;
+}
+
+/* ------------------------------------------------------------------ SD card settings parser (<= 256 B, allowlist only) */
+static u16 le16(const u8 *p) { return (u16)p[0] | ((u16)p[1] << 8); }
+static u32 le32(const u8 *p) { return (u32)p[0] | ((u32)p[1] << 8) | ((u32)p[2] << 16) | ((u32)p[3] << 24); }
+static u64 le64(const u8 *p) { return (u64)le32(p) | ((u64)le32(p + 4) << 32); }
+static char upcase(char c) { return (c >= 'a' && c <= 'z') ? (char)(c - 'a' + 'A') : c; }
+static u8 lowc(u8 c) { return (c >= 'A' && c <= 'Z') ? (u8)(c + 32) : c; }
+static int is_sp(u8 c) { return c == ' ' || c == '\t' || c == '\r'; }
+
+static const struct a7ivboot_plan *find_plan_name(const char *nm)
+{
+    for (u64 i = 0; i < sizeof a7ivboot_plans / sizeof a7ivboot_plans[0]; i++)
+        if (streq(a7ivboot_plans[i].name, nm)) return &a7ivboot_plans[i];
+    return 0;
+}
+
+static const struct a7ivboot_plan *match_plan_bytes(const u8 *raw, u64 len)
+{
+    char buf[32];
+    u64 a = 0, b = len;
+    while (a < b && (is_sp(raw[a]) || raw[a] == '\n')) a++;
+    while (b > a && (is_sp(raw[b - 1]) || raw[b - 1] == '\n')) b--;
+    u64 n = b - a;
+    if (n == 0 || n >= sizeof buf) return 0;
+    for (u64 i = 0; i < n; i++) buf[i] = (char)lowc(raw[a + i]);
+    buf[n] = 0;
+    return find_plan_name(buf);
+}
+
+static const struct a7ivboot_plan *parse_sd_settings(const u8 *raw, u64 len)
+{
+    if (len == 0 || len > SD_FILE_CAP) return 0;
+    u64 s = 0;
+    if (len >= 3 && raw[0] == 0xEF && raw[1] == 0xBB && raw[2] == 0xBF) s = 3;
+    if (len - s >= 5 && raw[s] == '{' && raw[s + 1] == '\\' && raw[s + 2] == 'r' && raw[s + 3] == 't' && raw[s + 4] == 'f') return 0;
+
+    int has_eq = 0;
+    for (u64 i = s; i < len; i++) if (raw[i] == '=') { has_eq = 1; break; }
+    if (!has_eq) return match_plan_bytes(raw + s, len - s);
+
+    char k_plan[24] = {0}, k_gate[16] = {0}, k_fam[16] = {0}, k_ddx[8] = {0}, k_ibis[8] = {0};
+    int seen_plan = 0, seen_gate = 0, seen_fam = 0, seen_ddx = 0, seen_ibis = 0;
+
+    while (s < len) {
+        u64 e = s;
+        while (e < len && raw[e] != '\n') e++;
+        u64 a = s, b = e;
+        s = e + 1;
+        while (a < b && is_sp(raw[a])) a++;
+        while (b > a && is_sp(raw[b - 1])) b--;
+        if (a == b || raw[a] == '#') continue;
+
+        u64 eq = a;
+        while (eq < b && raw[eq] != '=') eq++;
+        if (eq == b) return 0;
+        u64 ka = a, kb = eq, va = eq + 1, vb = b;
+        while (kb > ka && is_sp(raw[kb - 1])) kb--;
+        while (va < vb && is_sp(raw[va])) va++;
+        if (kb <= ka || kb - ka > 12 || vb <= va || vb - va > 20) return 0;
+
+        char key[16], val[24];
+        for (u64 i = 0; i < kb - ka; i++) key[i] = (char)lowc(raw[ka + i]);
+        key[kb - ka] = 0;
+        for (u64 i = 0; i < vb - va; i++) {
+            u8 c = lowc(raw[va + i]);
+            if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_')) return 0;
+            val[i] = (char)c;
+        }
+        val[vb - va] = 0;
+
+        if (streq(key, "plan")) { if (seen_plan++) return 0; join(k_plan, sizeof k_plan, "", val); }
+        else if (streq(key, "gate")) { if (seen_gate++) return 0; join(k_gate, sizeof k_gate, "", val); }
+        else if (streq(key, "family")) { if (seen_fam++) return 0; join(k_fam, sizeof k_fam, "", val); }
+        else if (streq(key, "ddx")) { if (seen_ddx++) return 0; join(k_ddx, sizeof k_ddx, "", val); }
+        else if (streq(key, "ibis")) { if (seen_ibis++) return 0; join(k_ibis, sizeof k_ibis, "", val); }
+        else return 0;
+    }
+
+    if (seen_plan) {
+        if (seen_gate || seen_fam || seen_ddx || seen_ibis) return 0;
+        if (streq(k_plan, "off") || streq(k_plan, "stock")) return 0;
+        return find_plan_name(k_plan);
+    }
+    if (!seen_gate) return 0;
+
+    int is_pal = 0, use_ddx = 0, use_ibis = 0;
+    if (seen_fam) {
+        if (streq(k_fam, "pal")) is_pal = 1;
+        else if (!streq(k_fam, "ntsc")) return 0;
+    }
+    if (seen_ddx) {
+        if (streq(k_ddx, "on")) use_ddx = 1;
+        else if (!streq(k_ddx, "off")) return 0;
+    }
+    if (seen_ibis) {
+        if (streq(k_ibis, "on")) use_ibis = 1;
+        else if (!streq(k_ibis, "off")) return 0;
+    }
+
+    if (streq(k_gate, "off")) return 0;
+    char pname[32];
+    const char *base = 0;
+    if (streq(k_gate, "4k")) base = "og2560";
+    else if (streq(k_gate, "57k")) base = "og57";
+    else if (streq(k_gate, "69k")) base = "og69";
+    else if (streq(k_gate, "65k")) base = "og6528";
+    else if (streq(k_gate, "squeeze")) base = "squeeze";
+    else return 0;
+
+    if (!join(pname, sizeof pname, base, is_pal ? "pal" : "")) return 0;
+    if (use_ddx && !join(pname + slen(pname), sizeof pname - slen(pname), "", "ddx")) return 0;
+    if (use_ibis && !join(pname + slen(pname), sizeof pname - slen(pname), "", "ibis")) return 0;
+    return find_plan_name(pname);
+}
+
+/* ------------------------------------------------------------------ read-only SD block reader (FAT16/FAT32/exFAT, no mount) */
+static int pread_exact(int fd, u8 *dst, u64 n, u64 off)
+{
+    u64 got = 0;
+    while (got < n) {
+        i64 r = sys_pread(fd, dst + got, n - got, off + got);
+        if (r <= 0) return 0;
+        got += (u64)r;
+    }
+    return 1;
+}
+
+struct fs_vol {
+    int fd;
+    int kind;       /* 1=exfat, 2=fat16, 3=fat32 */
+    u64 part_off;
+    u64 clus_bytes;
+    u64 fat_off;
+    u64 heap_off;
+    u32 clus_cnt;
+    u32 root_clus;
+    u64 root_off;
+    u64 root_bytes;
+};
+
+static int exfat_find_in_dir(const struct fs_vol *v, u32 start_clus, int nofat, u64 byte_len,
+                             const char *want_name, int want_dir, u32 *out_clus, u64 *out_len, int *out_nofat)
+{
+    static u8 dir[4096];
+    u64 wlen = slen(want_name);
+    u32 clus = start_clus;
+    u64 left_clus = nofat ? ((byte_len + v->clus_bytes - 1) / v->clus_bytes) : 0;
+    int in_item = 0, expect_stream = 0, name_ok = 0, is_dir = 0, item_nofat = 0;
+    u32 first_clus = 0; u64 data_len = 0; u8 name_pos = 0, name_len = 0, want_sec = 0;
+
+    for (u32 hop = 0; hop < 64 && clus >= 2 && clus - 2 < v->clus_cnt; hop++) {
+        u64 coff = v->heap_off + (u64)(clus - 2) * v->clus_bytes;
+        for (u64 off = 0; off < v->clus_bytes; off += sizeof dir) {
+            u64 chunk = v->clus_bytes - off;
+            if (chunk > sizeof dir) chunk = sizeof dir;
+            if (!pread_exact(v->fd, dir, chunk, coff + off)) return 0;
+            for (u64 e = 0; e + 32 <= chunk; e += 32) {
+                const u8 *ent = dir + e;
+                if (ent[0] == 0x00) return 0;
+                if (ent[0] == 0x85) {
+                    u16 attr = le16(ent + 4);
+                    is_dir = (attr & 0x10) != 0;
+                    in_item = (is_dir == want_dir) && ent[1] >= 2;
+                    want_sec = ent[1];
+                    expect_stream = 1; name_ok = 0; name_pos = 0; name_len = 0;
+                    first_clus = 0; data_len = 0; item_nofat = 0;
+                } else if (ent[0] == 0xC0 && in_item && expect_stream) {
+                    expect_stream = 0;
+                    item_nofat = (ent[1] >> 1) & 1;
+                    name_len = ent[3];
+                    first_clus = le32(ent + 20);
+                    data_len = le64(ent + 24);
+                    name_ok = (name_len == wlen);
+                    if (want_sec > 0) want_sec--;
+                } else if (ent[0] == 0xC1 && in_item && !expect_stream && name_ok) {
+                    for (int k = 0; k < 15 && name_pos < name_len; k++) {
+                        u16 ch = le16(ent + 2 + 2 * k);
+                        if (ch > 0x7F || upcase((char)ch) != want_name[name_pos]) { name_ok = 0; break; }
+                        name_pos++;
+                    }
+                    if (want_sec > 0) want_sec--;
+                    if (name_ok && name_pos == wlen && want_sec == 0) {
+                        *out_clus = first_clus;
+                        *out_len = data_len;
+                        *out_nofat = item_nofat;
+                        return 1;
+                    }
+                } else {
+                    in_item = 0;
+                }
+            }
+        }
+        if (nofat) {
+            if (left_clus <= 1) break;
+            left_clus--;
+            clus++;
+        } else {
+            u8 nxt[4];
+            if (!pread_exact(v->fd, nxt, 4, v->fat_off + (u64)clus * 4ULL)) return 0;
+            u32 nc = le32(nxt);
+            if (nc < 2 || nc >= 0xFFFFFFF7U) break;
+            clus = nc;
+        }
+    }
+    return 0;
+}
+
+static int fat_find_83_in_span(const struct fs_vol *v, u64 off_base, u64 total_bytes,
+                               const char *want83, int want_dir, u32 *out_clus, u64 *out_len)
+{
+    static u8 dir[4096];
+    for (u64 off = 0; off < total_bytes; off += sizeof dir) {
+        u64 chunk = total_bytes - off;
+        if (chunk > sizeof dir) chunk = sizeof dir;
+        if (!pread_exact(v->fd, dir, chunk, off_base + off)) return -1;
+        for (u64 e = 0; e + 32 <= chunk; e += 32) {
+            const u8 *ent = dir + e;
+            if (ent[0] == 0x00) return -1;
+            if (ent[0] == 0xE5 || ent[0x0B] == 0x0F || (ent[0x0B] & 0x08)) continue;
+            int is_dir = (ent[0x0B] & 0x10) != 0;
+            if (is_dir != want_dir) continue;
+            int eq = 1;
+            for (int k = 0; k < 11; k++) if (upcase((char)ent[k]) != want83[k]) { eq = 0; break; }
+            if (eq) {
+                *out_clus = (v->kind == 3) ? (((u32)le16(ent + 0x14) << 16) | le16(ent + 0x1A)) : le16(ent + 0x1A);
+                *out_len = le32(ent + 0x1C);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+static int fat_find_83_in_dir(const struct fs_vol *v, u32 start_clus, int is_root16,
+                              const char *want83, int want_dir, u32 *out_clus, u64 *out_len)
+{
+    if (is_root16) return fat_find_83_in_span(v, v->root_off, v->root_bytes, want83, want_dir, out_clus, out_len) == 1;
+    u32 clus = start_clus;
+    u32 max_c = (v->kind == 3) ? 0x0FFFFFF7U : 0xFFF7U;
+    for (u32 hop = 0; hop < 64 && clus >= 2 && clus < max_c; hop++) {
+        int r = fat_find_83_in_span(v, v->heap_off + (u64)(clus - 2) * v->clus_bytes, v->clus_bytes, want83, want_dir, out_clus, out_len);
+        if (r == 1) return 1;
+        if (r < 0) return 0;
+        if (v->kind == 3) {
+            u8 nxt[4];
+            if (!pread_exact(v->fd, nxt, 4, v->fat_off + (u64)clus * 4ULL)) return 0;
+            clus = le32(nxt) & 0x0FFFFFFFU;
+        } else {
+            u8 nxt[2];
+            if (!pread_exact(v->fd, nxt, 2, v->fat_off + (u64)clus * 2ULL)) return 0;
+            clus = le16(nxt);
+        }
+    }
+    return 0;
+}
+
+static const struct a7ivboot_plan *read_plan_from_fd(int fd, int allow_mbr)
+{
+    static u8 sec[4096], fbuf[SD_FILE_CAP + 4];
+    struct fs_vol v;
+    v.fd = fd;
+    v.part_off = 0;
+    if (!pread_exact(fd, sec, 512, 0)) return 0;
+    if (allow_mbr) {
+        int looks_vbr = (sec[0] == 0xEB || sec[0] == 0xE9)
+            && (same(sec + 3, (const u8 *)"EXFAT   ", 8)
+                || same(sec + 0x52, (const u8 *)"FAT32   ", 8)
+                || same(sec + 0x36, (const u8 *)"FAT", 3));
+        if (!looks_vbr) {
+            if (sec[510] != 0x55 || sec[511] != 0xAA) return 0;
+            u8 ptype = sec[0x1C2];
+            u32 lba = le32(sec + 0x1C6);
+            if (!ptype || !lba) return 0;
+            v.part_off = (u64)lba * 512ULL;
+            if (!pread_exact(fd, sec, 512, v.part_off)) return 0;
+        }
+    }
+
+    if (same(sec + 3, (const u8 *)"EXFAT   ", 8)) {
+        u8 bps_s = sec[0x6C], spc_s = sec[0x6D];
+        if (bps_s < 9 || bps_s > 12 || bps_s + spc_s > 25) return 0;
+        v.kind = 1;
+        v.clus_bytes = 1ULL << (bps_s + spc_s);
+        v.fat_off = v.part_off + ((u64)le32(sec + 0x50) << bps_s);
+        v.heap_off = v.part_off + ((u64)le32(sec + 0x58) << bps_s);
+        v.clus_cnt = le32(sec + 0x5C);
+        v.root_clus = le32(sec + 0x60);
+        u32 dclus = 0, fclus = 0; u64 dlen = 0, flen = 0; int dnof = 0, fnof = 0;
+        int found = 0;
+        if (exfat_find_in_dir(&v, v.root_clus, 0, 0, "A7IVBOOT", 1, &dclus, &dlen, &dnof)
+            && dclus >= 2 && dclus - 2 < v.clus_cnt) {
+            found = exfat_find_in_dir(&v, dclus, dnof, dlen, "SETTINGS.TXT", 0, &fclus, &flen, &fnof);
+        }
+        if (!found) found = exfat_find_in_dir(&v, v.root_clus, 0, 0, "A7IVBOOT.TXT", 0, &fclus, &flen, &fnof);
+        if (!found || flen == 0 || flen > SD_FILE_CAP || fclus < 2 || fclus - 2 >= v.clus_cnt) return 0;
+        if (!pread_exact(fd, fbuf, flen, v.heap_off + (u64)(fclus - 2) * v.clus_bytes)) return 0;
+        return parse_sd_settings(fbuf, flen);
+    }
+
+    u16 bps = le16(sec + 0x0B);
+    u8 spc = sec[0x0D];
+    if (bps < 512 || bps > 4096 || (bps & (bps - 1)) || spc == 0 || (spc & (spc - 1))) return 0;
+    u16 rsvd = le16(sec + 0x0E);
+    u8 nfats = sec[0x10];
+    u16 root_ents = le16(sec + 0x11);
+    u32 fatsz = le16(sec + 0x16);
+    v.kind = fatsz ? 2 : 3;
+    if (!fatsz) fatsz = le32(sec + 0x24);
+    if (!nfats || !fatsz) return 0;
+    v.fat_off = v.part_off + (u64)rsvd * bps;
+    v.root_off = v.fat_off + (u64)nfats * fatsz * bps;
+    v.root_bytes = (u64)root_ents * 32ULL;
+    u64 root_secs = (v.root_bytes + bps - 1) / bps;
+    v.heap_off = v.root_off + root_secs * bps;
+    v.clus_bytes = (u64)bps * spc;
+    v.root_clus = le32(sec + 0x2C);
+
+    int is_r16 = (root_ents != 0);
+    u32 dclus = 0, fclus = 0; u64 dlen = 0, flen = 0;
+    int found = 0;
+    if (fat_find_83_in_dir(&v, v.root_clus, is_r16, "A7IVBOOT   ", 1, &dclus, &dlen) && dclus >= 2)
+        found = fat_find_83_in_dir(&v, dclus, 0, "SETTINGSTXT", 0, &fclus, &flen);
+    if (!found) found = fat_find_83_in_dir(&v, v.root_clus, is_r16, "A7IVBOOTTXT", 0, &fclus, &flen);
+    if (!found || flen == 0 || flen > SD_FILE_CAP || fclus < 2) return 0;
+    if (!pread_exact(fd, fbuf, flen, v.heap_off + (u64)(fclus - 2) * v.clus_bytes)) return 0;
+    return parse_sd_settings(fbuf, flen);
+}
+
+static int node_is_nonchar(const char *path)
+{
+    struct a7iv_stat st;
+    if (sys_stat(path, &st) < 0) return 0;
+    u32 fmt = a7iv_stat_mode(&st) & S_IFMT;
+    if (fmt == S_IFCHR) return 0;   /* never treat /dev/mmc*-char as a card block device */
+    return 1;
+}
+
+static const char *const SD_NODES[] = { "/dev/mmcb1", "/dev/mmcb", "/dev/mmcc1", "/dev/mmcc" };
+static const int SD_MBR[] = { 0, 1, 0, 1 };
+
+static int sd_present_now(void)
+{
+    for (u64 i = 0; i < 4; i++) if (node_is_nonchar(SD_NODES[i])) return 1;
+    return 0;
+}
+
+static const struct a7ivboot_plan *read_sd_plan(void)
+{
+    for (u64 i = 0; i < 4; i++) {
+        if (!node_is_nonchar(SD_NODES[i])) continue;
+        i64 fd = sys_open(SD_NODES[i], O_RDONLY | O_NOFOLLOW, 0);
+        if (fd >= 0) {
+            const struct a7ivboot_plan *p = read_plan_from_fd((int)fd, SD_MBR[i]);
+            sys_close(fd);
+            if (p) return p;
+        }
+    }
+    return 0;
+}
+
+/* ------------------------------------------------------------------ camera app lookup & result helpers */
+static int find_app_once(i64 *pid_out)
+{
+    static u8 d[4096];
+    static const char want[] = "im.elf";
+    char p[48], c[24];
+    int count = 0;
+    i64 found_pid = 0;
+    i64 fd = sys_open("/proc", O_RDONLY | O_DIRECTORY, 0), n;
+    if (fd < 0) return 0;
+    while ((n = sc(NR_getdents64, fd, (i64)d, sizeof d, 0, 0, 0)) > 0) {
+        for (i64 q = 0; q < n; ) {
+            u16 reclen = *(const u16 *)(d + q + 16);
+            if (reclen == 0) break;
+            const char *nm = (const char *)d + q + 19;
+            u64 len = 0; int digits = 1;
+            for (; nm[len]; len++) if (nm[len] < '0' || nm[len] > '9') digits = 0;
+            if (digits && len > 0 && len < 12) {
+                if (join(p, sizeof p, "/proc/", nm) && join(p + slen(p), sizeof p - slen(p), "", "/comm")) {
+                    i64 cf = sys_open(p, O_RDONLY, 0);
+                    if (cf >= 0) {
+                        i64 r = sys_read(cf, c, sizeof c - 1);
+                        sys_close(cf);
+                        if (r > 0 && c[r - 1] == '\n') r--;
+                        if (r == (i64)(sizeof want - 1) && same((const u8 *)c, (const u8 *)want, (u64)r)) {
+                            i64 v = 0;
+                            for (u64 k = 0; nm[k]; k++) v = v * 10 + (nm[k] - '0');
+                            if (!count) found_pid = v;
+                            count++;
+                        }
+                    }
+                }
+            }
+            q += reclen;
+        }
+    }
+    sys_close(fd);
+    if (count == 1) { *pid_out = found_pid; return 1; }
+    return count > 1 ? -1 : 0;
+}
+
+static int find_app_wait(i64 *pid_out, const char **why)
+{
+    for (int i = 0; i < 30; i++) {
+        int r = find_app_once(pid_out);
+        if (r == 1) return 1;
+        if (r < 0) { *why = "more than one process is named im.elf"; return 0; }
+        sys_sleep(1, 0);
+    }
+    *why = "the camera application (im.elf) was not found in 30 s";
+    return 0;
+}
+
+static int pid_still_app(i64 pid)
+{
+    char nb[24], p[48], c[24];
+    utoa((u64)pid, nb);
+    if (!join(p, sizeof p, "/proc/", nb) || !join(p + slen(p), sizeof p - slen(p), "", "/comm")) return 0;
+    i64 fd = sys_open(p, O_RDONLY, 0);
+    if (fd < 0) return 0;
+    i64 r = sys_read(fd, c, sizeof c - 1);
+    sys_close(fd);
+    if (r > 0 && c[r - 1] == '\n') r--;
+    if (r != 6 || !same((const u8 *)c, (const u8 *)"im.elf", 6)) return 0;
+    i64 cur = 0;
+    return find_app_once(&cur) == 1 && cur == pid;
+}
+
+static void restore_kit_result(void)
+{
+    if (sys_exists(KEPT) && !sys_exists(RES))
+        sc(NR_renameat, AT_FDCWD, (i64)KEPT, AT_FDCWD, (i64)RES, 0, 0);
+}
+
+static int set_aside_kit_result(const char **why)
+{
+    restore_kit_result();
+    if (!sys_exists(RES)) return 1;
+    if (sys_exists(KEPT)) { *why = "two result files of the kit are there; left alone"; return 0; }
+    if (sc(NR_renameat, AT_FDCWD, (i64)RES, AT_FDCWD, (i64)KEPT, 0, 0) < 0) {
+        *why = "the kit's result file could not be set aside";
+        return 0;
+    }
+    say("the kit's result file is set aside for this run");
+    return 1;
+}
+
+/* ------------------------------------------------------------------ step execution */
+static int find_line_prefix(const char *txt, u64 len, const char *prefix, char *out, u64 cap)
+{
+    u64 plen = slen(prefix);
+    for (u64 a = 0; a < len; ) {
+        u64 e = a;
+        while (e < len && txt[e] != '\n') e++;
+        if (e - a >= plen && same((const u8 *)txt + a, (const u8 *)prefix, plen)) {
+            if (out && cap) {
+                u64 n = e - a;
+                if (n >= cap) n = cap - 1;
+                for (u64 i = 0; i < n; i++) out[i] = txt[a + i];
+                out[n] = 0;
+            }
+            return 1;
+        }
+        a = e + 1;
+    }
+    return 0;
+}
+
+static int step_needs_cp(const char *s)
+{
+    if (s[0] == 'X' && ((s[1] == '1' && s[2] >= '8' && s[2] <= '9') || (s[1] == '2' && s[2] >= '0' && s[2] <= '7')) && s[3] == 0) return 0;
+    return 1;
+}
+
+static int run_step(const char *s, int is_read, const char **out_tag)
+{
+    static char rbuf[131072];
+    char lib[160], dest[160], pre[360], line[256];
+    *out_tag = "absent";
+    if (!join(lib, sizeof lib, g_dir, "/libJit_a7iv_") || !join(lib + slen(lib), sizeof lib - slen(lib), s, ".so")) return 0;
+    if (!sys_exists(lib)) { say3(s, ": library is absent: ", lib); return 0; }
+    *out_tag = "busy";
+    if (sys_exists(RES)) { say2(s, ": a result file appeared; left alone"); return 0; }
+
+    if (step_needs_cp(s)) {
+        if (!join(pre, sizeof pre, "LD_PRELOAD=", g_dir)
+            || !join(pre + slen(pre), sizeof pre - slen(pre), "/a7ivboot_cp.so ", lib)) return 0;
+    } else {
+        if (!join(pre, sizeof pre, "LD_PRELOAD=", lib)) return 0;
+    }
+    const char *argv[] = { "/bin/busybox", "true", 0 };
+    const char *envp[] = { pre, "PATH=/sbin:/bin:/usr/sbin:/usr/bin", "HOME=/", 0 };
+    i64 pid = sc(NR_clone, SIGCHLD, 0, 0, 0, 0, 0);
+    if (pid == 0) {
+        sc(NR_execve, (i64)"/bin/busybox", (i64)argv, (i64)envp, 0, 0, 0);
+        sc(NR_exit_group, 127, 0, 0, 0, 0, 0);
+    }
+    int status = -1;
+    if (pid > 0) sc(NR_wait4, pid, (i64)&status, 0, 0, 0, 0);
+
+    *out_tag = "none";
+    if (!sys_exists(RES)) { say2(s, ": the step left no result"); return 0; }
+    if (!join(dest, sizeof dest, RUN_DIR "/a7ivboot_", s) || !join(dest + slen(dest), sizeof dest - slen(dest), "", ".txt")) return 0;
+    sc(NR_renameat, AT_FDCWD, (i64)RES, AT_FDCWD, (i64)dest, 0, 0);
+
+    i64 fd = sys_open(dest, O_RDONLY, 0);
+    if (fd < 0) return 0;
+    i64 n = 0, r;
+    while (n + 1 < (i64)sizeof rbuf && (r = sys_read(fd, rbuf + n, sizeof rbuf - 1 - (u64)n)) > 0) n += r;
+    sys_close(fd);
+    rbuf[n] = 0;
+
+    *out_tag = "cut";
+    if (!find_line_prefix(rbuf, (u64)n, "== done", 0, 0)) {
+        say3(s, ": the result is not complete (kept in ", dest);
+        return 0;
+    }
+    if (is_read) {
+        *out_tag = "READ";
+        if (find_line_prefix(rbuf, (u64)n, "== level 18 verdict:", line, sizeof line)) say3(s, ": read; ", line);
+        else say2(s, ": read");
+        if (find_line_prefix(rbuf, (u64)n, "!! ", line, sizeof line)) say2("  ", line);
+        return 1;
+    }
+    if (find_line_prefix(rbuf, (u64)n, "!! UNDO INCOMPLETE", 0, 0) || find_line_prefix(rbuf, (u64)n, "UNDO INCOMPLETE", 0, 0)) {
+        *out_tag = "undo";
+        say2(s, ": UNDO INCOMPLETE: cold boot camera before anything else");
+        return 0;
+    }
+    if (find_line_prefix(rbuf, (u64)n, "DONE: ", line, sizeof line)) {
+        *out_tag = "DONE";
+        say3(s, ": ", line);
+        return 1;
+    }
+    if (find_line_prefix(rbuf, (u64)n, "NOTHING TO DO", line, sizeof line)) {
+        *out_tag = "NOTHING";
+        say3(s, ": ", line);
+        return 1;
+    }
+    *out_tag = "refused";
+    if (find_line_prefix(rbuf, (u64)n, "NOT DONE", line, sizeof line) || find_line_prefix(rbuf, (u64)n, "!!", line, sizeof line))
+        say3(s, ": not done: ", line);
+    else say2(s, ": not done");
+    return 0;
+}
+
+static void clean_ram_marks(void)
+{
+    static u8 d[4096];
+    static char names[64][64];
+    char gkeep[40], lkeep[40], p[128];
+    if (!join(gkeep, sizeof gkeep, "a7ivboot.g", g_num) || !join(lkeep, sizeof lkeep, "a7ivboot.lock.", g_num)) return;
+    i64 fd = sys_open(RUN_DIR, O_RDONLY | O_DIRECTORY, 0), n;
+    if (fd < 0) return;
+    u64 count = 0;
+    while ((n = sc(NR_getdents64, fd, (i64)d, sizeof d, 0, 0, 0)) > 0) {
+        for (i64 q = 0; q < n; ) {
+            u16 reclen = *(const u16 *)(d + q + 16);
+            if (reclen == 0) break;
+            const char *nm = (const char *)d + q + 19;
+            u64 len = slen(nm);
+            if (len < 64 && count < 64
+                && ((starts(nm, "a7ivboot.g") && !streq(nm, gkeep))
+                    || (starts(nm, "a7ivboot.lock.") && !streq(nm, lkeep))
+                    || starts(nm, "a7ivboot_"))) {
+                for (u64 k = 0; k <= len; k++) names[count][k] = nm[k];
+                count++;
+            }
+            q += reclen;
+        }
+    }
+    sys_close(fd);
+    for (u64 i = 0; i < count; i++) if (join(p, sizeof p, RUN_DIR "/", names[i])) sys_unlink(p);
+}
+
+static int check_firmware(void)
+{
+    char b[64];
+    i64 fd = sys_open("/version.txt", O_RDONLY, 0);
+    if (fd < 0) { say("/version.txt is not there"); return 0; }
+    i64 n = sys_read(fd, b, sizeof b - 1);
+    sys_close(fd);
+    if (n <= 0) { say("/version.txt is empty"); return 0; }
+    while (n > 0 && (b[n - 1] == '\n' || b[n - 1] == '\r')) n--;
+    b[n] = 0;
+    if (!streq(b, FIRMWARE)) { say("the camera's firmware is not " FIRMWARE " (/version.txt mismatch)"); return 0; }
+    return 1;
+}
+
+static void save_last_plan(const char *name)
+{
+    i64 fd = sys_open(LAST_PLAN, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    if (fd >= 0) { sys_write(fd, name, slen(name)); sys_close(fd); }
+}
+
+static const struct a7ivboot_plan *read_last_plan(void)
+{
+    u8 b[40];
+    i64 fd = sys_open(LAST_PLAN, O_RDONLY, 0);
+    if (fd < 0) return 0;
+    i64 n = sys_read(fd, b, sizeof b);
+    sys_close(fd);
+    if (n <= 0) return 0;
+    return match_plan_bytes(b, (u64)n);
+}
+
+static int run_off_putback(const char *reason)
+{
+    say(reason);
+    const struct a7ivboot_plan *lp = read_last_plan();
+    if (!lp || !lp->backs[0]) { say("END: nothing applied; encoder side was stock"); return 0; }
+    if (!check_firmware()) return 1;
+    i64 app_pid = 0; const char *why = "unknown";
+    if (!find_app_wait(&app_pid, &why)) { say2(why, "; encoder side was not checked"); return 1; }
+    char pb[24]; utoa((u64)app_pid, pb);
+    say3("camera application: process ", pb, "; waiting settle, then encoder put-back");
+    sys_sleep(SETTLE, 0);
+    if (!set_aside_kit_result(&why)) { say2(why, "; encoder side was not checked"); return 1; }
+    int ok = 1;
+    for (u64 i = 0; i < 4 && lp->backs[i]; i++) {
+        const char *tag = 0;
+        if (!run_step(lp->backs[i], 0, &tag)) ok = 0;
+    }
+    restore_kit_result();
+    if (ok) {
+        sys_unlink(LAST_PLAN);
+        say3("END: switch off: nothing applied; encoder side is stock (", lp->backs[0], ")");
+        return 0;
+    }
+    say("END: switch off, encoder side could not be put back: cold boot camera");
+    return 1;
+}
+
+/* ------------------------------------------------------------------ main */
+int helper_main(int argc, char **argv)
+{
+    if (argc < 4) return 1;
+    g_dir = argv[1];
+    g_num = argv[2];
+    g_build = argv[3];
+    g_is_now = (argc >= 5 && streq(argv[4], "now"));
+    int on_flash = !g_is_now && streq(g_dir, FLASH);
+
+    if (!sys_exists(RUN_DIR)) return 1;
+    trim_log();
+    say4("START build ", g_build, ", files in ", g_dir);
+
+    /* Rule C/D: if not "now", atomically lock this boot number in RAM. A second helper for the same
+     * boot means Rule D failed -> self-remove immediately (AGENTS.md section 3 Rule D + section 5.3). */
+    if (!g_is_now) {
+        char lpath[80];
+        if (!join(lpath, sizeof lpath, RUN_DIR "/a7ivboot.lock.", g_num)) return 1;
+        i64 lfd = sys_open(lpath, O_WRONLY | O_CREAT | O_EXCL, 0600);
+        if (lfd < 0) {
+            say("Rule C/D: more than one helper in this boot — removing the loader");
+            if (on_flash) self_remove();
+            return 1;
+        }
+        sys_close(lfd);
+    }
+    clean_ram_marks();
+
+    /* Rule C & Rule B check BEFORE anything else runs (Rule E). */
+    int has_try1 = 0, has_try2 = 0;
+    if (on_flash) {
+        if (!ctr_dir_healthy()) {
+            say("Rule C: counter folder unwritable or unexpected counter file — removing the loader");
+            self_remove();
+            say("END: removed by Rule C");
+            return 0;
+        }
+        int c_nosd = ctr_check(FLASH "/nosd");
+        int c_t1 = ctr_check(FLASH "/try1");
+        int c_t2 = ctr_check(FLASH "/try2");
+        if (c_nosd < 0 || c_t1 < 0 || c_t2 < 0 || (c_t2 == 1 && c_t1 == 0)) {
+            say("Rule C: damaged or invalid counter file — removing the loader");
+            self_remove();
+            say("END: removed by Rule C");
+            return 0;
+        }
+        has_try1 = c_t1;
+        has_try2 = c_t2;
+        if (has_try1 && has_try2) {
+            say("Rule B: two uncleared attempts in a row — removing the loader");
+            self_remove();
+            say("END: removed by Rule B");
+            return 0;
+        }
+    }
+
+    const struct a7ivboot_plan *plan = 0;
+    if (g_is_now) {
+        char ppath[160]; u8 pb[40];
+        if (!join(ppath, sizeof ppath, g_dir, "/plan")) return 1;
+        i64 pfd = sys_open(ppath, O_RDONLY, 0);
+        if (pfd < 0) { say("no plan file on RAM copy"); say("END: nothing more is done"); return 1; }
+        i64 pn = sys_read(pfd, pb, sizeof pb);
+        sys_close(pfd);
+        if (pn <= 0 || pn > 31 || !(plan = match_plan_bytes(pb, (u64)pn))) {
+            say("the RAM plan file does not hold a known plan");
+            say("END: nothing more is done");
+            return 1;
+        }
+    } else {
+        int waited = 0;
+        while (!sd_present_now() && waited < SD_WAIT) {
+            sys_sleep(1, 0);
+            waited++;
+        }
+        if (!sd_present_now()) {
+            if (streq(g_num, "0")) {
+                if (on_flash) {
+                    if (ctr_check(FLASH "/nosd") == 1) {
+                        say("Rule A: second cold boot in a row with no SD card — removing the loader");
+                        self_remove();
+                        say("END: removed by Rule A");
+                        return 0;
+                    }
+                    say("Rule A: first cold boot with no SD card; creating nosd counter");
+                    if (!ctr_create_empty(FLASH "/nosd")) {
+                        say("Rule C: could not create nosd counter — removing the loader");
+                        self_remove();
+                    }
+                    say("END: cold boot with no SD card (stock)");
+                }
+                return 0;
+            }
+            return run_off_putback("no SD card (/dev/mmcb* and /dev/mmcc* absent): switch off, running stock");
+        }
+
+        if (on_flash && ctr_check(FLASH "/nosd") == 1) {
+            say("Rule A: SD card present; clearing nosd counter");
+            if (!ctr_delete(FLASH "/nosd")) {
+                say("Rule C: could not clear nosd counter — removing the loader");
+                self_remove();
+                return 0;
+            }
+        }
+
+        if (streq(g_num, "0")) {
+            say("Rule A: cold boot with SD card present; running stock");
+            say("END: cold boot stock");
+            return 0;
+        }
+
+        if (on_flash && sys_exists(FLASH "/off")) {
+            say("switched off by " FLASH "/off; nothing started");
+            say("END: switched off");
+            return 0;
+        }
+
+        plan = read_sd_plan();
+        if (!plan) {
+            return run_off_putback("SD card present, no recognized plan in A7IVBOOT/SETTINGS.TXT or A7IVBOOT.TXT: running stock");
+        }
+    }
+
+    say2("plan ", plan->name);
+    if (!check_firmware()) { say("END: firmware mismatch; nothing written"); return 1; }
+
+    i64 bfd = sys_open(BUSY, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    if (bfd >= 0) { sys_write(bfd, g_num, slen(g_num)); sys_close(bfd); }
+
+    i64 app_pid = 0; const char *why = "unknown";
+    if (!find_app_wait(&app_pid, &why)) {
+        say(why);
+        say("END: nothing more is done");
+        sys_unlink(BUSY);
+        return 1;
+    }
+    {
+        char pb[24];
+        utoa((u64)app_pid, pb);
+        say3("camera application: process ", pb, "; settling");
+    }
+    sys_sleep(SETTLE, 0);
+
+    if (!set_aside_kit_result(&why)) {
+        say(why);
+        say("END: nothing more is done");
+        sys_unlink(BUSY);
+        return 1;
+    }
+
+    const char *note_path = 0;
+    if (on_flash && !plan->is_read) {
+        note_path = has_try1 ? (FLASH "/try2") : (FLASH "/try1");
+        say2("Rule B: noting attempt in ", note_path);
+        if (!ctr_create_empty(note_path)) {
+            say("Rule C: could not create attempt counter — removing the loader");
+            self_remove();
+            restore_kit_result();
+            sys_unlink(BUSY);
+            return 1;
+        }
+    }
+
+    if (!plan->is_read) {
+        const struct a7ivboot_plan *prev = read_last_plan();
+        if (prev && prev->backs[0] && (!plan->backs[0] || !streq(prev->backs[0], plan->backs[0]))) {
+            for (u64 i = 0; i < 4 && prev->backs[i]; i++) {
+                const char *ptag = 0;
+                if (!run_step(prev->backs[i], 0, &ptag)) {
+                    say("prior encoder put-back failed before new plan");
+                    restore_kit_result();
+                    sys_unlink(BUSY);
+                    return 1;
+                }
+            }
+            sys_unlink(LAST_PLAN);
+        }
+    }
+
+    if (!g_is_now && !plan->is_read) save_last_plan(plan->name);
+
+    int failed = 0;
+    const char *last_out = "none";
+    for (u64 i = 0; i < 12 && plan->steps[i]; i++) {
+        if (!run_step(plan->steps[i], plan->is_read, &last_out)) { failed = 1; break; }
+    }
+
+    if (failed) {
+        if (plan->backs[0] && !streq(last_out, "busy") && !streq(last_out, "undo")) {
+            int back_ok = 1;
+            for (u64 i = 0; i < 4 && plan->backs[i]; i++) {
+                say2("the plan was not finished: encoder side put back (", plan->backs[i]);
+                const char *btag = 0;
+                if (!run_step(plan->backs[i], 0, &btag)) back_ok = 0;
+            }
+            if (back_ok) {
+                sys_unlink(LAST_PLAN);
+                say("END: the plan was not finished; the encoder side is stock");
+            } else {
+                say("END: the plan was not finished, and the encoder side could not be put back: cold boot camera");
+            }
+        } else {
+            say("END: the plan was not finished");
+        }
+        restore_kit_result();
+        sys_unlink(BUSY);
+        return 1;
+    }
+
+    restore_kit_result();
+    say3("STEPS_DONE: plan ", plan->name, ", every step done");
+    sys_unlink(BUSY);
+
+    if (on_flash && !plan->is_read) {
+        say("Rule B: watching im.elf for 60 s before clearing attempt note");
+        for (int t = 0; t < WATCH_TICKS; t++) {
+            sys_sleep(WATCH_STEP_SEC, 0);
+            if (!pid_still_app(app_pid)) {
+                say("Rule B: im.elf stopped or changed PID within 60 s; attempt note kept");
+                say("END: im.elf did not stay up 60 s");
+                return 1;
+            }
+        }
+        if (!ctr_delete(FLASH "/try2") || !ctr_delete(FLASH "/try1")) {
+            say("Rule C: could not clear attempt counter — removing the loader");
+            self_remove();
+            return 1;
+        }
+        say("Rule B: im.elf stayed up 60 s (same PID); attempt note cleared");
+    }
+
+    say3("END: plan ", plan->name, ", every step done");
+    return 0;
+}
