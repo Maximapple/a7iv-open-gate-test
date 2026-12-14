@@ -262,6 +262,43 @@ IBIS_ROLL_LOCK_NOTES = [
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.",
 ]
+# ARRI LogC4 + AWG4 and RED Log3G10 + RWG curves (contrib/a7iv/arri_red_curves, ported from fx2-open-gate-test#34; OFFLINE-EMULATED ONLY).
+LOGC4_STEP = (16, "logc4_a7iv_v1", "6dd0dbf7820db82f18743a325ab6a1733720f6712eab1a890416e8eeea31a79b", "level1617",
+              "apply logc4_a7iv_v1 (ARRI LogC4 in place of S-Log3: 7 gamma records, 903 words in coprocessor RAM, line-batched; OFFLINE-EMULATED ONLY)")
+LOGC4_PB = (17, "logc4_a7iv_v1", "29094dd3900124cb63a5070bcffe7c16385654d1446ea512360e32e99600c7b7", "level1617",
+            "put back logc4_a7iv_v1 (restore S-Log3 gamma records)")
+AWG4_STEP = (16, "awg4_a7iv_v1", "37dcce0b5648535971e070da6607c7210b9c3f9e236ff660057c736814fe8939", "level1617",
+             "apply awg4_a7iv_v1 (ARRI Wide Gamut 4 in place of S-Gamut3.Cine: Table A in backup block 0x02a4000d, 39 words at 0x1232fb8; OFFLINE-EMULATED ONLY)")
+AWG4_PB = (17, "awg4_a7iv_v1", "ab7e83ed2110404e66d656da286d3fae11a12df36496b15bafdfd365ffa38712", "level1617",
+           "put back awg4_a7iv_v1 (restore S-Gamut3.Cine matrices)")
+LOG3G10_STEP = (16, "log3g10_a7iv_v1", "e5d2afc5cea11bb072402523e5a232811bfd410e308ca274d889c80424e463cd", "level1617",
+                "apply log3g10_a7iv_v1 (RED Log3G10 in place of S-Log3: 7 gamma records, 903 words in coprocessor RAM, line-batched; OFFLINE-EMULATED ONLY)")
+LOG3G10_PB = (17, "log3g10_a7iv_v1", "077c8ae2b54c7fafa832d4d9fac887eece1756487736ad58eb47564e229e512a", "level1617",
+              "put back log3g10_a7iv_v1 (restore S-Log3 gamma records)")
+RWG_STEP = (16, "rwg_a7iv_v1", "fdd35a26e5833de1bbf05bd69ade64b8caba68b746655bc2ba68126425e8355d", "level1617",
+            "apply rwg_a7iv_v1 (REDWideGamutRGB in place of S-Gamut3.Cine: Table A in backup block 0x02a4000d, 39 words at 0x1232fb8; OFFLINE-EMULATED ONLY)")
+RWG_PB = (17, "rwg_a7iv_v1", "341d1c54e8504bec4df1d98901389b2d281aadcd44b9158195248abf4e3803dd", "level1617",
+          "put back rwg_a7iv_v1 (restore S-Gamut3.Cine matrices)")
+CURVE_FLAGS = {
+    "--arri-look-only": ([LOGC4_STEP, AWG4_STEP], "Apply ARRI LogC4 + AWG4"),
+    "--arri-look-putback": ([AWG4_PB, LOGC4_PB], "Put back ARRI LogC4 + AWG4"),
+    "--red-look-only": ([LOG3G10_STEP, RWG_STEP], "Apply RED Log3G10 + RWG"),
+    "--red-look-putback": ([RWG_PB, LOG3G10_PB], "Put back RED Log3G10 + RWG"),
+    "--logc4-only": ([LOGC4_STEP], "Apply ARRI LogC4"),
+    "--logc4-putback": ([LOGC4_PB], "Put back ARRI LogC4"),
+    "--awg4-only": ([AWG4_STEP], "Apply ARRI Wide Gamut 4"),
+    "--awg4-putback": ([AWG4_PB], "Put back ARRI Wide Gamut 4"),
+    "--log3g10-only": ([LOG3G10_STEP], "Apply RED Log3G10"),
+    "--log3g10-putback": ([LOG3G10_PB], "Put back RED Log3G10"),
+    "--rwg-only": ([RWG_STEP], "Apply REDWideGamutRGB"),
+    "--rwg-putback": ([RWG_PB], "Put back REDWideGamutRGB"),
+}
+CURVE_NOTES = [
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware (ported from FX2 #34).",
+    "Set Picture Profile Gamma=S-Log3 and Color Mode=S-Gamut3.Cine to use the active look.",
+    "ARRI LogC4/AWG4 and RED Log3G10/RWG are mutually exclusive; put back one look before applying the other.",
+    "Table A (awg4_a7iv_v1 / rwg_a7iv_v1) sits in coprocessor backup block 0x02a4000d (0x1232fb8); run putback before power-off if flushed.",
+]
 NR_TESTS = ("nr-4k", "nr-5.7k")
 # 2026-12-01 (the owner: "port the additional open gate modes and framerates from the FX2 repo ... add them all as options"): open gate BEYOND 5.7K on a
 # camera set to PAL (XAVC S 4K 25p, drive mode 0x880): five sizes up to 6528x4288, the FX2 kit's pull request 18 (a contributor's; each size ran on a PAL FX2
@@ -863,10 +900,63 @@ def ibisroll_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def curves_standalone(flag, argv):
+    """Standalone apply/putback for ARRI LogC4/AWG4 and RED Log3G10/RWG curves."""
+    replug = "--replug" in argv
+    steps, title = CURVE_FLAGS[flag]
+    say("Sony A7 IV (firmware %s) — %s" % (FIRMWARE, title))
+    say("-" * 78)
+    for line in CURVE_NOTES:
+        say("  - " + line)
+    if "--selftest" in argv:
+        return offline("--selftest", steps, one=not replug)
+    if "--dry-run" in argv:
+        return offline("--dry-run", steps, one=not replug)
+    say()
+    say("This writes TEMPORARY bytes into coprocessor RAM via DMA (not firmware, not settings).")
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            if got:
+                clear = got
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s" % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+    say()
+    say("=" * 78)
+    say("DONE: %s (OFFLINE-EMULATED KIT)." % title)
+    say("=" * 78)
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     say()
+    curve_hits = [f for f in CURVE_FLAGS if f in sys.argv[1:]]
+    if curve_hits:
+        if len(curve_hits) > 1:
+            raise SystemExit("%s do not go together. Nothing was sent." % ", ".join(curve_hits))
+        return curves_standalone(curve_hits[0], sys.argv[1:])
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")

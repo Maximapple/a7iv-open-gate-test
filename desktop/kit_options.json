@@ -151,6 +151,34 @@
     "--ibis-roll-lock-putback"
    ],
    "text": "Put back ibisroll_a7iv_v1 (level 17): restores 5 cpapp-b.bin DMA words in reverse order. A cold boot does the same."
+  },
+  {
+   "name": "Apply ARRI LogC4 + AWG4 (not run on hardware)",
+   "args": [
+    "--arri-look-only"
+   ],
+   "text": "OFFLINE-EMULATED ONLY (ported from FX2 #34): replace S-Log3 with ARRI LogC4 (logc4_a7iv_v1, line-batched) and S-Gamut3.Cine with ARRI Wide Gamut 4 (awg4_a7iv_v1, Table A in 0x02a4000d). Set Picture Profile Gamma=S-Log3, Color Mode=S-Gamut3.Cine. Run putback before power-off if Table A is flushed."
+  },
+  {
+   "name": "Put back ARRI LogC4 + AWG4",
+   "args": [
+    "--arri-look-putback"
+   ],
+   "text": "Put ARRI Wide Gamut 4 (awg4_a7iv_v1) and ARRI LogC4 (logc4_a7iv_v1) back to stock S-Log3 + S-Gamut3.Cine."
+  },
+  {
+   "name": "Apply RED Log3G10 + RWG (not run on hardware)",
+   "args": [
+    "--red-look-only"
+   ],
+   "text": "OFFLINE-EMULATED ONLY (ported from FX2 #34): replace S-Log3 with RED Log3G10 (log3g10_a7iv_v1, line-batched) and S-Gamut3.Cine with REDWideGamutRGB (rwg_a7iv_v1, Table A in 0x02a4000d). Mutually exclusive with ARRI LogC4/AWG4."
+  },
+  {
+   "name": "Put back RED Log3G10 + RWG",
+   "args": [
+    "--red-look-putback"
+   ],
+   "text": "Put REDWideGamutRGB (rwg_a7iv_v1) and RED Log3G10 (log3g10_a7iv_v1) back to stock S-Log3 + S-Gamut3.Cine."
   }
  ],
  "choices": [

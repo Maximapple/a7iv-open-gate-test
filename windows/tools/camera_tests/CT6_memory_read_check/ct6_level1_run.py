@@ -709,6 +709,24 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
 }
+# ARRI LogC4 + AWG4 and RED Log3G10 + RWG curves (contrib/a7iv/arri_red_curves, ported from fx2-open-gate-test#34).
+# OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+DESIGN_LIBS["logc4_a7iv_v1"] = {
+    16: ("libJit_level16_logc4_a7iv_v1.so", "6dd0dbf7820db82f18743a325ab6a1733720f6712eab1a890416e8eeea31a79b"),
+    17: ("libJit_level17_logc4_a7iv_v1.so", "29094dd3900124cb63a5070bcffe7c16385654d1446ea512360e32e99600c7b7"),
+}
+DESIGN_LIBS["awg4_a7iv_v1"] = {
+    16: ("libJit_level16_awg4_a7iv_v1.so", "37dcce0b5648535971e070da6607c7210b9c3f9e236ff660057c736814fe8939"),
+    17: ("libJit_level17_awg4_a7iv_v1.so", "ab7e83ed2110404e66d656da286d3fae11a12df36496b15bafdfd365ffa38712"),
+}
+DESIGN_LIBS["log3g10_a7iv_v1"] = {
+    16: ("libJit_level16_log3g10_a7iv_v1.so", "e5d2afc5cea11bb072402523e5a232811bfd410e308ca274d889c80424e463cd"),
+    17: ("libJit_level17_log3g10_a7iv_v1.so", "077c8ae2b54c7fafa832d4d9fac887eece1756487736ad58eb47564e229e512a"),
+}
+DESIGN_LIBS["rwg_a7iv_v1"] = {
+    16: ("libJit_level16_rwg_a7iv_v1.so", "fdd35a26e5833de1bbf05bd69ade64b8caba68b746655bc2ba68126425e8355d"),
+    17: ("libJit_level17_rwg_a7iv_v1.so", "341d1c54e8504bec4df1d98901389b2d281aadcd44b9158195248abf4e3803dd"),
+}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]
