@@ -1,0 +1,98 @@
+{
+ "build": "a7iv_602",
+ "camera": "ILCE-7M4 (A7 IV), firmware 6.02",
+ "design": "play57_v1",
+ "title": "In-camera playback of 10-bit 5760 by 3840 clips: the player gives a 5760-wide clip the stream type it gives a 7680-wide one, so the decoder is started at 7680x4320 instead of 0x0; one step on top of ogfile57r300m1_v4",
+ "generated_by": "ported from @yanispap's ArcaneLantern/fx2-open-gate-test#37 (play57_fx2_v1 / play57end_fx2_v1)",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware (upstream FX2 1.01 hardware result in ArcaneLantern/fx2-open-gate-test#37 is FX2-only)",
+ "credit": "Ported from @yanispap's ArcaneLantern/fx2-open-gate-test#37 (steps PL19/PL20, PL29/PL30); original FX3 playback cause by Athiril, working FX3 fix by Seibeltron.",
+ "apply_after": "ogfile57r300m1_v4",
+ "guards_from": "ogfile57r300m1_v4",
+ "guards_note": "the guards are compared with the 6.02 files as ogfile57r300m1_v4 leaves them, not with the stock files: without those bytes the player refuses a 5760-wide clip when it opens it",
+ "artifact_sha256": {
+  "libmpr.so": "1a7a8007828810f948eb4fb95b9a269176355553a69977f6d8f2ae59516f5532",
+  "av-cam.bin": "d70ea2d700bc5fb7aa1bcfdb46eb5adb45e7d8ed703f2167fb7526f89d177d3f"
+ },
+ "summary": {
+  "libmpr.so": {
+   "sites": 1,
+   "bytes": 4,
+   "code_sites": 1
+  },
+  "av-cam.bin": {
+   "sites": 0,
+   "bytes": 0,
+   "code_sites": 0
+  }
+ },
+ "while_applied": [
+  "clips 7680 wide lose their stream type (this camera does not record any)",
+  "the width alone is compared: a 5760x4224 clip gets the 8K type as well [not tried]",
+  "only 23.976p, 25p and 29.97p have an 8K type; 24.00p, 50p and 60p stay type 0",
+  "8-bit 5.7K clips are not covered: the decoder could lose buffers after a size error",
+  "5.7K clips recorded with --no-meta (header 3840x2160) are not covered"
+ ],
+ "descriptors": [],
+ "patches": [
+  {
+   "binary": "libmpr.so",
+   "kind": "P1-type",
+   "file_off": "0x10cda0",
+   "va": "0x10cda0",
+   "old": "00c08352",
+   "new": "00d08252",
+   "code": true,
+   "note": "XavcsMovieReader::ConvertLibSizeAndFrameRateToMprStreamProperty (0x10ccec, one caller: 0x1142e0): the width of the 8K types 0x3c (23.976p) and 0x3b (25p, 29.97p), `mov w0, #7680` -> `mov w0, #5760`"
+  }
+ ],
+ "libmpr_code_guards": [
+  {
+   "site": "0x10cda0",
+   "guards": [
+    {
+     "file_off": "0x10cd90",
+     "bytes": "00080054e0ffff173f04407140020054"
+    },
+    {
+     "file_off": "0x10cda4",
+     "bytes": "3f00006b61fbff547f404671"
+    },
+    {
+     "file_off": "0x10cdb0",
+     "bytes": "60010054600a9f52a003a0727f00006b"
+    },
+    {
+     "file_off": "0x10cdc0",
+     "bytes": "e0000054803b9f52e002a0727f00006b"
+    },
+    {
+     "file_off": "0x10cdd0",
+     "bytes": "8007805200009f1ac0035fd660078052"
+    },
+    {
+     "file_off": "0x1142dc",
+     "bytes": "e13a4079109dfd9760fe0039"
+    },
+    {
+     "file_off": "0x225728",
+     "bytes": "03e08152"
+    },
+    {
+     "file_off": "0x225b64",
+     "bytes": "00e08152"
+    },
+    {
+     "file_off": "0x225ba8",
+     "bytes": "00e08152"
+    }
+   ]
+  }
+ ],
+ "avcam_guards": [
+  {
+   "file_off": "0x381b04",
+   "bytes": "80160000000f000010000000",
+   "note": "ogfile57r300m1_v4's clip row (5760, 3840, 16)"
+  }
+ ]
+}

@@ -709,6 +709,18 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
 }
+# play57_v1 / play57end_v1 (ported from @yanispap's ArcaneLantern/fx2-open-gate-test#37):
+# in-camera playback of 10-bit 5760x3840 clips on top of ogfile57r300m1_v4 (PL19/PL20: libmpr.so 0x10cda0;
+# PL29/PL30: av-cam.bin 0xf7100/0xf7104/0xf710c). Put back PL30 -> PL20 -> K20.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL A7 IV HARDWARE (upstream FX2 1.01 result is FX2-only).
+DESIGN_LIBS["play57_v1"] = {
+    19: ("libJit_level19_play57_v1.so", "5a9857b0a0eb395eab34fca9720d05b0a59ddaf0a8abeb050da912ecf2c75183"),
+    20: ("libJit_level20_play57_v1.so", "30011111d487e5ee14e5b467d756967537a737206493c269a322e6c73a9be4b3"),
+}
+DESIGN_LIBS["play57end_v1"] = {
+    29: ("libJit_level29_play57end_v1.so", "b1f3d3961c59ffc1ba3094b8b3e7d413655ed8a4ed19aa83189308ba684d325e"),
+    30: ("libJit_level30_play57end_v1.so", "ac8a3d27e972583c1c43aa16c48cb11bd3fcfeb7f9a1b3467f0e5f55537b632e"),
+}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]
@@ -1432,6 +1444,20 @@ def check_result(data):
                               "undo_incomplete": b"UNDO INCOMPLETE" in part,
                               "refused": [m.decode() for m in re.findall(rb"^(!! .*; nothing is written)$", part, re.M)],
                               "problems": [m.decode() for m in re.findall(rb"^(!! .*)$", part, re.M)]}
+    if LEVEL in (29, 30):
+        head = re.search(rb"^== level (?:29|30): (apply|put back) the av-cam\.bin code and data sites of (\S+)$", data, re.M)
+        part = data[head.start():] if head else b""
+        count = lambda tag, text: len(re.findall(rb"^" + tag + rb" site 0x[0-9a-f]+: " + text + rb"$", part, re.M))
+        facts["level2930"] = {"verb": head.group(1).decode() if head else None, "design": head.group(2).decode() if head else None,
+                              "checks_passed": b"\nchecks passed:" in part or b" is as the step " in part,
+                              "as_expected": {"code": count(b"code", b"as expected"), "data": count(b"data", b"as expected")},
+                              "already": {"code": count(b"code", b"already holds the target bytes"), "data": count(b"data", b"already holds the target bytes")},
+                              "written": {"code": count(b"code", b"written and read back"), "data": count(b"data", b"written and read back")},
+                              "done": b"\nDONE: every site holds the target bytes (" in part, "nothing_to_do": b"\nNOTHING TO DO: " in part,
+                              "undone": b"\nNOT DONE: a step failed; every site this run touched was put back\n" in part,
+                              "undo_incomplete": b"UNDO INCOMPLETE" in part,
+                              "refused": [m.decode() for m in re.findall(rb"^(!! .*; nothing is written)$", part, re.M)],
+                              "problems": [m.decode() for m in re.findall(rb"^(!! .*)$", part, re.M)]}
     if LEVEL in (19, 20):
         head = re.search(rb"^== level (?:19|20): (apply|put back) the main-processor sites of (\S+)$", data, re.M)
         part = data[head.start():] if head else b""
@@ -1751,6 +1777,15 @@ def body_run(session, camera, lib):
             session.say(("  not stock: " if LEVEL == 36 else "  not stock before the writes: ") + line)
         if f["problems"]:
             session.say("  reported: " + "; ".join(f["problems"][:8]))
+        if f["undo_incomplete"]:
+            session.say("!! THE UNDO DID NOT COMPLETE: MAIN-PROCESSOR MEMORY MAY BE PARTLY CHANGED. Cold boot the camera now (battery out for 10 seconds) before anything else.")
+    if LEVEL in (29, 30):
+        f = facts["level2930"]
+        state = ("DONE: every site holds the target bytes" if f["done"] else "nothing to do: every site already held the target bytes" if f["nothing_to_do"]
+                 else "NOT DONE, and everything touched was put back" if f["undone"] else "REFUSED before any write" if f["refused"] else "NOT DONE")
+        session.say("  level %d (%s, %s): %s" % (LEVEL, f["design"], f["verb"], state))
+        for p in f["problems"]:
+            session.say("  " + p)
         if f["undo_incomplete"]:
             session.say("!! THE UNDO DID NOT COMPLETE: MAIN-PROCESSOR MEMORY MAY BE PARTLY CHANGED. Cold boot the camera now (battery out for 10 seconds) before anything else.")
     if LEVEL in (19, 20):
@@ -2515,7 +2550,7 @@ def main():
     parser.add_argument("--remove-only", action="store_true")
     parser.add_argument("--clear-result", metavar="SHA256", help="before the run, delete the helper's result file from the RAM disk, only if its SHA-256 is this (a result already saved here)")
     parser.add_argument("--clear-only", action="store_true", help="with --clear-result: only delete that file; send no library")
-    parser.add_argument("--level", type=int, choices=sorted(set(LIBS) | {13, 14, 16, 17, 18, 19, 20, 23, 24, 25, 31, 32, 36, 37, 38, 40}), default=1, help="which pinned build to use (default 1)")
+    parser.add_argument("--level", type=int, choices=sorted(set(LIBS) | {13, 14, 16, 17, 18, 19, 20, 23, 24, 25, 29, 30, 31, 32, 36, 37, 38, 40}), default=1, help="which pinned build to use (default 1)")
     parser.add_argument("--design", choices=["og4k_data_v1"] + sorted(DESIGN_LIBS), default="og4k_data_v1",
                         help="for levels 5, 6 and 8: whose site table (default og4k_data_v1); for levels 13 and 14: dmmwb4080_v1 or dmmwb4688_v1; "
                              "for levels 16 and 17: outsz2560_v1, og2560e4_v1, og57cp_v1, og57cp_v2, og57cp_v3, dmmslot8_v1, dmmslot8_v2 or lcdfill_v1; for level 18: ogfile2560_hs_v1, ogfile2560_s_v1, ogfile2560_hs_s_v1, ogfile2560_hs_s_v2, ogfile57_v1, ogfile57r300_v1, ogfile57r300m1_v1, ogfile57r300m1_v2, ogfile57r300m1_v3, ogfile57r300m1_v4, ogfilesi2560_v1, ogfilesi57_v1, ogfilesih57_v1, ogfilesih57p1_v1, ogfilesih57p2_v1, ogfilesih57p3_v1 or ogfilesih2560p1_v1; "

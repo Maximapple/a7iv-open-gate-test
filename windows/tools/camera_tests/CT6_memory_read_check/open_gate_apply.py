@@ -35,6 +35,9 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --ibis-roll-lock          append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)
     --ibis-roll-lock-only     apply only ibisroll_a7iv_v1 (level 16; standalone or on top of open-gate state)
     --ibis-roll-lock-putback  put back ibisroll_a7iv_v1 (level 17; restores 5 cpapp-b.bin DMA words in reverse order)
+    --play57                  in-camera playback of 10-bit 5760x3840 clips (ogfile57r300m1_v4 + PL19 + PL29; STILL ONLY, battery pull after;
+                              ported from @yanispap's fx2-open-gate-test#37; OFFLINE-EMULATED ONLY)
+    --play57-putback          put back PL30 then PL20 (then battery pull for 10 seconds to clear ogfile57r300m1_v4)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -863,10 +866,89 @@ def ibisroll_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+# play57_v1 / play57end_v1 (ported from @yanispap's ArcaneLantern/fx2-open-gate-test#37): in-camera playback of 10-bit 5760x3840 clips.
+# OFFLINE-EMULATED ONLY — not yet tested on physical A7 IV hardware (upstream FX2 1.01 result is FX2-only).
+# STILL ONLY: ENC_57_300_M1_V4 is applied without its sensor/buffer/size steps. Put back PL30 -> PL20 (cold boot clears ENC_57_300_M1_V4).
+PL19 = (19, "play57_v1", "5a9857b0a0eb395eab34fca9720d05b0a59ddaf0a8abeb050da912ecf2c75183", "level1920",
+        "playback word play57_v1 (libmpr.so 0x10cda0: 5760-wide clips get the 8K stream type, on top of ogfile57r300m1_v4)")
+PL20 = (20, "play57_v1", "30011111d487e5ee14e5b467d756967537a737206493c269a322e6c73a9be4b3", "level1920",
+        "put back playback word play57_v1 (before removing ogfile57r300m1_v4)")
+PL29 = (29, "play57end_v1", "b1f3d3961c59ffc1ba3094b8b3e7d413655ed8a4ed19aa83189308ba684d325e", "level2930",
+        "end-of-clip step play57end_v1 (av-cam.bin 0xf7100/0xf7104/0xf710c: allow one missed picture slot for 4320-line label, on top of ogfile57r300m1_v4 and PL19)")
+PL30 = (30, "play57end_v1", "ac8a3d27e972583c1c43aa16c48cb11bd3fcfeb7f9a1b3467f0e5f55537b632e", "level2930",
+        "put back end-of-clip step play57end_v1 (before PL20)")
+
+
+def play57_standalone(putback, argv):
+    """Standalone apply (--play57) or putback (--play57-putback) of 5.7K in-camera playback (ported from @yanispap's fx2#37).
+    Ignores unrelated open-gate choices; respects --dry-run, --selftest, --replug."""
+    dry = "--dry-run" in argv
+    self_t = "--selftest" in argv
+    replug = "--replug" in argv
+    steps = [PL30, PL20] if putback else [ENC_57_300_M1_V4, PL19, PL29]
+    if dry or self_t:
+        return offline("--dry-run" if dry else "--selftest", steps, one=not replug)
+    title = ("Put back 5.7K in-camera playback (PL30 -> PL20) on the Sony A7 IV" if putback
+             else "5.7K in-camera playback (ogfile57r300m1_v4 + PL19 + PL29) for the Sony A7 IV")
+    say(title)
+    say("-" * 78)
+    say("OFFLINE-EMULATED ONLY — not yet tested on physical A7 IV hardware.")
+    say("Ported from @yanispap's ArcaneLantern/fx2-open-gate-test#37 (FX2 1.01 result is FX2-only).")
+    if putback:
+        say("Switch on STILL, not in playback. Puts back PL30 then PL20.")
+        say("A7 IV kit does not ship level-20 putback for ogfile57r300m1_v4: take the battery out for 10 seconds to restore stock.")
+    else:
+        say("STILL ONLY: do NOT enter MOVIE and do NOT record while applied. Finish with a 10-second battery pull.")
+        say("Start from a 10-second battery pull on STILL (not in playback). Do NOT use Recover Image DB on a card with 5.7K clips.")
+        say("Keep OFF the card: 8-bit 5.7K clips, clips made with --no-meta, and 5760x4224 clips.")
+    say()
+    say("Temporary: memory only. A cold boot (battery out for 10 seconds) restores stock.")
+    say()
+    check_libraries(steps)
+    say("The %d pinned libraries are present and have the pinned hashes." % len(steps))
+    say()
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    answer = input("Type YES (in capitals) to continue, or just Enter to stop: ").strip()
+    if answer != "YES":
+        raise SystemExit("Cancelled. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            if got:
+                clear = got
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s" % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+    say("=" * 78)
+    say("DONE: PL30 and PL20 PUT BACK. Take the battery out for 10 seconds to restore ogfile57r300m1_v4 to stock." if putback
+        else "DONE: 5.7K playback APPLIED (RAM only, STILL ONLY). Unplug USB; do NOT record; battery out 10s when finished.")
+    say("=" * 78)
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     say()
+    if "--play57" in sys.argv[1:] or "--play57-putback" in sys.argv[1:]:
+        if "--play57" in sys.argv[1:] and "--play57-putback" in sys.argv[1:]:
+            raise SystemExit("--play57 and --play57-putback do not go together. Nothing was sent.")
+        return play57_standalone("--play57-putback" in sys.argv[1:], sys.argv[1:])
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")

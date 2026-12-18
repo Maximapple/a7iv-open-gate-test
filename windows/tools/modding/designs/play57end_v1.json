@@ -1,0 +1,64 @@
+{
+ "build": "a7iv_602",
+ "camera": "ILCE-7M4 (A7 IV), firmware 6.02",
+ "design": "play57end_v1",
+ "kind": "avcam_code_data",
+ "title": "In-camera playback of 5760 by 3840 clips to their end: for a clip labelled 4320 lines high (what PL19 makes of a 5760-wide clip) the player allows one display slot without a picture before it raises the underflow error",
+ "generated_by": "ported from @yanispap's ArcaneLantern/fx2-open-gate-test#37 (play57_fx2_v1 / play57end_fx2_v1)",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware (upstream FX2 1.01 hardware result in ArcaneLantern/fx2-open-gate-test#37 is FX2-only)",
+ "credit": "Ported from @yanispap's ArcaneLantern/fx2-open-gate-test#37 (steps PL19/PL20, PL29/PL30); readcheck.c levels 29/30 from the FX3 kit.",
+ "apply_after": "play57_v1",
+ "guards_from": "ogfile57r300m1_v4",
+ "guards_note": "the data guard is ogfile57r300m1_v4's clip row; the helper also requires PL19's word and ogfile57r300m1_v4's three libmpr.so words (expected_mp_play57_v1.h)",
+ "artifact": "av-cam.bin",
+ "artifact_sha256": "d70ea2d700bc5fb7aa1bcfdb46eb5adb45e7d8ed703f2167fb7526f89d177d3f",
+ "kernel_va_base": "0xffffffc001000000",
+ "avcam_phys": "0x401000000",
+ "evidence": "twin of FX2 1.01 0xfcb1c/0xfcb20/0xfcb28 (fx2#37): playback log showed codingType 0 gives underflow limit 0; height stored at 0xf54e8 matches [x29, #-0xf4] inside 0xf6f04",
+ "while_applied": [
+  "a clip labelled 4320 lines high may miss one slot anywhere in the clip: the picture before it stays on the screen for one picture more",
+  "a real stall of such a clip ends in the same error one picture later",
+  "picture search speeds (limit 3) of such a clip get limit 4"
+ ],
+ "code_page": "0xf7000",
+ "code_sites": [
+  {
+   "file_off": "0xf7100",
+   "kernel_address": "0xffffffc0010f7100",
+   "old": "c901a052",
+   "new": "aac35078",
+   "asm_old": "mov w9, #0xe0000",
+   "asm_new": "ldurh w10, [x29, #-0xf4]",
+   "what": "w10 = the clip label's height (player +0xe8a80, stored by 0xf54e8). w9 keeps 0xe8b90 from 0xf70e0, so this word alone changes nothing"
+  },
+  {
+   "file_off": "0xf7104",
+   "kernel_address": "0xffffffc0010f7104",
+   "old": "09739172",
+   "new": "c90a40b9",
+   "asm_old": "movk w9, #0x8b98",
+   "asm_new": "ldr w9, [x22, #8]",
+   "what": "w9 = Sony's own limit (player +0xe8b98)"
+  },
+  {
+   "file_off": "0xf710c",
+   "kernel_address": "0xffffffc0010f710c",
+   "old": "896a69b8",
+   "new": "29314a0b",
+   "asm_old": "ldr w9, [x20, x9]",
+   "asm_new": "add w9, w9, w10, lsr #12",
+   "what": "limit + height / 4096, rounded down: one more for 4320 (and every height from 4096 to 8191), none for 2560 and less"
+  }
+ ],
+ "code_guard": "every other byte of the page 0xf7000 to 0xf7fff must be as in the file (it holds the whole output step 0xf6f04)",
+ "order": "the words are written in this order in both directions; every state between is safe to run (no state reads outside the player's object)",
+ "data_page": "0x381000",
+ "data_sites": [],
+ "data_guards": [
+  {
+   "file_off": "0x381b04",
+   "bytes": "80160000000f000010000000",
+   "what": "ogfile57r300m1_v4's clip row (5760, 3840, 16)"
+  }
+ ]
+}
