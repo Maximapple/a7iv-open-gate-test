@@ -1,0 +1,34 @@
+{
+  "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+  "ram_only": true,
+  "body": "a7iv",
+  "model": "ILCE-7M4",
+  "fw": "6.02",
+  "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
+  "thumb_bin": {
+    "file": "k32_100p_calc_a7iv.bin",
+    "size_bytes": 3888,
+    "sha256": "dea94769fe5721142bffe165b13933d3362743904301e736d28f64d101714695",
+    "base_va": "0x2200000",
+    "symbols": {
+      "k32_compute_timing": "0x2200001",
+      "k32_compute_rx_and_window": "0x2200569",
+      "k32_build_reg_matrix": "0x22007d9",
+      "k32_check_encoder_guard": "0x22008f9",
+      "k32_runner_entry": "0x2200b15"
+    }
+  },
+  "aarch64_so": {
+    "file": "libJit_a7iv_3k2_100p_dryrun_v1.so",
+    "size_bytes": 5736,
+    "sha256": "00f1f4c208419c207031b7e1816434fbbb97241be36092b3fe7621ab2366651e",
+    "needed": [],
+    "symbols": {
+      "k32_compute_timing": "0x1059c",
+      "k32_compute_rx_and_window": "0x10918",
+      "k32_build_reg_matrix": "0x10ac8",
+      "k32_check_encoder_guard": "0x10c28",
+      "k32_runner_entry": "0x10db4"
+    }
+  }
+}
