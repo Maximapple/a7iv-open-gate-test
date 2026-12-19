@@ -116,3 +116,9 @@ It is a fork of <a href="https://github.com/ma1co/fwtool.py">ma1co/fwtool.py</a>
 <p><b><a href="https://github.com/leogenot/sony-a7iv-feature-research">leogenot/sony-a7iv-feature-research</a></b><br />
 Documented the exact working service mode routine on the A7iv</p>
 
+
+## Optional: Third-Party E-Mount Lens Filter Bypass (`lensaf_a7iv_v1`)
+
+> **OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
+
+Optional, strictly RAM-only coprocessor step (`readcheck.c` LEVEL 16 apply / LEVEL 17 put back) that makes `cp_Mount_IsModelIdFiltered` always return `0` (ILCE-7M4 6.02, site `0x997618`, `43f27470` -> `00207047`, 12 callers). Zero flash writes; cleared on battery pull / cold boot. See [`contrib/a7iv/lensaf/README.md`](contrib/a7iv/lensaf/README.md).
