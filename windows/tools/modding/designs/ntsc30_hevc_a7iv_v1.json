@@ -1,0 +1,58 @@
+{
+  "design": "ntsc30_hevc_a7iv_v1",
+  "model": "ILCE-7M4",
+  "firmware": "6.02",
+  "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+  "ram_only": true,
+  "artifact": "appFw.so (PT_LOAD[0] RAM via COW mprotect)",
+  "appfw_sha256": "1e1b9202eaa69198f20df03dbfdab2f103b206cc4ebcd2e7bd817e6a710018a2",
+  "rd_func": {
+    "off": "0x361dab4",
+    "len": "0xbfc",
+    "sha256": "c3234f5cce09b4dda33a9dd8afb270d4324fb2716ef695d57d3e167a528d10de"
+  },
+  "s_func": {
+    "off": "0x36180ac",
+    "len": "0x1798",
+    "sha256": "fea6b78856a14f0bb430380c7b286ca798438a7c325346739c6fae1d7c07a72f"
+  },
+  "sites": [
+    {
+      "name": "rd_420_mov",
+      "off": "0x361df1c",
+      "old": "0xb90473bf",
+      "new": "0x528000a0"
+    },
+    {
+      "name": "rd_420_b",
+      "off": "0x361df20",
+      "old": "0x17ffffdf",
+      "new": "0x17ffffde"
+    },
+    {
+      "name": "rd_422_mov",
+      "off": "0x361df24",
+      "old": "0x52800040",
+      "new": "0x528000e0"
+    },
+    {
+      "name": "s_420_mov",
+      "off": "0x3618424",
+      "old": "0xb900027f",
+      "new": "0x528000a0"
+    },
+    {
+      "name": "s_420_b",
+      "off": "0x3618428",
+      "old": "0x17fffff5",
+      "new": "0x17fffff4"
+    },
+    {
+      "name": "s_422_mov",
+      "off": "0x36183f4",
+      "old": "0x52800040",
+      "new": "0x528000e0"
+    }
+  ],
+  "rate_check_note": "libmpr.so getMediaTransferRateCheckType_Normal_HEVC_Long_4K contains rows only for fps_cls 0 (50/60p), 3 (24p), and 4 (100/120p). NTSC 29.97p (fps_code 4/6 -> fps_cls 1) returns rate_class 0 unless card-speed check is disabled or norm_fps maps 4,6->3."
+}
