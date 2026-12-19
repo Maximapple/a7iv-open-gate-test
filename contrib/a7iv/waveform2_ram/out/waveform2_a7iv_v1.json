@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "design": "waveform2_a7iv_v1",
+  "target": "Sony ILCE-7M4 (A7 IV) firmware 6.02",
+  "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+  "ram_only": true,
+  "flash_writes": 0,
+  "uxc_edits": 0,
+  "setting_writes": 0,
+  "guards_verified": {
+    "cp_guards": true,
+    "ap_guards": true,
+    "cp_sha256_prefix": "7b9b137d696e5972",
+    "ap_sha256_prefix": "1e1b9202eaa69198"
+  },
+  "toolchain": {
+    "zig": "python-zig"
+  },
+  "cp": {
+    "bin": "wfm2_cp_ram.bin",
+    "size_bytes": 2968,
+    "sha256": "26ff5e7afe5692f7ca94fc2099fb4a1e276fb9b1c5e7b8d9f1e9e18b5d196056",
+    "load_va": "0xba4000",
+    "max_bytes": 4096,
+    "rw_state_va": "0x1178c0",
+    "rw_state_hi": "0x117f00",
+    "mmu_stub_bin": "wfm2_cp_mmu_stub.bin",
+    "mmu_stub_va": "0xb10e60",
+    "mmu_stub_size_bytes": 96,
+    "mmu_stub_sha256": "e416d466785112be591d435a6b9380d35878e2025482bec6bb2b80fe46d0317a",
+    "mmu_stub_conflict_note": "0x00B10E60 overlaps hdmi32_pro_a7iv_v1 (0x00B10E60..0x00B10F20) if combined",
+    "hooks": [
+      {
+        "name": "opd_publish",
+        "va": "0x2b402a",
+        "type": "BL",
+        "old_hex": "88f850a6",
+        "new_hex": "eff0e9df",
+        "target_va": "0xba4001"
+      },
+      {
+        "name": "vsync_arm",
+        "va": "0xaa8a96",
+        "type": "B.W",
+        "old_hex": "45ea0104",
+        "new_hex": "fbf0bdba",
+        "target_va": "0xba4015"
+      },
+      {
+        "name": "vdf_div",
+        "va": "0x62bca2",
+        "type": "BL",
+        "old_hex": "99f8cd01",
+        "new_hex": "78f1c5f1",
+        "target_va": "0xba4031"
+      },
+      {
+        "name": "notify",
+        "va": "0x1a8ce6",
+        "type": "B.W",
+        "old_hex": "0bf10a01",
+        "new_hex": "fbf1a999",
+        "target_va": "0xba403d"
+      },
+      {
+        "name": "orient_rx",
+        "va": "0x425efa",
+        "type": "B.W",
+        "old_hex": "25f07040",
+        "new_hex": "7ef3a7b0",
+        "target_va": "0xba404d"
+      }
+    ],
+    "symbols": {
+      "wfm2_cp_notify_hook": "0xba403d",
+      "wfm2_cp_on_opd_publish": "0xba40ed",
+      "wfm2_cp_on_opd_publish.k_aspect_den": "0xba4aa4",
+      "wfm2_cp_on_opd_publish.k_aspect_num": "0xba4a90",
+      "wfm2_cp_on_orient_msg": "0xba407d",
+      "wfm2_cp_opd_publish_hook": "0xba4001",
+      "wfm2_cp_orient_rx_hook": "0xba404d",
+      "wfm2_cp_override_vsync_arm": "0xba4947",
+      "wfm2_cp_pack_notify": "0xba4965",
+      "wfm2_cp_ram.c": "0x0",
+      "wfm2_cp_vdf_div_hook": "0xba4031",
+      "wfm2_cp_vsync_arm_hook": "0xba4015"
+    }
+  },
+  "ap": {
+    "bin": "wfm2_ap_ram.bin",
+    "size_bytes": 12424,
+    "bss_bytes": 2752,
+    "text_bytes": 8784,
+    "rodata_bytes": 121,
+    "total_memsz": 15176,
+    "sha256": "a4eb2e6e6d9f42423e24a0356e74f5f21f8a8bc03010b8ec54cd414b0815bcbb",
+    "env_offset": "0x3000",
+    "state_offset": "0x3090",
+    "relay_base_va": "0x50bba60",
+    "relay_size_bytes": 80,
+    "appfw_offsets": {
+      "plt_memcpy": "0x17151a0",
+      "plt_init_sprite": "0x1716110",
+      "plt_vec2_init": "0x17162f0",
+      "plt_set_rect_pos": "0x1716380",
+      "plt_set_rect_size": "0x17176d0",
+      "plt_ccolor_init": "0x1715d30",
+      "plt_set_rect_color": "0x1715a70",
+      "plt_osal_alloc": "0x1718130",
+      "plt_osal_send": "0x17169c0",
+      "plt_osal_free": "0x1718450",
+      "plt_osal_set_src": "0x17153f0",
+      "native_setup_cont": "0x1885700",
+      "native_update_cont": "0x18857d8",
+      "direction_ptr": "0x80e3180",
+      "mapping_ptr": "0x7fe5208"
+    },
+    "hooks": [
+      {
+        "name": "on_notify",
+        "va": "0x35c1490",
+        "type": "BL",
+        "old_hex": "444f8597",
+        "new_hex": "74e96b94",
+        "relay_va": "0x50bba60",
+        "vec_offset": "0x0",
+        "symbol_offset": "0x24"
+      },
+      {
+        "name": "setup",
+        "va": "0x18856fc",
+        "type": "B",
+        "old_hex": "fd7bbba9",
+        "new_hex": "ddd8e014",
+        "relay_va": "0x50bba70",
+        "vec_offset": "0x4",
+        "symbol_offset": "0x21e0"
+      },
+      {
+        "name": "update",
+        "va": "0x18857d4",
+        "type": "B",
+        "old_hex": "010841f9",
+        "new_hex": "abd8e014",
+        "relay_va": "0x50bba80",
+        "vec_offset": "0x8",
+        "symbol_offset": "0x2218"
+      },
+      {
+        "name": "evf_disp",
+        "va": "0x218538c",
+        "type": "B",
+        "old_hex": "0100018b",
+        "new_hex": "c1d9bc14",
+        "relay_va": "0x50bba90",
+        "vec_offset": "0xc",
+        "symbol_offset": "0x2180"
+      },
+      {
+        "name": "lcd_disp",
+        "va": "0x2195fe4",
+        "type": "B",
+        "old_hex": "010c018b",
+        "new_hex": "af96bc14",
+        "relay_va": "0x50bbaa0",
+        "vec_offset": "0x10",
+        "symbol_offset": "0x21b0"
+      }
+    ],
+    "symbols": {
+      "wfm2_ap_get_env": "0x18",
+      "wfm2_ap_on_notify": "0x24",
+      "wfm2_ap_ram.c": "0x0",
+      "wfm2_ap_setup_dispatch": "0x198",
+      "wfm2_ap_setup_entry": "0x21e0",
+      "wfm2_ap_setup_liveview": "0x30c",
+      "wfm2_ap_update_dispatch": "0x744",
+      "wfm2_ap_update_entry": "0x2218",
+      "wfm2_compute_plot_geom": "0x1c60",
+      "wfm2_configure_static": "0x15fc",
+      "wfm2_configure_static.k_guide_cols": "0x22b0",
+      "wfm2_decode_col_stream": "0x20b0",
+      "wfm2_draw_digit_3x5": "0x1ef8",
+      "wfm2_draw_ire_labels": "0x1e0c",
+      "wfm2_emit_rect": "0x1d44",
+      "wfm2_emit_span": "0x2128",
+      "wfm2_ensure_palette": "0x13cc",
+      "wfm2_entry_vec": "0x0",
+      "wfm2_evf_hist_disp_hook": "0x2180",
+      "wfm2_lcd_hist_disp_hook": "0x21b0",
+      "wfm2_native_setup_trampoline": "0x2204",
+      "wfm2_native_update_trampoline": "0x223c",
+      "wfm2_restore_stock_if_needed": "0x1d8",
+      "wfm2_sync_orient_if_needed": "0x1454"
+    }
+  }
+}

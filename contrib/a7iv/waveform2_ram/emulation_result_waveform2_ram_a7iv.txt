@@ -1,0 +1,22 @@
+PASS: cp_hooks_and_mmu_unlock_stub
+PASS: cp_opd_publish_and_wfm3_pack
+PASS: cp_10_aspects_and_opengate_32
+PASS: cp_vsync_arm_override
+PASS: cp_vdf_div_clamp
+PASS: cp_stale_tick_auto_zero
+PASS: cp_orient_rx_and_portrait_rotate
+PASS: cp_negative_guards
+PASS: ap_relay_and_on_notify@0x7000000000
+PASS: ap_playback_bypass_5_8@0x7000000000
+PASS: ap_liveview_draw_aspects@0x7000000000
+PASS: ap_flip_mirror_wfmo_ipc@0x7000000000
+PASS: ap_hot_toggle_on_off_on@0x7000000000
+PASS: ap_evf_lcd_level_overlay@0x7000000000
+PASS: ap_relay_and_on_notify@0x7f12340000
+PASS: ap_playback_bypass_5_8@0x7f12340000
+PASS: ap_liveview_draw_aspects@0x7f12340000
+PASS: ap_flip_mirror_wfmo_ipc@0x7f12340000
+PASS: ap_hot_toggle_on_off_on@0x7f12340000
+PASS: ap_evf_lcd_level_overlay@0x7f12340000
+PASS: zero_leaks_and_zero_flash_manifest
+TOTAL: 21/21 PASS (OFFLINE-EMULATED ONLY — not yet tested on physical hardware)
