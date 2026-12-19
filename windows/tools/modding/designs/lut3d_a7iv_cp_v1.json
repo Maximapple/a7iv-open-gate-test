@@ -1,0 +1,121 @@
+{
+  "design": "lut3d_a7iv_cp_v1",
+  "model": "ILCE-7M4",
+  "firmware": "6.02",
+  "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+  "ram_only": true,
+  "artifact": "cpapp-b.bin (CP RAM via libsencore.so)",
+  "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
+  "payload": {
+    "file": "windows/tools/modding/lut3d_a7iv/lut3d_a7iv_cp_mlut.bin",
+    "ram_address": "0x1044200",
+    "file_off": "0xf3c200",
+    "size": 5244,
+    "sha256": "4ed964b49f53dc1383c46690cbaa997e430d33002c56fff6ff40291a2dbb89e2",
+    "stock_all_zero_verified": true
+  },
+  "disable_byte": {
+    "ram_address": "0x0143c9f5",
+    "old": "ff",
+    "new": "00",
+    "note": "Factory disable byte for sub_458D68 CP_GET_LOOKNAME (in CP .data RAM, same region as og57cp_v3 0x0143c9b8)"
+  },
+  "runtime_hooks": [
+    {
+      "ram_address": "0xa64aca",
+      "file_off": "0x95caca",
+      "target_sym": "k60_mlut_uipc_bridge",
+      "target_va": "0x1044285",
+      "kind": "bl",
+      "old": "00f01bf8",
+      "new": "dff1dbf3",
+      "note": "Task 160 UIPC 'LUT1' / MLUT_CONFIG_ENABLE dispatcher"
+    },
+    {
+      "ram_address": "0xa94a0c",
+      "file_off": "0x98ca0c",
+      "target_sym": "k60_mlut_pre_bridge",
+      "target_va": "0x1044215",
+      "kind": "b.w",
+      "old": "80b56f46",
+      "new": "aff102b4",
+      "note": "ddl_VfxSetMlutPre"
+    },
+    {
+      "ram_address": "0xa94a32",
+      "file_off": "0x98ca32",
+      "target_sym": "k60_mlut_lookname_bridge",
+      "target_va": "0x104421d",
+      "kind": "b.w",
+      "old": "80b56f46",
+      "new": "aff1f3b3",
+      "note": "ddl_VfxSetMlutLookname"
+    },
+    {
+      "ram_address": "0xa94a58",
+      "file_off": "0x98ca58",
+      "target_sym": "k60_mlut_ei_gain_bridge",
+      "target_va": "0x1044225",
+      "kind": "b.w",
+      "old": "80b56f46",
+      "new": "aff1e4b3",
+      "note": "ddl_VfxSetMlutEiGain"
+    },
+    {
+      "ram_address": "0xa94a7e",
+      "file_off": "0x98ca7e",
+      "target_sym": "k60_mlut_user_lut_bridge",
+      "target_va": "0x104422d",
+      "kind": "b.w",
+      "old": "80b56f46",
+      "new": "aff1d5b3",
+      "note": "ddl_VfxSetMlutUserLut"
+    },
+    {
+      "ram_address": "0xa94aa4",
+      "file_off": "0x98caa4",
+      "target_sym": "k60_mlut_off_bridge",
+      "target_va": "0x1044235",
+      "kind": "b.w",
+      "old": "80b56f46",
+      "new": "aff1c6b3",
+      "note": "ddl_VfxSetMlutOff"
+    },
+    {
+      "ram_address": "0xa9520a",
+      "file_off": "0x98d20a",
+      "target_sym": "k60_mlut_frame_bridge",
+      "target_va": "0x104423d",
+      "kind": "bl",
+      "old": "fef7f0fd",
+      "new": "aff117f0",
+      "note": "per-VSYNC frame output routing (Out0 bypass vs Out0..3 bake)"
+    },
+    {
+      "ram_address": "0xa97e7a",
+      "file_off": "0x98fe7a",
+      "target_sym": "k60_mlut_preserve_bridge",
+      "target_va": "0x1044255",
+      "kind": "bl",
+      "old": "faf7c0fd",
+      "new": "acf1ebf1",
+      "note": "preserve bit21/bit28 across reload (sub_A929FE)"
+    },
+    {
+      "ram_address": "0xa97ea0",
+      "file_off": "0x98fea0",
+      "target_sym": "k60_mlut_preserve_e8e_bridge",
+      "target_va": "0x104426d",
+      "kind": "bl",
+      "old": "fbf79efd",
+      "new": "acf1e4f1",
+      "note": "preserve bit21/bit28 across sub-reload (sub_A939E0)"
+    }
+  ],
+  "isolated_boot_hook": {
+    "ram_address": "0x00150a66",
+    "file_off": "0x00048a66",
+    "target_sym": "k60_mlut_boot_bridge",
+    "reason": "ISOLATED: 0x00150a66 runs only at CP boot (sub_AD71A6 -> k60_mlut_boot_init), which activates Task 160, IRQ 0x17F, and DMAC-5. A live RAM-only patch applied after CP boot does not automatically re-execute 0x00150a66. Runtime CP hooks also require CP I-cache coherency validation on physical hardware."
+  }
+}
