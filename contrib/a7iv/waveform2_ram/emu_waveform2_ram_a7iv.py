@@ -6,7 +6,7 @@ Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
 Tests:
   CP (ARMv7-A / Thumb-2, real cpapp-b.bin @ 0x00108000, payload @ 0x00BA4000, RW @ 0x001178C0):
     1. All 5 hooks patch cleanly over verified stock bytes
-    2. Optional ARM-mode mmu_map unlock stub @ 0x00B10E60 passes exact args (ctx, va, 0x1000, pa, 0x0F, 1, -1)
+    2. Optional ARM-mode mmu_map unlock stub @ 0x00108F40 passes exact args (ctx, va, 0x1000, pa, 0x0F, 1, -1)
     3. OPD publish hook (0x002B402A) packs valid 748 B 'WFM3' frame with CLIP_HI & CRUSH_LO
     4. All 4 native aspect ratios + custom 65:24 (0x0011D000) + OpenGate 3:2 Movie (0x00117100) vs stock Movie 16:9
     5. VSYNC arm hook (0x00AA8A96) overrides 0->1 when VFX_HIST_CONT==1 & INTERLACE==0
@@ -17,7 +17,7 @@ Tests:
    10. Negative guards: OPD_RUN_STATE != 2 and invalid SA produce zero output / zero tail
 
   AP (AArch64 Cortex-A53, dual ASLR bases 0x7000000000 and 0x7F12340000, body mapped >512 MB away):
-    11. 5x16 B PH[0] indirect relays reach wfm2_ap_ram.bin beyond +/-128 MB
+    11. 5x16 B indirect relays @ 0x050BC000 reach wfm2_ap_ram.bin beyond +/-128 MB
     12. on_notify (0x035C1490) preserves stock memcpy, triple-buffers valid WFM3, clears on invalid/disabled
     13. Playback Y/R/G/B (geom_idx 5..8) bypass directly to stock continuation (zero Sprite init)
     14. LiveView (geom_idx 0) initializes 2938-rect Sprite (0x0b7a0b7a), renders chrome+waveform+alerts <= 2938 rects
@@ -44,7 +44,7 @@ OUT = HERE / "out"
 CP_BASE = 0x00108000
 CP_CAVE = 0x00BA4000
 CP_RW = 0x001178C0
-CP_STUB = 0x00B10E60
+CP_STUB = 0x00108F40
 
 WFM2_MAGIC = 0x334D4657
 WFM2_IPC_MAGIC = 0x4F4D4657
@@ -80,7 +80,7 @@ def _make_cp_uc(cp_img: bytes, manifest: dict) -> Uc:
     mu.mem_map(0x010F0000, 0x00BA0000)
     # Map stack, stop sentinel, scratch buffers, and simulated smap DRAM (SA hi=8 -> VA=lo)
     mu.mem_map(0x20000000, 0x00100000)
-    # Install payload @ 0x00BA4000 and stub @ 0x00B10E60
+    # Install payload @ 0x00BA4000 and stub @ 0x00108F40
     cp_bin = (OUT / manifest["cp"]["bin"]).read_bytes()
     stub_bin = (OUT / manifest["cp"]["mmu_stub_bin"]).read_bytes()
     mu.mem_write(CP_CAVE, cp_bin)

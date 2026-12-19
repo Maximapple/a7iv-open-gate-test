@@ -2,10 +2,13 @@
  * Runtime environment table for 100% RAM-only, ASLR-independent Waveform V2 AP module.
  * Zero hardcoded appFw.so bases, zero PH[28..29] flash edits, zero UXC flash edits.
  *
- * A RAM-only loader maps wfm2_ap_ram.bin into RWX memory inside the camera's app process
- * (im.elf), fills this table using appFw.so's live ASLR base + verified stock offsets,
- * and installs 5x16 B indirect relay stubs in appFw.so PH[0]'s mapped pure-zero RX tail
- * (0x050BBA60..0x050BBAB0).
+ * A RAM-only loader maps wfm2_ap_ram.bin into the unmapped 64 KB ELF gap
+ * [0x050BC000..0x050CC000) between appFw.so PH[0] and PH[1] inside im.elf:
+ *   - 0x050BC000..0x050BD000 (RX): 5x16 B indirect relay stubs (0x050BC000..0x050BC050)
+ *   - 0x050BD000..0x050C0000 (RX): wfm2_ap_ram.bin .text + .rodata
+ *   - 0x050C0000..0x050C1000 (RW): wfm2_ap_ram.bin .data (g_wfm2_ap_env) + .bss
+ * and fills this table using appFw.so's live ASLR base + verified stock offsets.
+ * Zero overlap with PH[0] file bytes (lut3d_a7iv_v1, lcdcycle_v7, etc.).
  *
  * Because UXC string edits (0x0204E8C0..0x0204E8C7) and menu-table .rela.dyn swaps are
  * intentionally skipped in RAM-only mode, there is NO menu entry label on the camera UI.

@@ -10,7 +10,7 @@ Strictly RAM-only:
 
 Outputs:
   - wfm2_cp_ram.bin      (Thumb-2 flat image linked at 0x00BA4000, <= 4096 B)
-  - wfm2_cp_mmu_stub.bin (ARM-mode one-shot mmu_map stub linked at 0x00B10E60, <= 128 B)
+  - wfm2_cp_mmu_stub.bin (ARM-mode one-shot mmu_map stub linked at 0x00108F40, <= 128 B)
   - wfm2_ap_ram.bin      (Position-independent AArch64 flat image: text+ro+data, plus bss size)
   - waveform2_a7iv_v1.json (manifest with symbol map, old-value guards, branch encodings, SHA-256)
 """
@@ -33,10 +33,18 @@ CP_CAVE_VA = 0x00BA4000
 CP_CAVE_MAX = 0x1000
 CP_RW_VA = 0x001178C0
 CP_RW_HI = 0x00117F00
-CP_MMU_STUB_VA = 0x00B10E60
+CP_MMU_STUB_VA = 0x00108F40  # early boot page 0x00108000..0x00109000 (attr=0x02: XN=0, RW/NO, uncached)
+CP_MMU_STUB_GUARD_LO = 0x00108F20
+CP_MMU_STUB_GUARD_HI = 0x00109000
 CP_MMU_STUB_MAX = 0x80
 
-AP_RELAY_VA = 0x050BBA60  # inside appFw.so PH[0] mapped pure-zero RX tail (0x050BBA57..0x050BC000)
+# Unmapped 64 KB ELF alignment gap [0x050BC000..0x050CC000) between appFw.so PH[0] and PH[1].
+# Zero overlap with PH[0] file bytes (lut3d_a7iv_v1, lcdcycle_v7) or any known extension.
+AP_RELAY_VA = 0x050BC000   # 5x16 B (80 B) inside RX page 0x050BC000..0x050BD000
+AP_BODY_VA = 0x050BD000    # .text+.rodata RX 0x050BD000..0x050C0000; .data+.bss RW 0x050C0000..0x050C1000
+AP_GAP_LO = 0x050BC000
+AP_GAP_HI = 0x050CC000
+AP_MAP_SIZE = 0x5000       # 20 KB total (44 KB spare inside 64 KB gap)
 
 CP_HOOKS = (
     ("opd_publish", 0x002B402A, True,  "88f850a6", "wfm2_cp_opd_publish_hook"),
@@ -216,8 +224,8 @@ def verify_stock_guards(cp_path: Path | None, ap_path: Path | None) -> dict:
             raise RuntimeError(f"CP cave {CP_CAVE_VA:#x} not pure zero!")
         if any(cp[CP_RW_VA - CP_BASE:CP_RW_HI - CP_BASE]):
             raise RuntimeError(f"CP RW cave {CP_RW_VA:#x} not pure zero!")
-        if any(cp[CP_MMU_STUB_VA - CP_BASE:CP_MMU_STUB_VA - CP_BASE + CP_MMU_STUB_MAX]):
-            raise RuntimeError(f"CP MMU stub cave {CP_MMU_STUB_VA:#x} not pure zero!")
+        if any(cp[CP_MMU_STUB_GUARD_LO - CP_BASE:CP_MMU_STUB_GUARD_HI - CP_BASE]):
+            raise RuntimeError(f"CP MMU stub region {CP_MMU_STUB_GUARD_LO:#x}..{CP_MMU_STUB_GUARD_HI:#x} not pure zero!")
         verified["cp_guards"] = True
         verified["cp_sha256_prefix"] = hashlib.sha256(cp).hexdigest()[:16]
 
@@ -238,14 +246,15 @@ def verify_stock_guards(cp_path: Path | None, ap_path: Path | None) -> dict:
             got = ap[o:o + 4].hex()
             if got != old_hex:
                 raise RuntimeError(f"AP guard mismatch {name} @ {va:#x}: got {got}, expected {old_hex}")
-        # Verify relay cave in PH[0] mapped zero tail
-        p0 = [s for s in segs if s[0] == 1][0]
-        p0_end = p0[2] + p0[5]
-        pg_end = (p0_end + 0xFFF) & ~0xFFF
-        if not (p0_end <= AP_RELAY_VA and AP_RELAY_VA + 5 * 16 <= pg_end):
-            raise RuntimeError(f"AP relay cave {AP_RELAY_VA:#x} outside PH[0] zero tail [{p0_end:#x}..{pg_end:#x}]")
-        if any(ap[AP_RELAY_VA:AP_RELAY_VA + 5 * 16]):
-            raise RuntimeError(f"AP relay cave {AP_RELAY_VA:#x} not pure zero!")
+        # Verify relay/body window [AP_RELAY_VA..AP_RELAY_VA+AP_MAP_SIZE) sits strictly inside
+        # the unmapped ELF gap between PT_LOAD[0] and PT_LOAD[1] (zero overlap with PH[0]).
+        loads = [s for s in segs if s[0] == 1]
+        p0_pg_end = (loads[0][3] + loads[0][6] + 0xFFF) & ~0xFFF
+        p1_pg_start = loads[1][3] & ~0xFFF
+        if not (p0_pg_end <= AP_GAP_LO <= AP_RELAY_VA and AP_RELAY_VA + AP_MAP_SIZE <= p1_pg_start):
+            raise RuntimeError(
+                f"AP gap [{AP_RELAY_VA:#x}..{AP_RELAY_VA + AP_MAP_SIZE:#x}) outside ELF hole [{p0_pg_end:#x}..{p1_pg_start:#x})"
+            )
         verified["ap_guards"] = True
         verified["ap_sha256_prefix"] = hashlib.sha256(ap).hexdigest()[:16]
     return verified
@@ -308,7 +317,7 @@ SECTIONS {{
             raise RuntimeError(f"CP image invalid: size={len(cp_bin)} bss={cp_bss_sz}")
         (out_dir / "wfm2_cp_ram.bin").write_bytes(cp_bin)
 
-        # 2. Build CP ARM-mode one-shot mmu_map unlock stub @ 0x00B10E60
+        # 2. Build CP ARM-mode one-shot mmu_map unlock stub @ 0x00108F40
         stub_ld = tmp / "wfm2_cp_mmu_stub.ld"
         stub_ld.write_text(f"""
 SECTIONS {{
@@ -436,9 +445,11 @@ SECTIONS {
             "rw_state_hi": hex(CP_RW_HI),
             "mmu_stub_bin": "wfm2_cp_mmu_stub.bin",
             "mmu_stub_va": hex(CP_MMU_STUB_VA),
+            "mmu_stub_guard_lo": hex(CP_MMU_STUB_GUARD_LO),
+            "mmu_stub_guard_hi": hex(CP_MMU_STUB_GUARD_HI),
+            "mmu_stub_region": "early boot page 0x00108000..0x00109000 (attr=0x02: XN=0, AP=RW/NO, uncached)",
             "mmu_stub_size_bytes": len(stub_bin),
             "mmu_stub_sha256": hashlib.sha256(stub_bin).hexdigest(),
-            "mmu_stub_conflict_note": "0x00B10E60 overlaps hdmi32_pro_a7iv_v1 (0x00B10E60..0x00B10F20) if combined",
             "hooks": cp_patch_entries,
             "symbols": {k: hex(v) for k, v in sorted(cp_syms.items()) if k.startswith("wfm2_")},
         },
@@ -454,9 +465,45 @@ SECTIONS {
             "state_offset": hex(ap_syms["g_wfm2_ap_state"]),
             "relay_base_va": hex(AP_RELAY_VA),
             "relay_size_bytes": 5 * 16,
+            "relay_region": "unmapped 64 KB ELF alignment gap [0x050BC000..0x050CC000) between PH[0] and PH[1]",
+            "body_base_va": hex(AP_BODY_VA),
+            "map_size_bytes": AP_MAP_SIZE,
+            "gap_lo": hex(AP_GAP_LO),
+            "gap_hi": hex(AP_GAP_HI),
             "appfw_offsets": {k: hex(v) for k, v in AP_OFFSETS.items()},
             "hooks": ap_patch_entries,
             "symbols": {k: hex(v) for k, v in sorted(ap_syms.items()) if k.startswith("wfm2_")},
+        },
+        "zero_overlap_manifest": {
+            "cp_checked_disjoint": [
+                {"name": "hdmi32 / hdmi32_pro", "range": "0x00b10e60..0x00b10f20 (windows 0x00b10e40..0x00b10f40)", "overlap_bytes": 0},
+                {"name": "ddxbase_a7iv_cave_v1", "range": "0x00b10f40..0x00b10fdc (guards 0x00b10f30..0x00b10fec)", "overlap_bytes": 0},
+                {"name": "desqueeze_af", "range": "in-place AF hooks / PH[0] non-gap", "overlap_bytes": 0},
+                {"name": "ibisroll_a7iv_v1", "range": "0x009b54b4, 0x009b5fa4..0x009b5fcc", "overlap_bytes": 0},
+                {"name": "lensaf", "range": "in-place lens AF sites", "overlap_bytes": 0},
+                {"name": "lut3d_a7iv_cp_v1", "range": "0x01044200..0x0104567c, 0x0143c9f5, 0x00a64aca..0x00a97ea0", "overlap_bytes": 0},
+            ],
+            "ap_checked_disjoint": [
+                {"name": "lut3d_a7iv_v1", "range": "0x050bba58..0x050bba9c, 0x03137fe0..0x0313b430, PT_LOAD[1]", "overlap_bytes": 0},
+                {"name": "lcdcycle_v7 (screen-cycle)", "range": "0x050bba60..0x050bbff8, 0x01f06594", "overlap_bytes": 0},
+                {"name": "cineei", "range": "PH[0]/PH[1] in-place patches (no gap usage)", "overlap_bytes": 0},
+                {"name": "shutterangle3_a7iv_v1", "range": "0x016d3000..0x02ed59d0 (no gap usage)", "overlap_bytes": 0},
+                {"name": "camid", "range": "PH[0]/PH[1] in-place patches (no gap usage)", "overlap_bytes": 0},
+                {"name": "aspect-markers", "range": "PH[0]/PH[1] in-place patches (no gap usage)", "overlap_bytes": 0},
+                {"name": "ntsc30-hevc", "range": "0x00000000..0x0361df3c (no gap usage)", "overlap_bytes": 0},
+            ],
+            "wfm2_cp_ranges": [
+                "0x00108f40..0x00108fa0 (wfm2_cp_mmu_stub, 96 B)",
+                "0x00ba4000..0x00ba4b98 (wfm2_cp_ram, 2968 B; cave max 0x00ba5000)",
+                "0x001178c0..0x00117f00 (CP RW state, 1600 B)",
+                "hooks: 0x002b402a, 0x00aa8a96, 0x0062bca2, 0x001a8ce6, 0x00425efa",
+            ],
+            "wfm2_ap_ranges": [
+                "0x050bc000..0x050bc050 (5x16 B indirect relays in 4 KB RX gap page)",
+                "0x050bd000..0x050c0000 (wfm2_ap_ram .text+.rodata RX)",
+                "0x050c0000..0x050c1000 (wfm2_ap_ram .data+.bss RW)",
+                "hooks: 0x035c1490, 0x018856fc, 0x018857d4, 0x0218538c, 0x02195fe4",
+            ],
         },
     }
     manifest_path = out_dir / "waveform2_a7iv_v1.json"

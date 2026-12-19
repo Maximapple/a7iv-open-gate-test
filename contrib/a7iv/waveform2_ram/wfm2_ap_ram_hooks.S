@@ -3,7 +3,8 @@
  * on Sony ILCE-7M4 (6.02). Zero hardcoded ASLR bases, zero PH[28..29] flash edits,
  * zero LSE atomics, zero undefined symbols.
  *
- * Hook sites on A7 IV 6.02 appFw.so (reached via 5x16 B indirect relays in PH[0] tail):
+ * Hook sites on A7 IV 6.02 appFw.so (reached via 5x16 B indirect relays @ 0x050BC000
+ * in the unmapped 64 KB ELF gap [0x050BC000..0x050CC000) between PH[0] and PH[1]):
  *   - 0x035C1490 (BL -> br x16): wfm2_ap_on_notify       (preserves LR = 0x035C1494)
  *   - 0x018856FC (B  -> br x16): wfm2_ap_setup_entry     (cont = env.native_setup_cont)
  *   - 0x018857D4 (B  -> br x16): wfm2_ap_update_entry    (cont = env.native_update_cont)

@@ -1,7 +1,11 @@
 /*
  * Optional one-shot ARM-mode MMU unlock stub for RAM-only Waveform V2 on A7 IV 6.02.
- * Placed in executable .text tail @ 0x00B10E60 (note: overlaps hdmi32_pro_a7iv_v1
- * at 0x00B10E60..0x00B10F20 if both are loaded simultaneously).
+ * Placed in executable early boot page @ 0x00108F40..0x00108FA0 (mapped attr=0x02:
+ * XN=0, AP=RW/NO, uncached C=0/B=0/S=1 by boot code 0x001084B8).
+ * Bracketed by 32 B pure-zero leading guard (0x00108F20..0x00108F40) and 96 B
+ * pure-zero trailing guard (0x00108FA0..0x00109000).
+ * Zero overlap with hdmi32/hdmi32_pro (0x00B10E60..0x00B10F20), ddxbase
+ * (0x00B10F40..0x00B10FDC), desqueeze_af, ibisroll, lensaf, or lut3d_a7iv_cp_v1.
  *
  * Calls stock SOLID mmu_map:
  *   mmu_map(ctx=0x0147A2A8, va=0x00BA4000, size=0x1000, pa=0x00BA4000,
