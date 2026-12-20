@@ -745,6 +745,16 @@ DESIGN_LIBS["lcddcal_a7iv_v1"] = {
     16: ("libJit_level16_lcddcal_a7iv_v1.so", "7a02fd5b2d610cc4a767bee42456f054bbc255df20476abdc44e5d45e8d4320f"),
     17: ("libJit_level17_lcddcal_a7iv_v1.so", "fbf4df28ef37ce1bf2a5aa2951f89ce7d3bcbec21960995f9ce6ae4f1bdc56bf"),
 }
+# hfr_cp_a7iv_v1 / hfr_mpr_a7iv_v1 (Wave 28C hfr-fallback): CP cave 0xb10e5c (210/212 B) + libmpr.so cave 0x6e240 (400/400 B, DT_NEEDED=[]).
+# Conflicts with maximapple.xml3x2, maximapple.hdmi32, and maximapple.lcd-display-cal. OFFLINE-EMULATED ONLY.
+DESIGN_LIBS["hfr_cp_a7iv_v1"] = {
+    16: ("libJit_level16_hfr_cp_a7iv_v1.so", "86f625882170090e10a6f92596b641b561fae91393c7901165c3dbb989e3c1e3"),
+    17: ("libJit_level17_hfr_cp_a7iv_v1.so", "2735926e26cc1d4dc20b75d26f70e82df2cf38a6e5419847c07f5c2673269567"),
+}
+DESIGN_LIBS["hfr_mpr_a7iv_v1"] = {
+    16: ("libJit_level16_hfr_mpr_a7iv_v1.so", "cb90cf1e280e6dbc1915da4266a06bc7b8feba035b15e7373989804b10dec3a6"),
+    17: ("libJit_level17_hfr_mpr_a7iv_v1.so", "79e8ccb6b7d618f5d02e64f0fb90e2ce90b29ba6bf450c54e1018896f41ef513"),
+}
 
 # shutterangle3_a7iv_v1 (contrib/a7iv/shutterangle3): True Shutter Angle 3.0 in appFw.so
 # (RX cave at 0x016d3000..0x016d3a40 in dead .rela.dyn ABS64 tail + 15 code hooks, RW state at 0x08f50000).

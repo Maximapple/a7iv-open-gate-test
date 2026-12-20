@@ -306,6 +306,18 @@ LCDDCAL_NOTES = [
     "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 132 B compact Thumb-2 stub @ 0xb10e60..0xb10ee4, 3 BL hooks, LCD r4==0 only, EVF stock.",
     "Mutually exclusive with hdmi32_pro (osd=true). Zero overlap with ddxbase (0xb10f30). Zero dcal.bin/flash writes.",
 ]
+HFR_CP = (16, "hfr_cp_a7iv_v1", "86f625882170090e10a6f92596b641b561fae91393c7901165c3dbb989e3c1e3", "level1617",
+          "apply hfr_cp_a7iv_v1 (HFR fallback CP 210/212 B cave @ 0xb10e5c; conflicts w/ xml3x2, hdmi32, lcd-display-cal; OFFLINE-EMULATED ONLY)")
+HFR_CP_PB = (17, "hfr_cp_a7iv_v1", "2735926e26cc1d4dc20b75d26f70e82df2cf38a6e5419847c07f5c2673269567", "level1617",
+             "put back hfr_cp_a7iv_v1 (restore stock CP HFR hooks & cave; OFFLINE-EMULATED ONLY)")
+HFR_MPR = (16, "hfr_mpr_a7iv_v1", "cb90cf1e280e6dbc1915da4266a06bc7b8feba035b15e7373989804b10dec3a6", "level1617",
+           "apply hfr_mpr_a7iv_v1 (HFR fallback libmpr.so 400/400 B cave @ 0x6e240; DT_NEEDED=[]; OFFLINE-EMULATED ONLY)")
+HFR_MPR_PB = (17, "hfr_mpr_a7iv_v1", "79e8ccb6b7d618f5d02e64f0fb90e2ce90b29ba6bf450c54e1018896f41ef513", "level1617",
+              "put back hfr_mpr_a7iv_v1 (restore stock libmpr.so HFR hooks & cave; OFFLINE-EMULATED ONLY)")
+HFR_NOTES = [
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Two RAM-only steps: hfr_cp_a7iv_v1 (CP cave @ 0xb10e5c, 210/212 B) + hfr_mpr_a7iv_v1 (libmpr.so cave @ 0x6e240, 400/400 B, DT_NEEDED=[]).",
+    "Conflicts with maximapple.xml3x2, maximapple.hdmi32, and maximapple.lcd-display-cal. Putback runs MPR first, then CP.",
+]
 AWBPRIO_NOTES = [
     "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. No guarantee of improved white balance in every scene.",
     "Volatile CP RX LDRB.W overrides (zero BK4/backup writes). FX2 1.01 stock is -1/0/88; -1/0/97 (default) is Erlla M10 custom tuning.",
@@ -942,6 +954,39 @@ def _simple_cp_standalone(putback, argv, step_on, step_pb, label, notes):
     )
 
 
+def hfr_fallback_standalone(putback, argv):
+    """Standalone apply (--hfr-fallback-only) or putback (--hfr-fallback-putback) of hfr_cp_a7iv_v1 + hfr_mpr_a7iv_v1."""
+    dry = "--dry-run" in argv
+    self_t = "--selftest" in argv
+    replug = "--replug" in argv
+    steps = [HFR_MPR_PB, HFR_CP_PB] if putback else [HFR_CP, HFR_MPR]
+    if dry or self_t:
+        return offline("--dry-run" if dry else "--selftest", steps, one=not replug)
+    say(("Put back HFR fallback on the Sony A7 IV" if putback
+         else "Sony A7 IV (firmware %s) — HFR fallback (OFFLINE-EMULATED ONLY)" % FIRMWARE))
+    say("-" * 78)
+    for line in HFR_NOTES:
+        say("  - " + line)
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            if not wait_for_drive(first=(n == 1)):
+                raise SystemExit("STOPPED before step %d." % n)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            clear = got or clear
+            if not ok:
+                raise SystemExit("STOPPED at step %d: %s." % (n, text))
+    say("DONE: HFR fallback PUT BACK." if putback else "DONE: HFR fallback APPLIED (RAM only).")
+
+
 def ibisroll_standalone(putback, argv):
     """Standalone apply (--ibis-roll-lock-only) or putback (--ibis-roll-lock-putback) of ibisroll_a7iv_v1."""
     return _feature_standalone(
@@ -1178,6 +1223,10 @@ def main():
             if flag_on in sys.argv[1:] and flag_pb in sys.argv[1:]:
                 raise SystemExit("%s and %s do not go together. Nothing was sent." % (flag_on, flag_pb))
             return _simple_cp_standalone(flag_pb in sys.argv[1:], sys.argv[1:], s_on, s_pb, lbl, notes)
+    if "--hfr-fallback-only" in sys.argv[1:] or "--hfr-fallback-putback" in sys.argv[1:]:
+        if "--hfr-fallback-only" in sys.argv[1:] and "--hfr-fallback-putback" in sys.argv[1:]:
+            raise SystemExit("--hfr-fallback-only and --hfr-fallback-putback do not go together. Nothing was sent.")
+        return hfr_fallback_standalone("--hfr-fallback-putback" in sys.argv[1:], sys.argv[1:])
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
