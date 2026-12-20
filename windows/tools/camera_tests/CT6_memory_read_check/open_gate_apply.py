@@ -281,6 +281,14 @@ LUTCK_NOTES = [
     "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 8 flag bytes in appFw.so PT_LOAD[0] RX (zero code slots, Still=0).",
     "Mutually exclusive with lut3d_a7iv_v1 (same 4 rx_runs: 0x3f44fa4, 0x3f44fa9, 0x3f9e6d0, 0x3f9e6d5). Exact old-value guards refuse double-apply.",
 ]
+HISTLVL = (16, "histlvl_a7iv_v1", "061a9793a1a5535cb25b13f602b46783405ed823b2a6a489fff855c8dab59f97", "level1617",
+           "apply histlvl_a7iv_v1 (electronic level on EVF/LCD Histogram DISP; 2 .rodata bytes; OFFLINE-EMULATED ONLY)")
+HISTLVL_PB = (17, "histlvl_a7iv_v1", "e8893a2c27486464c9f7697c8c2afbc67973b43934d9486102b82c045456f7a2", "level1617",
+              "put back histlvl_a7iv_v1 (restore stock Histogram DISP visibility; OFFLINE-EMULATED ONLY)")
+HISTLVL_NOTES = [
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 2 raw .rodata bytes in appFw.so (0 caves, 0 hooks, 0 flash writes).",
+    "Cold boot (battery out 10 s) or --histogram-level-overlay-putback restores stock.",
+]
 AWBPRIO_NOTES = [
     "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. No guarantee of improved white balance in every scene.",
     "Volatile CP RX LDRB.W overrides (zero BK4/backup writes). FX2 1.01 stock is -1/0/88; -1/0/97 (default) is Erlla M10 custom tuning.",
@@ -1145,6 +1153,7 @@ def main():
         ("--awbprio-88-only", "--awbprio-88-putback", AWBPRIO88, AWBPRIO88_PB, "FX2-style AWB priority (fx2-stock-88: -1/0/88)", AWBPRIO_NOTES),
         ("--lenscompat-only", "--lenscompat-putback", LENSCOMPAT, LENSCOMPAT_PB, "third-party lens AF filter bypass", LENSCOMPAT_NOTES),
         ("--lut-custom-keys-only", "--lut-custom-keys-putback", LUTCK, LUTCK_PB, "LUT Custom Keys unlock (0x59c/0x1f5; mutually exclusive with lut3d)", LUTCK_NOTES),
+        ("--histogram-level-overlay-only", "--histogram-level-overlay-putback", HISTLVL, HISTLVL_PB, "electronic level on Histogram DISP screen", HISTLVL_NOTES),
     ):
         if flag_on in sys.argv[1:] or flag_pb in sys.argv[1:]:
             if flag_on in sys.argv[1:] and flag_pb in sys.argv[1:]:
