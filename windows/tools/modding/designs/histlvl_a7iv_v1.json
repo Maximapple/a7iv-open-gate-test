@@ -37,5 +37,19 @@
       "new": "01",
       "rw": false
     }
+  ],
+  "sites": [
+    {
+      "addr": "0x42ebb11",
+      "old": "00",
+      "new": "01",
+      "rw": false
+    },
+    {
+      "addr": "0x42f2bc3",
+      "old": "00",
+      "new": "01",
+      "rw": false
+    }
   ]
 }
