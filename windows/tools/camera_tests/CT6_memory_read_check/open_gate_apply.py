@@ -273,6 +273,14 @@ LENSCOMPAT = (16, "lensaf_a7iv_v1", "d9723a8d8caf3f37129ddceef85e91d2d76551e781f
               "apply lensaf_a7iv_v1 (third-party lens AF filter bypass, 4B volatile CP RAM; OFFLINE-EMULATED ONLY; no guarantee of faster AF/fps)")
 LENSCOMPAT_PB = (17, "lensaf_a7iv_v1", "3488080e03359a7f245630ec87259457f65139917d92d2931b4a36dea657b2dd", "level1617",
                  "put back lensaf_a7iv_v1 (restore stock cp_Mount_IsModelIdFiltered)")
+LUTCK = (16, "lutck_a7iv_v1", "4df3b80eb905814ae5e7d51d1541026ffc3cca49daebee1393d494ceb097fec9", "level1617",
+         "apply lutck_a7iv_v1 (Display LUT Switch 0x59c + Select LUT 0x1f5; Still=0; mutually exclusive with lut3d_a7iv_v1; OFFLINE-EMULATED ONLY)")
+LUTCK_PB = (17, "lutck_a7iv_v1", "8da0864a9730252212971fcb6769e9a24865a16491206044b8d638da4a5730b4", "level1617",
+            "put back lutck_a7iv_v1 (restore stock Custom Key LUT flags; OFFLINE-EMULATED ONLY)")
+LUTCK_NOTES = [
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 8 flag bytes in appFw.so PT_LOAD[0] RX (zero code slots, Still=0).",
+    "Mutually exclusive with lut3d_a7iv_v1 (same 4 rx_runs: 0x3f44fa4, 0x3f44fa9, 0x3f9e6d0, 0x3f9e6d5). Exact old-value guards refuse double-apply.",
+]
 AWBPRIO_NOTES = [
     "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. No guarantee of improved white balance in every scene.",
     "Volatile CP RX LDRB.W overrides (zero BK4/backup writes). FX2 1.01 stock is -1/0/88; -1/0/97 (default) is Erlla M10 custom tuning.",
@@ -1136,6 +1144,7 @@ def main():
         ("--awbprio-only", "--awbprio-putback", AWBPRIO97, AWBPRIO97_PB, "FX2-style AWB priority (erlla-97: -1/0/97)", AWBPRIO_NOTES),
         ("--awbprio-88-only", "--awbprio-88-putback", AWBPRIO88, AWBPRIO88_PB, "FX2-style AWB priority (fx2-stock-88: -1/0/88)", AWBPRIO_NOTES),
         ("--lenscompat-only", "--lenscompat-putback", LENSCOMPAT, LENSCOMPAT_PB, "third-party lens AF filter bypass", LENSCOMPAT_NOTES),
+        ("--lut-custom-keys-only", "--lut-custom-keys-putback", LUTCK, LUTCK_PB, "LUT Custom Keys unlock (0x59c/0x1f5; mutually exclusive with lut3d)", LUTCK_NOTES),
     ):
         if flag_on in sys.argv[1:] or flag_pb in sys.argv[1:]:
             if flag_on in sys.argv[1:] and flag_pb in sys.argv[1:]:

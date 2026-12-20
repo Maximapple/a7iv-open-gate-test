@@ -725,6 +725,10 @@ DESIGN_LIBS["lensaf_a7iv_v1"] = {
     16: ("libJit_level16_lensaf_a7iv_v1.so", "d9723a8d8caf3f37129ddceef85e91d2d76551e781f791b0bcb9e66c1c883078"),
     17: ("libJit_level17_lensaf_a7iv_v1.so", "3488080e03359a7f245630ec87259457f65139917d92d2931b4a36dea657b2dd"),
 }
+DESIGN_LIBS["lutck_a7iv_v1"] = {
+    16: ("libJit_level16_lutck_a7iv_v1.so", "4df3b80eb905814ae5e7d51d1541026ffc3cca49daebee1393d494ceb097fec9"),
+    17: ("libJit_level17_lutck_a7iv_v1.so", "8da0864a9730252212971fcb6769e9a24865a16491206044b8d638da4a5730b4"),
+}
 
 # shutterangle3_a7iv_v1 (contrib/a7iv/shutterangle3): True Shutter Angle 3.0 in appFw.so
 # (RX cave at 0x016d3000..0x016d3a40 in dead .rela.dyn ABS64 tail + 15 code hooks, RW state at 0x08f50000).

@@ -1,0 +1,74 @@
+{
+  "design": "lutck_a7iv_v1",
+  "model": "ILCE-7M4",
+  "firmware": "6.02",
+  "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+  "ram_only": true,
+  "zero_code_slots": true,
+  "still_flags_zero": true,
+  "artifact": "appFw.so (PT_LOAD[0] RX flag bytes only; zero flash/backup writes)",
+  "appfw_sha256": "1e1b9202eaa69198f20df03dbfdab2f103b206cc4ebcd2e7bd817e6a710018a2",
+  "model_col": 19,
+  "ncols": 20,
+  "display_lut_switch_menu_id": "0x59c",
+  "select_lut_menu_id": "0x1f5",
+  "overlaps_native_3dlut": true,
+  "hw_caveat": "Unverified on physical hardware whether stock User-LUT bodies use legacy menu IDs or a separate LUT key path.",
+  "words": [
+    {
+      "va": "0x3f44fa4",
+      "stock": "00000000",
+      "patched": "01010000"
+    },
+    {
+      "va": "0x3f44fa8",
+      "stock": "00000000",
+      "patched": "00010000"
+    },
+    {
+      "va": "0x3f9e6d0",
+      "stock": "00000000",
+      "patched": "01010000"
+    },
+    {
+      "va": "0x3f9e6d4",
+      "stock": "00000000",
+      "patched": "00010101"
+    }
+  ],
+  "libs": {
+    "apply": {
+      "file": "libJit_a7iv_lutck_apply.so",
+      "bytes": 6088,
+      "sha256": "4df3b80eb905814ae5e7d51d1541026ffc3cca49daebee1393d494ceb097fec9"
+    },
+    "putback": {
+      "file": "libJit_a7iv_lutck_putback.so",
+      "bytes": 6056,
+      "sha256": "8da0864a9730252212971fcb6769e9a24865a16491206044b8d638da4a5730b4"
+    }
+  },
+  "note": "Mutually exclusive with lut3d_a7iv_v1 (both write the exact 4 rx_runs / 8 bytes at 0x3f44fa4, 0x3f44fa9, 0x3f9e6d0, 0x3f9e6d5). Exact old-value guards refuse double-apply.",
+  "sites": [
+    {
+      "va": "0x3f44fa4",
+      "stock": "00000000",
+      "patched": "01010000"
+    },
+    {
+      "va": "0x3f44fa8",
+      "stock": "00000000",
+      "patched": "00010000"
+    },
+    {
+      "va": "0x3f9e6d0",
+      "stock": "00000000",
+      "patched": "01010000"
+    },
+    {
+      "va": "0x3f9e6d4",
+      "stock": "00000000",
+      "patched": "00010101"
+    }
+  ]
+}
