@@ -1,0 +1,54 @@
+{
+  "design": "awbprio88_a7iv_v1",
+  "build": "a7iv_602",
+  "camera": "ILCE-7M4, firmware 6.02",
+  "preset": "fx2-stock-88",
+  "ambience": -1,
+  "standard": 0,
+  "white": 88,
+  "title": "FX2-style AWB priority (fx2-stock-88: -1/0/88, volatile CP RX override, zero backup writes)",
+  "artifact_sha256": {
+    "cpapp-b.bin": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b"
+  },
+  "volatile_ram_only": true,
+  "in_backup_block": false,
+  "guards": [
+    {
+      "addr": "0x23a938",
+      "bytes": "bbf1020f"
+    },
+    {
+      "addr": "0x23a944",
+      "bytes": "323906e0"
+    },
+    {
+      "addr": "0x23a94c",
+      "bytes": "96f8"
+    },
+    {
+      "addr": "0x23a952",
+      "bytes": "00210023"
+    }
+  ],
+  "sites": [
+    {
+      "ram_address": "0x23a93c",
+      "len": 4,
+      "old": "09d196f8",
+      "new": "09d14ff0"
+    },
+    {
+      "ram_address": "0x23a940",
+      "len": 4,
+      "old": "301996f8",
+      "new": "580196f8"
+    },
+    {
+      "ram_address": "0x23a948",
+      "len": 4,
+      "old": "96f83119",
+      "new": "4ff0ff01"
+    }
+  ],
+  "status": "OFFLINE-EMULATED ONLY -- not yet tested on physical hardware"
+}

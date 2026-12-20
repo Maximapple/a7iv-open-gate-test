@@ -712,6 +712,20 @@ DESIGN_LIBS["ibisroll_a7iv_v1"] = {
     16: ("libJit_level16_ibisroll_a7iv_v1.so", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e"),
     17: ("libJit_level17_ibisroll_a7iv_v1.so", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b"),
 }
+# FX2-style AWB priority & third-party lens AF filter bypass (cpapp-b.bin volatile RAM only; OFFLINE-EMULATED ONLY).
+DESIGN_LIBS["awbprio97_a7iv_v1"] = {
+    16: ("libJit_level16_awbprio97_a7iv_v1.so", "31512e0f900df09a55db5748e3c61e407c98778bbeec3661013d1f8a6a8b44ab"),
+    17: ("libJit_level17_awbprio97_a7iv_v1.so", "37df77007932093981d213e3fe6929e2fa42185601d346eef55a4bc2c297e8c0"),
+}
+DESIGN_LIBS["awbprio88_a7iv_v1"] = {
+    16: ("libJit_level16_awbprio88_a7iv_v1.so", "837a79378cfdd17947ffd2338bf52251d90ba852e7ab0fc65de17c443a0f24b3"),
+    17: ("libJit_level17_awbprio88_a7iv_v1.so", "01dfe9e78216525e0e061df332cb42d890aa6f84750177078845c8367a17601f"),
+}
+DESIGN_LIBS["lensaf_a7iv_v1"] = {
+    16: ("libJit_level16_lensaf_a7iv_v1.so", "d9723a8d8caf3f37129ddceef85e91d2d76551e781f791b0bcb9e66c1c883078"),
+    17: ("libJit_level17_lensaf_a7iv_v1.so", "3488080e03359a7f245630ec87259457f65139917d92d2931b4a36dea657b2dd"),
+}
+
 # shutterangle3_a7iv_v1 (contrib/a7iv/shutterangle3): True Shutter Angle 3.0 in appFw.so
 # (RX cave at 0x016d3000..0x016d3a40 in dead .rela.dyn ABS64 tail + 15 code hooks, RW state at 0x08f50000).
 # Auto-syncs across File Format / Movie FPS / S&Q FPS, C1 toggles Angle <-> Time in Movie/S&Q S/M/Flex Tv manual,

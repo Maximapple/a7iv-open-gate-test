@@ -160,4 +160,10 @@ Contributors keep the copyright in their own contributions (see NOTICE). Not aff
 
 > **OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
 
-Optional, strictly RAM-only coprocessor step (`readcheck.c` LEVEL 16 apply / LEVEL 17 put back) that makes `cp_Mount_IsModelIdFiltered` always return `0` (ILCE-7M4 6.02, site `0x997618`, `43f27470` -> `00207047`, 12 callers). Zero flash writes; cleared on battery pull / cold boot. See [`contrib/a7iv/lensaf/README.md`](contrib/a7iv/lensaf/README.md).
+Optional, strictly RAM-only coprocessor step (`readcheck.c` LEVEL 16 apply / LEVEL 17 put back) that makes `cp_Mount_IsModelIdFiltered` always return `0` (ILCE-7M4 6.02, site `0x997618`, `43f27470` -> `00207047`, 12 callers). Zero flash writes; cleared on battery pull / cold boot. Wired as `open_gate_apply.py --lenscompat-only` / `--lenscompat-putback` (`libJit_level{16,17}_lensaf_a7iv_v1.so`). No guarantee of faster AF, burst fps, or first-party parity. See [`contrib/a7iv/lensaf/README.md`](contrib/a7iv/lensaf/README.md).
+
+## Optional: FX2-Style AWB Priority (`awbprio97_a7iv_v1` / `awbprio88_a7iv_v1`)
+
+> **OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
+
+Volatile `cpapp-b.bin` RX `LDRB.W` overrides (`0x23a93e` White / `0x23a948` Ambience, 3 aligned 4-byte words; zero BK4/backup writes). `open_gate_apply.py --awbprio-only` (`erlla-97` `-1/0/97`, default, Erlla M10 custom tuning) or `--awbprio-88-only` (`fx2-stock-88` `-1/0/88`, exact official `ILME-FX2 1.01` BK4 factory values), with `--awbprio-putback` / `--awbprio-88-putback`. No guarantee of improved white balance in every scene.

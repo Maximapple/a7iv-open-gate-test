@@ -261,6 +261,26 @@ DDX_NOTES = [
 ]
 # 4-Axis Anamorphic IBIS Roll Lock (contrib/a7iv/ibisroll): 5 DMA words in cpapp-b.bin (Pitch/Yaw/X/Y preserved).
 # OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+AWBPRIO97 = (16, "awbprio97_a7iv_v1", "31512e0f900df09a55db5748e3c61e407c98778bbeec3661013d1f8a6a8b44ab", "level1617",
+             "apply awbprio97_a7iv_v1 (FX2-style AWB priority erlla-97: -1/0/97, volatile CP RX only; OFFLINE-EMULATED ONLY)")
+AWBPRIO97_PB = (17, "awbprio97_a7iv_v1", "37df77007932093981d213e3fe6929e2fa42185601d346eef55a4bc2c297e8c0", "level1617",
+                "put back awbprio97_a7iv_v1 (restore stock AWB priority LDRB.W sites)")
+AWBPRIO88 = (16, "awbprio88_a7iv_v1", "837a79378cfdd17947ffd2338bf52251d90ba852e7ab0fc65de17c443a0f24b3", "level1617",
+             "apply awbprio88_a7iv_v1 (FX2-style AWB priority fx2-stock-88: -1/0/88, exact FX2 1.01 BK4 factory; OFFLINE-EMULATED ONLY)")
+AWBPRIO88_PB = (17, "awbprio88_a7iv_v1", "01dfe9e78216525e0e061df332cb42d890aa6f84750177078845c8367a17601f", "level1617",
+                "put back awbprio88_a7iv_v1 (restore stock AWB priority LDRB.W sites)")
+LENSCOMPAT = (16, "lensaf_a7iv_v1", "d9723a8d8caf3f37129ddceef85e91d2d76551e781f791b0bcb9e66c1c883078", "level1617",
+              "apply lensaf_a7iv_v1 (third-party lens AF filter bypass, 4B volatile CP RAM; OFFLINE-EMULATED ONLY; no guarantee of faster AF/fps)")
+LENSCOMPAT_PB = (17, "lensaf_a7iv_v1", "3488080e03359a7f245630ec87259457f65139917d92d2931b4a36dea657b2dd", "level1617",
+                 "put back lensaf_a7iv_v1 (restore stock cp_Mount_IsModelIdFiltered)")
+AWBPRIO_NOTES = [
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. No guarantee of improved white balance in every scene.",
+    "Volatile CP RX LDRB.W overrides (zero BK4/backup writes). FX2 1.01 stock is -1/0/88; -1/0/97 (default) is Erlla M10 custom tuning.",
+]
+LENSCOMPAT_NOTES = [
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. No guarantee of faster AF, burst fps, or first-party parity.",
+    "4-byte volatile CP RAM bypass of cp_Mount_IsModelIdFiltered (0x997618); zero flash/backup writes.",
+]
 IBIS_ROLL_LOCK = (16, "ibisroll_a7iv_v1", "09ad869b7951864827c4efc1a72d272836134c0e19bd95f7220834d23f9ab07e", "level1617",
                   "apply ibisroll_a7iv_v1 (4-Axis Anamorphic IBIS Roll Lock: 5 cpapp-b.bin DMA words; offline-emulated only)")
 IBIS_ROLL_LOCK_PB = (17, "ibisroll_a7iv_v1", "d6e59310e887056958bb327164541fb1a6d2ad7b3423dcf9c9bac5741f10d93b", "level1617",
@@ -877,6 +897,18 @@ def nr_standalone(putback, argv):
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def _simple_cp_standalone(putback, argv, step_on, step_pb, label, notes):
+    return _feature_standalone(
+        putback, argv, apply_step=step_on, pb_step=step_pb,
+        title_apply="Sony A7 IV (firmware %s) — %s (OFFLINE-EMULATED ONLY)" % (FIRMWARE, label),
+        title_pb="Sony A7 IV (firmware %s) — put back %s" % (FIRMWARE, label),
+        ram_desc="This writes TEMPORARY bytes into coprocessor RAM via DMA (zero flash/backup writes).",
+        notes=notes,
+        done_apply="DONE: %s APPLIED (RAM only)." % label,
+        done_pb="DONE: %s PUT BACK." % label,
+    )
+
+
 def ibisroll_standalone(putback, argv):
     """Standalone apply (--ibis-roll-lock-only) or putback (--ibis-roll-lock-putback) of ibisroll_a7iv_v1."""
     return _feature_standalone(
@@ -1100,6 +1132,15 @@ def main():
         if "--ff4k60-58k50-only" in sys.argv[1:] and "--ff4k60-58k50-putback" in sys.argv[1:]:
             raise SystemExit("--ff4k60-58k50-only and --ff4k60-58k50-putback do not go together. Nothing was sent.")
         return ff4k60_standalone("--ff4k60-58k50-putback" in sys.argv[1:], sys.argv[1:])
+    for flag_on, flag_pb, s_on, s_pb, lbl, notes in (
+        ("--awbprio-only", "--awbprio-putback", AWBPRIO97, AWBPRIO97_PB, "FX2-style AWB priority (erlla-97: -1/0/97)", AWBPRIO_NOTES),
+        ("--awbprio-88-only", "--awbprio-88-putback", AWBPRIO88, AWBPRIO88_PB, "FX2-style AWB priority (fx2-stock-88: -1/0/88)", AWBPRIO_NOTES),
+        ("--lenscompat-only", "--lenscompat-putback", LENSCOMPAT, LENSCOMPAT_PB, "third-party lens AF filter bypass", LENSCOMPAT_NOTES),
+    ):
+        if flag_on in sys.argv[1:] or flag_pb in sys.argv[1:]:
+            if flag_on in sys.argv[1:] and flag_pb in sys.argv[1:]:
+                raise SystemExit("%s and %s do not go together. Nothing was sent." % (flag_on, flag_pb))
+            return _simple_cp_standalone(flag_pb in sys.argv[1:], sys.argv[1:], s_on, s_pb, lbl, notes)
     if "--ibis-roll-lock-only" in sys.argv[1:] or "--ibis-roll-lock-putback" in sys.argv[1:]:
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
