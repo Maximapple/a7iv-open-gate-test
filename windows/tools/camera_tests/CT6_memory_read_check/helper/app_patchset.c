@@ -121,7 +121,7 @@ static void hex64(struct output *o, u64 v)
     text(o, buf);
 }
 
-static char maps_buf[65536];
+static char maps_buf[262144];
 static u64 maps_len = 0;
 
 static u64 parse_hex(const char **pp)

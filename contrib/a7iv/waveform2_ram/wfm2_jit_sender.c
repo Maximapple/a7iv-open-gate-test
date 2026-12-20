@@ -94,7 +94,7 @@ static i64 sys_munmap(u64 addr, u64 len) { return sc6(NR_munmap, (i64)addr, (i64
 static i64 sys_mprotect(u64 addr, u64 len, int prot) { return sc6(NR_mprotect, (i64)addr, (i64)len, prot, 0, 0, 0); }
 
 static int out_fd = -1;
-static char maps_buf[65536];
+static char maps_buf[262144];
 static u64 maps_len = 0;
 
 static void put_buf(const char *s, u64 n) {

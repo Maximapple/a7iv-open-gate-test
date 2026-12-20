@@ -74,7 +74,7 @@ static void put_hex64(u64 v) {
     put_buf(b, 18);
 }
 
-static char maps_buf[65536];
+static char maps_buf[262144];
 static u64 maps_len = 0;
 
 static u64 parse_hex(const char **pp) {
