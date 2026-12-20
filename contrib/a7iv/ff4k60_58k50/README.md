@@ -5,7 +5,7 @@
 100% volatile RAM-only implementation for the Sony A7 IV (`ILCE-7M4`, firmware `6.02`):
 - **Uncropped Full-Frame 4K 60p / 50p (`0x5002`, plan `0xA8`)**: full-sensor readout for 60p/50p 4K (3840x2160) with Erlla SplitEE (`hs4k_splitee.c`) and full DDX defect-pixel projection (`hs4k_ddx.c`).
 - **3.5K Open Gate 60p / 50p (`0x5002`, plan `0xA6`)**: 3456x2304 (3:2) active readout, 3456px `libmpr.so` container width rewrite, and tracking LCD 3:2 gate (`0x129930`).
-- **3.5K High-Definition 60p / 50p (`0x5002`, plan `0xA7`)**: 3456x1944 (16:9) full-width readout with 3456px `libmpr.so` container width rewrite.
+- **3.5K High-Definition 60p / 50p (`0x5002`, plan `0xA7`)**: 1920x1080 (16:9) oversampled output from 3504x1972 full-width readout (`0x04380780` in `cpapp-b.bin`).
 - **5.8K PAL 50p (`0x0882`, plan `0xA9`) & 5.8K PAL C60 50p (`0x0882`, plan `0xAA`)**: catalog attachment (`hs58k_catalog.c`), `ZafSgcTable`, and SLVS-EC policy hook (`0x3459BC`).
 
 ## Safety & RAM-Only Guarantees
