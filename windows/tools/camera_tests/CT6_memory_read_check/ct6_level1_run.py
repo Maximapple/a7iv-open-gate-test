@@ -718,6 +718,24 @@ DESIGN_LIBS["shutterangle3_a7iv_v1"] = {
     37: ("libJit_level37_shutterangle3_a7iv_v1.so", "e09fa75397ab6a68c557a65dd84a805fb5c75e8f2ec870fbeaec78e906e3cae0"),
     38: ("libJit_level38_shutterangle3_a7iv_v1.so", "4a357fac5f4d5cc2475404e57cfe7968530acdb25fcb5d2fe5ef016b3f5b0d26"),
 }
+
+# Cine EI bundle (contrib/a7iv/cineei): bkclamp3_a7iv_v1 + ceiiso_a7iv_v1 + cineei2_a7iv_v1 in appFw.so RAM.
+# OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+DESIGN_LIBS["bkclamp3_a7iv_v1"] = {
+    36: ("libJit_level36_bkclamp3_a7iv_v1.so", "58f1a048cc6cd54fef8b699901c8e3fdd933c35dda26fc871c9e119586635d93"),
+    37: ("libJit_level37_bkclamp3_a7iv_v1.so", "6f3d87b43cca9c9aa26706aa26e0757a437661e1fc6cbe9b03439df47a7c4997"),
+    38: ("libJit_level38_bkclamp3_a7iv_v1.so", "ea969d330180bac4be67dc5554e68346660fd95b89d4dcdc82cc036c41f44d5e"),
+}
+DESIGN_LIBS["ceiiso_a7iv_v1"] = {
+    36: ("libJit_level36_ceiiso_a7iv_v1.so", "9108f317daadfddb28ddd1ebfeb16a1d966dac42dfea1a85be531bc39ab41084"),
+    37: ("libJit_level37_ceiiso_a7iv_v1.so", "a00b2c07bc90d2dc2fb701a040b6200d0eab1f57312f500f5d929065a0de28f5"),
+    38: ("libJit_level38_ceiiso_a7iv_v1.so", "077657204b2d77390dd1542e5cf78d1bebb4d811a679a51e413937ca2fc185de"),
+}
+DESIGN_LIBS["cineei2_a7iv_v1"] = {
+    36: ("libJit_level36_cineei2_a7iv_v1.so", "fe8a32713e4a065c8f277048d89d26973796bf689fe96fc17e3c31a247cc0754"),
+    37: ("libJit_level37_cineei2_a7iv_v1.so", "b223a18499fbbc4a43e24dbd8471ebfc94bb3444758cc54bf00e492f0671fd24"),
+    38: ("libJit_level38_cineei2_a7iv_v1.so", "06fe3c999f88ec8459863003e55ef7c736a07122f9381b486670e5cbf8b3fdd9"),
+}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]

@@ -1,0 +1,98 @@
+{
+ "design": "ceiiso_a7iv_v1",
+ "build": "a7iv_602",
+ "camera": "A7 IV (ILCE-7M4), firmware 6.02",
+ "title": "Cine EI forces sensor ISO to Base ISO (800/2500) on A7 IV 6.02 (OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware)",
+ "source": "ported from ceiiso_a6700_v1 / ceiiso_c2_v1 using A7 IV 6.02 col 18 DOC rule slot",
+ "artifact_sha256": {
+  "appFw.so": "1e1b9202eaa69198f20df03dbfdab2f103b206cc4ebcd2e7bd817e6a710018a2"
+ },
+ "lib": "appFw.so",
+ "table_va": "0x5b28bd8",
+ "rule_obj": "0x51aa170",
+ "src_col": 18,
+ "dst_col": 19,
+ "src_va": "0x5b28c68",
+ "src_addend": "0x51fd750",
+ "dst_va": "0x5b28c70",
+ "guards": [
+  {
+   "va": "0x5b28c68",
+   "kind": "rel_ptr",
+   "val": "0x51fd750",
+   "note": "tbl[18] (DOC 800/2500)"
+  },
+  {
+   "va": "0x51aa170",
+   "kind": "rel_ptr",
+   "val": "0x5b28bd8",
+   "note": "rule_obj.table_ptr"
+  },
+  {
+   "va": "0x51aa178",
+   "kind": "u64",
+   "val": "0x77000003aa",
+   "note": "rule_obj.tag"
+  },
+  {
+   "va": "0x5b28bd8",
+   "kind": "u64",
+   "val": "0x0",
+   "note": "tbl[0]"
+  },
+  {
+   "va": "0x5b28be0",
+   "kind": "rel_ptr",
+   "val": "0x51fd760",
+   "note": "tbl[1]"
+  },
+  {
+   "va": "0x5b28be8",
+   "kind": "rel_ptr",
+   "val": "0x52068f0",
+   "note": "tbl[2]"
+  },
+  {
+   "va": "0x5b28bf0",
+   "kind": "u64",
+   "val": "0x0",
+   "note": "tbl[3]"
+  },
+  {
+   "va": "0x5b28c18",
+   "kind": "u64",
+   "val": "0x0",
+   "note": "tbl[8]"
+  },
+  {
+   "va": "0x5b28c20",
+   "kind": "u64",
+   "val": "0x0",
+   "note": "tbl[9]"
+  },
+  {
+   "va": "0x5b28c28",
+   "kind": "u64",
+   "val": "0x0",
+   "note": "tbl[10]"
+  },
+  {
+   "va": "0x5b28c60",
+   "kind": "u64",
+   "val": "0x0",
+   "note": "tbl[17]"
+  }
+ ],
+ "patches": [
+  {
+   "binary": "appFw.so",
+   "kind": "D-ptr",
+   "file_off": "0x5b18c70",
+   "va": "0x5b28c70",
+   "old": "0000000000000000",
+   "new": "<lo+0x51fd750>",
+   "code": false,
+   "note": "tbl[19] (SL) := live pointer from tbl[18] (DOC 800/2500)"
+  }
+ ]
+}

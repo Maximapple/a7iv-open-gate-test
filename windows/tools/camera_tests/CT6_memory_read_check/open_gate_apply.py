@@ -38,6 +38,9 @@ All the steps go to the camera in ONE USB connection (one_session.py): no unplug
     --shutter-angle           append True Shutter Angle 3.0 (shutterangle3_a7iv_v1, level 37; OFFLINE-EMULATED ONLY)
     --shutter-angle-only      apply only shutterangle3_a7iv_v1 (level 37; standalone or on top of open-gate state)
     --shutter-angle-putback   put back shutterangle3_a7iv_v1 (level 38; restores 15 appFw.so hooks & zeroes cave)
+    --cineei                  append Cine EI / Base ISO (800/2500) / Exposure Index bundle (bkclamp3 + ceiiso + cineei2; OFFLINE-EMULATED ONLY)
+    --cineei-only             apply only the 3-step Cine EI bundle (standalone or with --check / --putback)
+    --cineei-putback          put back the 3-step Cine EI bundle in reverse order (cineei2 -> ceiiso -> bkclamp3)
     --size       6912x2880 (NTSC or PAL), or PAL only 5760x4224 / 6144x3968 / 6144x4096 / 6528x4224 / 6528x4288 (ran on a PAL FX2)
     --si         XAVC S-I 4K (All-Intra) as well (4K or 5.7K)          --si-hevc   XAVC S-I 4K recorded as HEVC, I pictures only
     --hevc25     PAL only: XAVC S 4K 25p 4:2:2 10-bit records HEVC (H.265) (two code words)
@@ -274,6 +277,30 @@ SHUTTERANGLE3_PB = (38, "shutterangle3_a7iv_v1", "4a357fac5f4d5cc2475404e57cfe79
 SHUTTERANGLE3_NOTES = [
     "True Shutter Angle 3.0 (shutterangle3_a7iv_v1): Movie S/M, S&Q S/M, and Flexible Exposure Tv manual lock shutter angle (180deg default; C1 toggles Angle <-> Time).",
     "Auto-adjusts shutter speed on File Format, Movie FPS, and S&Q FPS changes; renders degree symbol on OSD & FooterTouch.",
+]
+# Cine EI bundle (contrib/a7iv/cineei): bkclamp3_a7iv_v1 + ceiiso_a7iv_v1 + cineei2_a7iv_v1 in appFw.so RAM (100% volatile RAM-only).
+# OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+BKCLAMP3_CHECK = (36, "bkclamp3_a7iv_v1", "58f1a048cc6cd54fef8b699901c8e3fdd933c35dda26fc871c9e119586635d93", "level3638",
+                  "check bkclamp3 Backup_write clamp sites (12 guards + 16 sites in appFw.so, read-only)")
+CEIISO_CHECK = (36, "ceiiso_a7iv_v1", "9108f317daadfddb28ddd1ebfeb16a1d966dac42dfea1a85be531bc39ab41084", "level3638",
+                "check ceiiso column-19 ISO rule slot 0x05B28C70 in appFw.so (read-only)")
+CINEEI_CHECK = (36, "cineei2_a7iv_v1", "fe8a32713e4a065c8f277048d89d26973796bf689fe96fc17e3c31a247cc0754", "level3638",
+                "check Cine EI sites (RX cave/4 hooks/6 preds/62 UI bytes/76 ctrs/113 cells in appFw.so, read-only)")
+BKCLAMP3_APPLY = (37, "bkclamp3_a7iv_v1", "6f3d87b43cca9c9aa26706aa26e0757a437661e1fc6cbe9b03439df47a7c4997", "level3638",
+                  "apply bkclamp3 (Backup_write@PLT clamp 0x01716A40 -> cave 0x016EC020, slots 0x08F54000..0x08F54018)")
+CEIISO_APPLY = (37, "ceiiso_a7iv_v1", "a00b2c07bc90d2dc2fb701a040b6200d0eab1f57312f500f5d929065a0de28f5", "level3638",
+                "apply ceiiso (SL col-19 slot 0x05B28C70 := live DOC col-18 800/2500 slot 0x05B28C68)")
+CINEEI_APPLY = (37, "cineei2_a7iv_v1", "b223a18499fbbc4a43e24dbd8471ebfc94bb3444758cc54bf00e492f0671fd24", "level3638",
+                "apply Cine EI / Cine EI Quick / Base ISO (800/2500) / Exposure Index in appFw.so (cave 0x016EB3C0, undo 0x08F55000)")
+CINEEI_PB = (38, "cineei2_a7iv_v1", "06fe3c999f88ec8459863003e55ef7c736a07122f9381b486670e5cbf8b3fdd9", "level3638",
+             "put back Cine EI / Base ISO / Exposure Index (clamps RAM Log Shooting <= 1 & Base ISO -> 0 first)")
+CEIISO_PB = (38, "ceiiso_a7iv_v1", "077657204b2d77390dd1542e5cf78d1bebb4d811a679a51e413937ca2fc185de", "level3638",
+             "put back ceiiso SL col-19 ISO rule slot 0x05B28C70 -> 0")
+BKCLAMP3_PB = (38, "bkclamp3_a7iv_v1", "ea969d330180bac4be67dc5554e68346660fd95b89d4dcdc82cc036c41f44d5e", "level3638",
+               "put back bkclamp3 Backup_write@PLT clamp (restores stub word first, then RX cave)")
+CINEEI_NOTES = [
+    "Cine EI bundle (bkclamp3_a7iv_v1 + ceiiso_a7iv_v1 + cineei2_a7iv_v1): enables Cine EI, Cine EI Quick, Base ISO (800/2500), and Exposure Index.",
+    "Forces sensor base ISO 800/2500 (col 18 DOC -> col 19 SL) in sequences and clamps Log Shooting (0x02CF1443/4 -> <=1) and Base ISO (0x02CF1449/A -> 0) Backup writes.",
     "100% volatile RAM-only; a cold boot restores stock.",
     "OFFLINE-EMULATED ONLY — not yet tested on physical hardware.",
 ]
@@ -906,6 +933,76 @@ def _feature_standalone(putback, argv, *, apply_step, pb_step, title_apply, titl
     say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
 
 
+def cineei_standalone(putback, argv):
+    """Standalone apply (--cineei-only), read-only check (--cineei-only --check), or putback (--cineei-putback) of bkclamp3 + ceiiso + cineei2."""
+    check_only = "--check" in argv
+    replug = "--replug" in argv
+    if putback:
+        steps = [CINEEI_PB, CEIISO_PB, BKCLAMP3_PB]
+        title = "Sony A7 IV (firmware %s) — put back Cine EI / Base ISO / Exposure Index" % FIRMWARE
+    elif check_only:
+        steps = [BKCLAMP3_CHECK, CEIISO_CHECK, CINEEI_CHECK]
+        title = "Sony A7 IV (firmware %s) — check Cine EI / Base ISO sites (read-only)" % FIRMWARE
+    else:
+        steps = [BKCLAMP3_APPLY, CEIISO_APPLY, CINEEI_APPLY]
+        title = "Sony A7 IV (firmware %s) — Cine EI / Base ISO (800/2500) / Exposure Index (OFFLINE-EMULATED ONLY)" % FIRMWARE
+    if "--selftest" in argv:
+        return offline("--selftest", steps, one=not replug)
+    if "--dry-run" in argv:
+        return offline("--dry-run", steps, one=not replug)
+    say(title)
+    say("-" * 78)
+    say()
+    say("This %s appFw.so main-processor RAM in %d steps (%s)." % (
+        "reads (writes nothing)" if check_only else "writes TEMPORARY bytes into",
+        len(steps),
+        "one USB session per step, with a replug in between" if replug else "all in ONE USB session"))
+    say("Nothing is written to flash. A cold boot (battery out for 10 seconds) returns the camera to stock.")
+    say()
+    for line in CINEEI_NOTES:
+        say("  - " + line)
+    if putback:
+        say("  - Putback order: cineei2 (level 38, clamps RAM <= 1 / 0) -> ceiiso (level 38) -> bkclamp3 (level 38).")
+    elif check_only:
+        say("  - Read-only check (level 36): verifies all three components without writing.")
+    else:
+        say("  - Apply order: bkclamp3 (level 37, Backup_write safety clamp FIRST) -> ceiiso (level 37) -> cineei2 (level 37).")
+    say()
+    check_libraries(steps)
+    shown = input("Type the firmware version the camera shows (Menu > Setup > Version): ").strip()
+    if shown != FIRMWARE:
+        raise SystemExit("This is only for firmware %s. Nothing was sent." % FIRMWARE)
+    if not check_only and input("Type YES to write these temporary settings to the camera: ").strip() != "YES":
+        raise SystemExit("Not confirmed. Nothing was sent.")
+    clear = last_result_sha()
+    if not replug:
+        one_session_apply(steps, shown, "ALL", clear)
+    else:
+        for n, (level, design, sha, facts_key, what) in enumerate(steps, 1):
+            try:
+                ready = wait_for_drive(first=(n == 1))
+            except KeyboardInterrupt:
+                ready = False
+            if not ready:
+                say()
+                say("STOPPED before step %d: the camera did not show as a USB drive." % n)
+                say(COLD_BOOT)
+                raise SystemExit(1)
+            ok, text, got = run_step(n, len(steps), level, design, sha, facts_key, what, shown, clear)
+            if got:
+                clear = got
+            if not ok:
+                say()
+                say("STOPPED at step %d: %s" % (n, text))
+                say(COLD_BOOT)
+                raise SystemExit(1)
+    say()
+    say("=" * 78)
+    say("DONE: Cine EI bundle PUT BACK." if putback else "DONE: Cine EI check finished." if check_only else "DONE: Cine EI bundle APPLIED (RAM only).")
+    say("=" * 78)
+    say("Unplug USB. A cold boot (battery out for 10 seconds) also restores stock.")
+
+
 def main():
     for line in CREDIT:                                                     # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
@@ -918,6 +1015,13 @@ def main():
         if "--ibis-roll-lock-only" in sys.argv[1:] and "--ibis-roll-lock-putback" in sys.argv[1:]:
             raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
         return ibisroll_standalone("--ibis-roll-lock-putback" in sys.argv[1:], sys.argv[1:])
+    if "--cineei-only" in sys.argv[1:] or "--cineei-putback" in sys.argv[1:]:
+        if "--cineei-only" in sys.argv[1:] and "--cineei-putback" in sys.argv[1:]:
+            raise SystemExit("--cineei-only and --cineei-putback do not go together. Nothing was sent.")
+        putback = "--cineei-putback" in sys.argv[1:] or "--putback" in sys.argv[1:]
+        if putback and "--check" in sys.argv[1:]:
+            raise SystemExit("--check and putback do not go together. Nothing was sent.")
+        return cineei_standalone(putback, sys.argv[1:])
     if "--ddx-fix-only" in sys.argv[1:] or "--ddx-fix-putback" in sys.argv[1:]:
         if "--ddx-fix-only" in sys.argv[1:] and "--ddx-fix-putback" in sys.argv[1:]:
             raise SystemExit("--ddx-fix-only and --ddx-fix-putback do not go together. Nothing was sent.")
@@ -980,6 +1084,7 @@ def main():
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (big6_v1; ran on an A7 IV: works)")
     ap.add_argument("--ibis-roll-lock", action="store_true", help="append 4-axis Anamorphic IBIS Roll Lock (ibisroll_a7iv_v1, level 16; OFFLINE-EMULATED ONLY)")
     ap.add_argument("--shutter-angle", action="store_true", help="append True Shutter Angle 3.0 (shutterangle3_a7iv_v1, level 37; OFFLINE-EMULATED ONLY)")
+    ap.add_argument("--cineei", action="store_true", help="append Cine EI / Base ISO (800/2500) / Exposure Index bundle (bkclamp3 + ceiiso + cineei2, level 37; OFFLINE-EMULATED ONLY)")
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the "
                                                           "cable in between. Without it every step goes in ONE USB session (since 2026-11-29)")
     ap.add_argument("--ntsc", action="store_true", help="the camera's NTSC/PAL Selector is on NTSC (24p); without --ntsc or --pal the script asks")
@@ -1106,9 +1211,10 @@ def main():
         dsq_extra = [DSQ_MENU] if args.dsq_menu else []
         ibis_extra = [IBIS_ROLL_LOCK] if args.ibis_roll_lock else []
         shutter_extra = [SHUTTERANGLE3] if args.shutter_angle else []
+        cineei_extra = [BKCLAMP3_APPLY, CEIISO_APPLY, CINEEI_APPLY] if args.cineei else []
         big6_extra = [BIG6] if args.big6 else []                                    # last, as in the real run
         return offline("--dry-run" if args.dry_run else "--selftest",
-                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + shutter_extra + big6_extra,
+                       for_family(steps + nr_extra, "PAL" if args.pal or st.get("pal_only") or st.get("pal_size") or args.hevc25 else "NTSC") + ddx_extra + dsq_extra + ibis_extra + shutter_extra + cineei_extra + big6_extra,
                        one=not args.replug)
 
     say(st["title"])
@@ -1132,6 +1238,9 @@ def main():
     if args.shutter_angle:
         tail.append(SHUTTERANGLE3)
         st = dict(st, notes=st["notes"] + SHUTTERANGLE3_NOTES)
+    if args.cineei:
+        tail.extend([BKCLAMP3_APPLY, CEIISO_APPLY, CINEEI_APPLY])
+        st = dict(st, notes=st["notes"] + CINEEI_NOTES)
     if args.big6:
         tail.append(BIG6)                                                           # last: nothing depends on it
     if st.get("ntsc_only") and family != "NTSC":
