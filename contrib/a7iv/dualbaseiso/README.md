@@ -19,7 +19,8 @@ Volatile RAM-only patch for Sony ILCE-7M4 firmware `6.02` (`appFw.so`, SHA-256 `
 - **Disjoint cave / RW state / PLT chain**:
   - RX cave: `0x0170B010..0x0170B810` (dead `.rela.dyn` `R_AARCH64_RELATIVE` `0x101` 0-addend records).
   - RW state: `0x08F5F700..0x08F5F740` (64 B inside `PT_LOAD[1]` zero-BSS).
-  - Sibling chain: PLT+8 (0x01716a48), disjoint from cine-ei (PLT+0) and camid (PLT+4); cave disjoint from camid (0x016d2820), cine-ei (0x016eb3c0/0x016ec020), aspect-markers (0x016f1018).
+  - Sibling chain: PLT+8 (`0x01716a48`), non-overlapping write from cine-ei (`PLT+0`, `0x01716a40`) and camid (`PLT+4`); cave disjoint from camid (`0x016d2820`), cine-ei (`0x016eb3c0`/`0x016ec020`), aspect-markers (`0x016f1018`).
+  - **Strict LIFO ordering with `bkclamp3` (`cineei`):** `bkclamp3` carries a read-only `kind=0` guard over `0x01716a44..0x01716a50` (expecting stock bytes), whereas `dualbaseiso` does not guard `0x01716a40`. Apply **`cineei` (`bkclamp3`) first, then `dualbaseiso` (`q37`)**; put back **`dualbaseiso` (`q38`) first, then `cineei-putback` (`bkclamp3`)**.
 - **Pinned steps**: `libJit_a7iv_q36.so` (check), `libJit_a7iv_q37.so` (apply), `libJit_a7iv_q38.so` (putback).
 
 ## Verify

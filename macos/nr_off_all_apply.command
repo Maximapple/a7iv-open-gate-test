@@ -1,8 +1,8 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-3.0-only. Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 # Sony A7 IV (firmware 6.02): switch temporal 3DNR (nrvoff_v1), spatial CamNrs + high-ISO limiter LIM28 (nrslim28off_v1) OFF.
-# LIM28 (S_LIM28_ONOFF 0x1a3918b) is offline-emulated on 6.02 - NOT YET RUN ON PHYSICAL A7 IV HARDWARE. Chroma stays on (nr_chroma_off_apply).
-# The camera SAVES the temporal and chroma switches in its settings store: a cold boot does NOT undo them. Back to stock: nr_restore_stock (then the saving sequence it prints).
+# LIM28 (S_LIM28_ONOFF 0x1a3918b) is offline-emulated on 6.02 - NOT YET RUN ON PHYSICAL A7 IV HARDWARE.
+# The camera SAVES the temporal switch in its settings store: a cold boot does NOT undo it. Back to stock: nr_off_all_putback (then the saving sequence it prints).
 VERSION="2.4"
 printf '\033]0;%s\007' "A7 IV noise reduction + LIM28 off (full NR off) - kit $VERSION"
 echo "==== A7 IV noise reduction + LIM28 off (full NR off), kit $VERSION ===="
