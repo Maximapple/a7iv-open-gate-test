@@ -1,0 +1,288 @@
+{
+ "design": "ogfilesih2560_a7iv_v1",
+ "camera": "A7 IV 6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "artifact_sha256": {
+  "libmpr.so": "1a7a8007828810f948eb4fb95b9a269176355553a69977f6d8f2ae59516f5532",
+  "av-cam.bin": "d70ea2d700bc5fb7aa1bcfdb46eb5adb45e7d8ed703f2167fb7526f89d177d3f"
+ },
+ "libmpr_load0": "0x2e9e44",
+ "jt_width": 2,
+ "desc_tail_off": "0x78",
+ "sites": 30,
+ "libmpr_sites": 2,
+ "avcam_sites": 28,
+ "guards": 13,
+ "patches": [
+  {
+   "binary": "libmpr.so",
+   "kind": "L1-comb",
+   "file_off": "0x2d3390",
+   "old": "00000000000f7008",
+   "new": "01000000000f000a",
+   "note": "g_videoParamComb row 9 (XAVC S-I 4K): AVC -> HEVC, 3840x2160 -> 3840x2560",
+   "code": false
+  },
+  {
+   "binary": "libmpr.so",
+   "kind": "L5-track",
+   "file_off": "0x2db5d8",
+   "old": "7600",
+   "new": "6c00",
+   "note": "MP4 track jump table row 9: 0x0076 -> 0x006c (hvc1 4:2:2 10-bit)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x3878cc",
+   "old": "18000000",
+   "new": "0e000000",
+   "note": "desc key 105205: format 0x18 -> 0x0e (HEVC_MP4)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x3878f0",
+   "old": "00000000f59a0100ffffffff00000000",
+   "new": "01000000258a0100ffffffff01000000",
+   "note": "desc key 105205 -> 100901",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387908",
+   "old": "08000000",
+   "new": "06000000",
+   "note": "desc key 105205: CreateCh +0x3c 8 -> 6",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387944",
+   "old": "020000000000000f7008010201000004",
+   "new": "020001000000000f000a010202010004",
+   "note": "desc key 105205: EncCdMode/3840x2560/HEVC/PredMode",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38795c",
+   "old": "18000000",
+   "new": "0e000000",
+   "note": "desc key 105206: format 0x18 -> 0x0e (HEVC_MP4)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387980",
+   "old": "00000000f69a0100ffffffff00000000",
+   "new": "01000000888a0100ffffffff01000000",
+   "note": "desc key 105206 -> 101000",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387998",
+   "old": "08000000",
+   "new": "06000000",
+   "note": "desc key 105206: CreateCh +0x3c 8 -> 6",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x3879d4",
+   "old": "020000000000000f7008010201000004",
+   "new": "020001000000000f000a010202010004",
+   "note": "desc key 105206: EncCdMode/3840x2560/HEVC/PredMode",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387a7c",
+   "old": "18000000",
+   "new": "0e000000",
+   "note": "desc key 105208: format 0x18 -> 0x0e (HEVC_MP4)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387aa0",
+   "old": "00000000f89a0100ffffffff00000000",
+   "new": "01000000258a0100ffffffff01000000",
+   "note": "desc key 105208 -> 100901",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387ab8",
+   "old": "07000000",
+   "new": "06000000",
+   "note": "desc key 105208: CreateCh +0x3c 7 -> 6",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387af4",
+   "old": "020000000000000f7008010201000004",
+   "new": "020001000000000f000a010202010004",
+   "note": "desc key 105208: EncCdMode/3840x2560/HEVC/PredMode",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387b0c",
+   "old": "18000000",
+   "new": "0e000000",
+   "note": "desc key 105209: format 0x18 -> 0x0e (HEVC_MP4)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387b30",
+   "old": "00000000f99a0100ffffffff00000000",
+   "new": "01000000888a0100ffffffff01000000",
+   "note": "desc key 105209 -> 101000",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387b48",
+   "old": "07000000",
+   "new": "06000000",
+   "note": "desc key 105209: CreateCh +0x3c 7 -> 6",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x387b84",
+   "old": "020000000000000f7008010201000004",
+   "new": "020001000000000f000a010202010004",
+   "note": "desc key 105209: EncCdMode/3840x2560/HEVC/PredMode",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b8fd0",
+   "old": "8016a80c",
+   "new": "000f000a",
+   "note": "profile p100901 (25p): raster +0x04 5760x3240 -> 3840x2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b9000",
+   "old": "80160000a80c0000",
+   "new": "000f0000000a0000",
+   "note": "profile p100901 (25p): raster +0x34 -> 3840x2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b9018",
+   "old": "c021",
+   "new": "8016",
+   "note": "profile p100901 (25p): +0x4c 8640 -> 5760",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b9022",
+   "old": "6006",
+   "new": "0005",
+   "note": "profile p100901 (25p): +0x56 1632 -> 1280",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b9056",
+   "old": "8016a80c",
+   "new": "000f000a",
+   "note": "profile p100901 (25p): raster +0x8a -> 3840x2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-gop",
+   "file_off": "0x3b9063",
+   "old": "0318001800",
+   "new": "0101000100",
+   "note": "profile p100901 (25p): M=1, N=1, Nd=1",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b90d0",
+   "old": "8016a80c",
+   "new": "000f000a",
+   "note": "profile p101000 (23.98p): raster +0x04 5760x3240 -> 3840x2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b9100",
+   "old": "80160000a80c0000",
+   "new": "000f0000000a0000",
+   "note": "profile p101000 (23.98p): raster +0x34 -> 3840x2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b9118",
+   "old": "c021",
+   "new": "8016",
+   "note": "profile p101000 (23.98p): +0x4c 8640 -> 5760",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b9122",
+   "old": "6006",
+   "new": "0005",
+   "note": "profile p101000 (23.98p): +0x56 1632 -> 1280",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3b9156",
+   "old": "8016a80c",
+   "new": "000f000a",
+   "note": "profile p101000 (23.98p): raster +0x8a -> 3840x2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-gop",
+   "file_off": "0x3b9163",
+   "old": "0318001800",
+   "new": "0101000100",
+   "note": "profile p101000 (23.98p): M=1, N=1, Nd=1",
+   "code": false
+  }
+ ]
+}
