@@ -1,0 +1,257 @@
+{
+  "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+  "ram_only": true,
+  "reference": "nanguoopxiao/a7c2-spectraforge docs/notes/cmos-timing.md + docs/notes/100p.md",
+  "body": "a7iv",
+  "model": "ILCE-7M4",
+  "fw": "6.02",
+  "cpapp_sha256": "7b9b137d696e5972d20db7f9119076172ed8e0730805d7f0b4c31b87689e2c2b",
+  "f_ref_hz": 72000000,
+  "mode_count": 30,
+  "f17_stride_bytes": 18,
+  "readout_units_field": "f7+10 (u16)",
+  "readout_units_verified": {
+    "0x5000": 1,
+    "0x5200": 2,
+    "0x5001": 1,
+    "0x5201": 2,
+    "0x5002_stock": 1,
+    "0x5004_stock": 1,
+    "0x5002_100p_target": 2
+  },
+  "reg_table_va": "0xfb33ec",
+  "reg_rows": 129,
+  "col2_5002_vs_col10_5004_diffs": [
+    {
+      "row": 2,
+      "reg": "R0005",
+      "col2_5002": "0x00",
+      "col10_5004": "0x05"
+    },
+    {
+      "row": 3,
+      "reg": "R0006",
+      "col2_5002": "0x00",
+      "col10_5004": "0x53"
+    },
+    {
+      "row": 4,
+      "reg": "R0007",
+      "col2_5002": "0x00",
+      "col10_5004": "0x03"
+    },
+    {
+      "row": 5,
+      "reg": "R0008",
+      "col2_5002": "0x00",
+      "col10_5004": "0x13"
+    },
+    {
+      "row": 6,
+      "reg": "R0009",
+      "col2_5002": "0x00",
+      "col10_5004": "0x03"
+    },
+    {
+      "row": 7,
+      "reg": "R000E",
+      "col2_5002": "0x00",
+      "col10_5004": "0x10"
+    },
+    {
+      "row": 8,
+      "reg": "R0010",
+      "col2_5002": "0x00",
+      "col10_5004": "0x21"
+    },
+    {
+      "row": 10,
+      "reg": "R0019",
+      "col2_5002": "0x3B",
+      "col10_5004": "0x2B"
+    }
+  ],
+  "cross_body_invariants": {
+    "col2_5002_129_rows_identical_all_3": true,
+    "col10_5004_129_rows_identical_all_3": true,
+    "r0581_plus_bit_depth_16_verified_0x5002": true,
+    "readout_units_offset_identical_all_3": "f7+10 (u16): 5000/5001=1, 5200/5201=2",
+    "f17_stride_difference": {
+      "a7c2_201": 20,
+      "a7iv_602": 18,
+      "fx2_101": 20
+    },
+    "mode_count_difference": {
+      "a7c2_201": 30,
+      "a7iv_602": 30,
+      "fx2_101": 32
+    },
+    "fx2_extra_modes": [
+      "0x2821",
+      "0x28C1"
+    ],
+    "note_a7iv_0x0880_0x0821_differ": "a7iv_602 0x0880 PAL is 28800/59x2950 and 0x0821 is 4672x2628, but 0x5002/0x5004/0x0AE0 are identical to a7c2_201 and fx2_101."
+  },
+  "target": {
+    "source_mode": "0x5002 (PAL)",
+    "program_R0001": "0x08",
+    "sampling": "2x2",
+    "R0581": "0x05",
+    "source_bit_depth_meta": 11,
+    "rx_word_width_bits": 12,
+    "lanes": 6,
+    "H_bar": "36000/101 (356 + 44/101)",
+    "V": 2020,
+    "M": 1,
+    "readout_units": 2,
+    "T_line_us": 4.950495,
+    "T_frame_ms": 10.0,
+    "sgc_period_word": "016307E3",
+    "sgc_frac_step_ctrl": "01640001",
+    "sgc_count_den": "002C0065",
+    "main_active_input": [
+      3360,
+      1782
+    ],
+    "cropped_16_9": [
+      3168,
+      1782
+    ],
+    "aligned_16_candidate": [
+      3168,
+      1792
+    ],
+    "zaf_active": [
+      3516,
+      97
+    ],
+    "zaf_v_sum": 124,
+    "rx_overhead_5004style": 198,
+    "rx_count_1890_overflow": 2088,
+    "rx_count_1782": 1980,
+    "rx_count_1792": 1990,
+    "remaining_lines_1890": -68,
+    "remaining_lines_1782": 40,
+    "remaining_lines_1792": 30,
+    "window_start_R0006_0007": 499,
+    "window_half_span_1782": 910,
+    "window_half_span_1792": 915,
+    "rx_v_origin": 212,
+    "center_ref_verified_on_body": false,
+    "rx_v_origin_verified_on_body": false
+  },
+  "k32_100p_verification": {
+    "stock_5002_pal_H": "36000/101",
+    "stock_5002_pal_V": 4040,
+    "stock_5002_pal_tline_us": 4.950495,
+    "stock_5002_pal_fps": 50.0,
+    "stock_5002_ntsc_H": "85800/241",
+    "stock_5002_ntsc_V": 3374,
+    "stock_5002_ntsc_fps": 59.94006,
+    "stock_5002_primary_wh": [
+      3504,
+      2336
+    ],
+    "stock_5002_primary_v_segs": [
+      28,
+      10,
+      4,
+      4,
+      2336,
+      4,
+      2,
+      0,
+      0,
+      0
+    ],
+    "stock_5002_primary_v_sum": 2388,
+    "stock_5002_secondary_wh": [
+      3516,
+      97
+    ],
+    "stock_5002_secondary_v_segs": [
+      22,
+      4,
+      0,
+      0,
+      97,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "stock_5002_secondary_v_sum": 124,
+    "stock_5002_primary_h_sum": 3536,
+    "candidate_100p_V": 2020,
+    "candidate_100p_fps_with_pal_H": 100.0,
+    "candidate_100p_fps_with_ntsc_H_MISMATCH": 100.117704,
+    "candidate_100p_sgc_words": {
+      "period_word": "016307E3",
+      "frac_step_ctrl": "01640001",
+      "count_den": "002C0065"
+    },
+    "sf_5004_margins_sum": 76,
+    "rx_overhead_5004style": 198,
+    "budget_1890_fails": {
+      "H": "36000/101",
+      "H_int": 356,
+      "frac": "44/101",
+      "exact_fraction_fits": true,
+      "cycle_aligned": true,
+      "line_us": 4.950495,
+      "frame_ms": 10.0,
+      "remaining_lines": -68,
+      "remaining_us": -336.634,
+      "vertical_budget_ok": false
+    },
+    "budget_1782_sf_hw_ok_on_c2": {
+      "H": "36000/101",
+      "H_int": 356,
+      "frac": "44/101",
+      "exact_fraction_fits": true,
+      "cycle_aligned": true,
+      "line_us": 4.950495,
+      "frame_ms": 10.0,
+      "remaining_lines": 40,
+      "remaining_us": 198.02,
+      "vertical_budget_ok": true
+    },
+    "budget_1792_16align_untested": {
+      "H": "36000/101",
+      "H_int": 356,
+      "frac": "44/101",
+      "exact_fraction_fits": true,
+      "cycle_aligned": true,
+      "line_us": 4.950495,
+      "frame_ms": 10.0,
+      "remaining_lines": 30,
+      "remaining_us": 148.515,
+      "vertical_budget_ok": true
+    },
+    "r0008_0009_half_span_1890": 964,
+    "r0008_0009_half_span_1782": 910,
+    "r0008_0009_half_span_1792": 915,
+    "r0008_byte_1890_hex": "C4",
+    "r0008_byte_1782_hex": "8E",
+    "r0008_byte_1792_hex": "93",
+    "r0009_byte_1782_hex": "03",
+    "iif_rx_word_1890_hex": "01C10828",
+    "iif_rx_word_1782_hex": "01C107BC",
+    "iif_rx_word_1792_hex": "01C107C6",
+    "shr_total_pal_stock_2H": 2020,
+    "shr_total_100p_2H": 1010,
+    "readout_2336_full_ms": 11.5644,
+    "readout_1782_ms": 8.8218,
+    "readout_1792_ms": 8.8713
+  },
+  "hardware_only_unknowns": [
+    "1782 vs 1792 encoder height alignment (1782 % 16 == 6, 1792 % 16 == 0): 1792 leaves +30 lines (+148.51 us) vs +40 lines (+198.02 us) for 1782; NOT HW-tested at 1792",
+    "Control-packet arrival timing & tail-to-next-Start net margin on real silicon (no oscilloscope / live packet timestamps)",
+    "First-frame PRE/IIF FIFO overflow margin across A7 IV and FX2 (must keep full ZAF/ZPD aux geometry count)",
+    "Writer vs encoder row-stride alignment (must match exactly to avoid C0144-style 40 B/row diagonal/band corruption)",
+    "Color/phase alignment of R0006/0007 start and RX/correction V-origin on A7 IV and FX2",
+    "Encoder stutter/continuity under sustained 100p motion (C0146 3-5s stutter / H.264 stutter)",
+    "Exact R0008/0009 center reference on A7 IV and FX2 (2427 was measured on A7C II 2.01)"
+  ]
+}
