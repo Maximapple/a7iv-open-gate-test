@@ -289,6 +289,23 @@ HISTLVL_NOTES = [
     "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 2 raw .rodata bytes in appFw.so (0 caves, 0 hooks, 0 flash writes).",
     "Cold boot (battery out 10 s) or --histogram-level-overlay-putback restores stock.",
 ]
+OG_RT300 = (16, "og_rt300_a7iv_v1", "8729cccd9d1af97db102469ab6dfff58d9bb89c5cfa7c6ecbd83932a5f2b8ce7", "level1617",
+            "apply og_rt300_a7iv_v1 (a7iv#40 fix: MovieRemain::CalcRecordableTime 300 Mbps for 11 Open Gate profiles; OFFLINE-EMULATED ONLY)")
+OG_RT300_PB = (17, "og_rt300_a7iv_v1", "f1c886f05ab65bb9460df060d2284e64fbb75a6b53a1bcd1ef9bf88c955c44da", "level1617",
+               "put back og_rt300_a7iv_v1 (restore stock MovieRemain::CalcRecordableTime call in libmpr.so; OFFLINE-EMULATED ONLY)")
+OG_RT300_NOTES = [
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Scoped libmpr.so patch (100 B cave @ 0x2e9e44..0x2e9ea8 + 1 bl hook @ 0x12c2b8, DT_NEEDED=[]).",
+    "Fixes remaining-time display on 300 Mbps Open Gate profiles only (issue #40); never pair with --rate100.",
+    "Mutually exclusive with og35k_mpr_av_a7iv_v1 (3.5K design shares 0x2e9e50..0x2e9fb4). Exact guards refuse double-apply.",
+]
+LCDDCAL = (16, "lcddcal_a7iv_v1", "7a02fd5b2d610cc4a767bee42456f054bbc255df20476abdc44e5d45e8d4320f", "level1617",
+           "apply lcddcal_a7iv_v1 (LCD-only r4==0 warm-d65 VPH P1 cal; 132 B stub @ 0xb10e60..0xb10ee4, 3 BL hooks; OFFLINE-EMULATED ONLY)")
+LCDDCAL_PB = (17, "lcddcal_a7iv_v1", "fbf4df28ef37ce1bf2a5aa2951f89ce7d3bcbec21960995f9ce6ae4f1bdc56bf", "level1617",
+              "put back lcddcal_a7iv_v1 (restore stock VPH hooks & cave; OFFLINE-EMULATED ONLY)")
+LCDDCAL_NOTES = [
+    "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 132 B compact Thumb-2 stub @ 0xb10e60..0xb10ee4, 3 BL hooks, LCD r4==0 only, EVF stock.",
+    "Mutually exclusive with hdmi32_pro (osd=true). Zero overlap with ddxbase (0xb10f30). Zero dcal.bin/flash writes.",
+]
 AWBPRIO_NOTES = [
     "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. No guarantee of improved white balance in every scene.",
     "Volatile CP RX LDRB.W overrides (zero BK4/backup writes). FX2 1.01 stock is -1/0/88; -1/0/97 (default) is Erlla M10 custom tuning.",
@@ -1154,6 +1171,8 @@ def main():
         ("--lenscompat-only", "--lenscompat-putback", LENSCOMPAT, LENSCOMPAT_PB, "third-party lens AF filter bypass", LENSCOMPAT_NOTES),
         ("--lut-custom-keys-only", "--lut-custom-keys-putback", LUTCK, LUTCK_PB, "LUT Custom Keys unlock (0x59c/0x1f5; mutually exclusive with lut3d)", LUTCK_NOTES),
         ("--histogram-level-overlay-only", "--histogram-level-overlay-putback", HISTLVL, HISTLVL_PB, "electronic level on Histogram DISP screen", HISTLVL_NOTES),
+        ("--og-remaintime-300m-only", "--og-remaintime-300m-putback", OG_RT300, OG_RT300_PB, "remaining-time 300 Mbps fix (a7iv#40; never pair w/ --rate100)", OG_RT300_NOTES),
+        ("--lcd-display-cal-only", "--lcd-display-cal-putback", LCDDCAL, LCDDCAL_PB, "LCD-only warm-d65 VPH P1 calibration (mutually exclusive w/ hdmi32_pro)", LCDDCAL_NOTES),
     ):
         if flag_on in sys.argv[1:] or flag_pb in sys.argv[1:]:
             if flag_on in sys.argv[1:] and flag_pb in sys.argv[1:]:

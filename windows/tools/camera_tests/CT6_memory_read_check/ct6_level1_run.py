@@ -733,6 +733,18 @@ DESIGN_LIBS["histlvl_a7iv_v1"] = {
     16: ("libJit_level16_histlvl_a7iv_v1.so", "061a9793a1a5535cb25b13f602b46783405ed823b2a6a489fff855c8dab59f97"),
     17: ("libJit_level17_histlvl_a7iv_v1.so", "e8893a2c27486464c9f7697c8c2afbc67973b43934d9486102b82c045456f7a2"),
 }
+# og_rt300_a7iv_v1 (a7iv#40 fix): scoped MovieRemain::CalcRecordableTime bl hook in libmpr.so -> 100 B cave @ 0x2e9e44..0x2e9ea8.
+# Returns 300,000 kbps for the 11 bumped 300 Mbps Open Gate profiles only; never pair with --rate100; mutually exclusive with og35k_mpr_av_a7iv_v1.
+DESIGN_LIBS["og_rt300_a7iv_v1"] = {
+    16: ("libJit_level16_og_rt300_a7iv_v1.so", "8729cccd9d1af97db102469ab6dfff58d9bb89c5cfa7c6ecbd83932a5f2b8ce7"),
+    17: ("libJit_level17_og_rt300_a7iv_v1.so", "f1c886f05ab65bb9460df060d2284e64fbb75a6b53a1bcd1ef9bf88c955c44da"),
+}
+# lcddcal_a7iv_v1: LCD-only (r4==0) warm-d65 VPH P1 cal (132 B Thumb-2 stub @ 0xb10e60..0xb10ee4, 3 BL hooks; EVF stock).
+# Mutually exclusive with hdmi32_pro (shared RX cave region); 0 overlap with ddxbase (0xb10f30).
+DESIGN_LIBS["lcddcal_a7iv_v1"] = {
+    16: ("libJit_level16_lcddcal_a7iv_v1.so", "7a02fd5b2d610cc4a767bee42456f054bbc255df20476abdc44e5d45e8d4320f"),
+    17: ("libJit_level17_lcddcal_a7iv_v1.so", "fbf4df28ef37ce1bf2a5aa2951f89ce7d3bcbec21960995f9ce6ae4f1bdc56bf"),
+}
 
 # shutterangle3_a7iv_v1 (contrib/a7iv/shutterangle3): True Shutter Angle 3.0 in appFw.so
 # (RX cave at 0x016d3000..0x016d3a40 in dead .rela.dyn ABS64 tail + 15 code hooks, RW state at 0x08f50000).
