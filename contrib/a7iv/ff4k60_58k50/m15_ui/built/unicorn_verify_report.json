@@ -1,0 +1,20 @@
+{
+  "design": "m15_ui_ap_a7iv_v1",
+  "status": "OFFLINE-EMULATED ONLY",
+  "cave_bytes_used": 7092,
+  "cave_bytes_capacity": 16384,
+  "zero_cave_overlaps_vs_extfmt": true,
+  "cpapp_b_touched": false,
+  "k60_full_format_copy_sp_delta": 0,
+  "unicorn": {
+    "stock_refused_0_writes": true,
+    "apply_idempotent": true,
+    "lazy_8row_registered": true,
+    "hs_35k_hd_wire_0xa8_comb_1to6_3to8_proxy_preserved": true,
+    "s_4k_ff_fmt7_wire_0xa6_comb_passthrough": true,
+    "s_35k_hd_comb_regression_ok": true,
+    "putback_exact_to_extfmt": true,
+    "guard_refusals": 3,
+    "rollbacks": 3
+  }
+}

@@ -1,0 +1,3967 @@
+{
+ "design": "m15_ui_ap_a7iv_v1",
+ "build": "a7iv_602",
+ "model": "ILCE-7M4",
+ "firmware": "6.02",
+ "build_id": "475dc7d5e3e925331a7e813932424dad",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "ram_only": true,
+ "requires_before_apply": [
+  "ff4k60_58k50_a7iv_cave_v1",
+  "ff4k60_58k50_a7iv_commit_v1",
+  "og35k_mpr_av_a7iv_v1",
+  "m15_gaps_mp_a7iv_v1",
+  "extfmt_a7iv_v1"
+ ],
+ "caves": {
+  "c_m15_ui": "0x16f0000..0x16f1bb4 (7092/16384 B)"
+ },
+ "state_slot_va": "0x8f5ffe0",
+ "new_items": {
+  "5599": {
+   "rid": "0x0200fff7",
+   "label": "XAVC HS 3.5K HD",
+   "fmt": 8,
+   "wire": "0xa8",
+   "comb_rewrite": "1->6, 3->8 (proxy preserved)"
+  },
+  "5600": {
+   "rid": "0x0200fff8",
+   "label": "XAVC S 4K Full",
+   "fmt": 7,
+   "wire": "0xa6",
+   "rate_prm": "0x530",
+   "rate_val": "0x7feaf70"
+  }
+ },
+ "guards": [
+  {
+   "binary": "appFw.so",
+   "va": "0x0",
+   "expected": "7f454c46020101030000000000000000",
+   "note": "appFw.so ELF64 header"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x16efff0",
+   "expected": "0000000000000000c005860500000000",
+   "note": "pre-c_m15_ui 16B guard"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x16f4000",
+   "expected": "9812850500000000010100005b020000",
+   "note": "post-c_m15_ui 16B guard"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x17379a0",
+   "expected": "fd7bc6a8ff134091ffc33191c0035fd6",
+   "note": "16B guard before ext_init"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1c15c08",
+   "expected": "628c1ff8e20301aae103002ae00303aa",
+   "note": "16B guard before ext_display"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1c9f044",
+   "expected": "207860f8c0035fd6000080d2c0035fd6",
+   "note": "16B guard before ext_restriction"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x18c4c28",
+   "expected": "e00313aa93fdff97e103002ae00314aa",
+   "note": "16B guard before ext_set_string"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1c14738",
+   "expected": "e00302aa15e6ff97fd7bc2a8c0035fd6",
+   "note": "16B guard before ext_main_val_text"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1cd2f30",
+   "expected": "e00313aafabd2294e103142ae00313aa",
+   "note": "16B guard before ext_file_format_confirm"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x2649b68",
+   "expected": "140000b92000805260560039600240f9",
+   "note": "16B guard before ext_format_interlock"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x18b489c",
+   "expected": "e00314aaaf88fe9776aa07b9a29a01b0",
+   "note": "16B guard before ext_hud_text"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x2221868",
+   "expected": "62098052140080d21b0080521ced86d2",
+   "note": "16B guard before ext_list_populate"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x222121c",
+   "expected": "e00313aa29173394e103152a80820691",
+   "note": "16B guard before ext_ctrl_select"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x359f2bc",
+   "expected": "21028052fd7bc2a8400180524a250614",
+   "note": "16B guard before ext_format_input"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x35f8de8",
+   "expected": "20008052a0230139eeffff17bf2b0139",
+   "note": "16B guard before ext_format_wire"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x35e5464",
+   "expected": "fd7bc2a800d03e9181ef80529b990114",
+   "note": "16B guard before ext_apsc_wire"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x35f2dd0",
+   "expected": "010040b9bf1300f9a283003962148852",
+   "note": "16B guard before ext_frame_size_wire"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1c7b2e4",
+   "expected": "e003142af35341a9fd7bc3a8c0035fd6",
+   "note": "16B guard before ext_s35_value"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1c7b204",
+   "expected": "e003142af35341a9fd7bc3a8c0035fd6",
+   "note": "16B guard before ext_s35_restr"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1ca21cc",
+   "expected": "220000b9001040b9c62c2314c0035fd6",
+   "note": "16B guard before ext_s35_set"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1cd2fc8",
+   "expected": "d9bd2294f35341a9fd7bc3a8c0035fd6",
+   "note": "16B guard before ext_s35_action"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x361e558",
+   "expected": "2ffdff97e00319aa74748897e00313aa",
+   "note": "16B guard before ext_set_movie_rec_param"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x361e64c",
+   "expected": "e159855223b50094a5ffff17e00313aa",
+   "note": "16B guard before ext_set_movie_rec_param"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x35bd240",
+   "expected": "a05b00b9edffff1760608052a05b00b9",
+   "note": "16B guard before ext_vdt_proxy_pin_fmt"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x18b7bf8",
+   "expected": "1e13fe97a43f40f9a1830491e20304aa",
+   "note": "16B guard before ext_af_window_send"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1b374d0",
+   "expected": "420a0034b5e30091e00315aa43bf4e94",
+   "note": "16B guard before ext_dlg_menu_id_ptr"
+  },
+  {
+   "binary": "appFw.so",
+   "va": "0x1b510d4",
+   "expected": "e00314aaf55b02a9f71b00f942584e94",
+   "note": "16B guard before ext_dlg_menu_id_ptr"
+  }
+ ],
+ "patches": [
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0000",
+   "old": "01010000d10300000000000000000000",
+   "new": "003c0053011182521f00016ba0060054",
+   "note": "c_m15_ui+0x0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0010",
+   "old": "900786050000000001010000d1030000",
+   "new": "210400111f00016ba006005421040011",
+   "note": "c_m15_ui+0x10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0020",
+   "old": "00000000000000006009860500000000",
+   "new": "1f00016ba0060054210400111f00016b",
+   "note": "c_m15_ui+0x20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0030",
+   "old": "01010000d10300000000000000000000",
+   "new": "a0060054e11082521f00016bc0060054",
+   "note": "c_m15_ui+0x30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0040",
+   "old": "300b86050000000001010000d1030000",
+   "new": "1fd4017180020054010c02513f100071",
+   "note": "c_m15_ui+0x40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0050",
+   "old": "000000000000000078e1840500000000",
+   "new": "08060054814803d021684eb93f3c0071",
+   "note": "c_m15_ui+0x50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0060",
+   "old": "010100004d0000000000000000000000",
+   "new": "80000054211400513f10007128050054",
+   "note": "c_m15_ui+0x60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0070",
+   "old": "30e3840500000000010100004d000000",
+   "new": "61c303f021f047f9c10400b4210840b9",
+   "note": "c_m15_ui+0x70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0080",
+   "old": "000000000000000000e5840500000000",
+   "new": "3f0c0071800200543f18007121040054",
+   "note": "c_m15_ui+0x80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0090",
+   "old": "010100004d0000000000000000000000",
+   "new": "11000014814803d021684eb93f3c0071",
+   "note": "c_m15_ui+0x90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f00a0",
+   "old": "d8e6840500000000010100004d000000",
+   "new": "80000054211400513f10007128030054",
+   "note": "c_m15_ui+0xa0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f00b0",
+   "old": "0000000000000000a8e8840500000000",
+   "new": "61c303f021f047f9c10200b4210840b9",
+   "note": "c_m15_ui+0xb0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f00c0",
+   "old": "010100004d0000000000000000000000",
+   "new": "3f10007180000054210400513f040071",
+   "note": "c_m15_ui+0xc0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f00d0",
+   "old": "80ea840500000000010100004d000000",
+   "new": "080200541f2003d5605a0010c0035fd6",
+   "note": "c_m15_ui+0xd0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f00e0",
+   "old": "000000000000000050ec840500000000",
+   "new": "1f2003d5405a0010c0035fd61f2003d5",
+   "note": "c_m15_ui+0xe0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f00f0",
+   "old": "010100004d0000000000000000000000",
+   "new": "405b0010c0035fd6802c00f000701c91",
+   "note": "c_m15_ui+0xf0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0100",
+   "old": "20ee840500000000010100004d000000",
+   "new": "c0035fd6802c00f000501d91c0035fd6",
+   "note": "c_m15_ui+0x100"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0110",
+   "old": "0000000000000000f0ef840500000000",
+   "new": "d2bb1614802c00f000301e91c0035fd6",
+   "note": "c_m15_ui+0x110"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0120",
+   "old": "010100004d0000000000000000000000",
+   "new": "1f88007101020054824803d042684eb9",
+   "note": "c_m15_ui+0x120"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0130",
+   "old": "c0f1840500000000010100004d000000",
+   "new": "5f3c007180000054421400515f100071",
+   "note": "c_m15_ui+0x130"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0140",
+   "old": "000000000000000090f3840500000000",
+   "new": "2801005462c303f042f047f9c20000b4",
+   "note": "c_m15_ui+0x140"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0150",
+   "old": "010100004d0000000000000000000000",
+   "new": "420840b982000034e0e390520040a072",
+   "note": "c_m15_ui+0x150"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0160",
+   "old": "60f5840500000000010100004d000000",
+   "new": "c0035fd6fd7bbea979911414140000b9",
+   "note": "c_m15_ui+0x160"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0170",
+   "old": "000000000000000030f7840500000000",
+   "new": "611240b93fb0147181030054c24703d0",
+   "note": "c_m15_ui+0x170"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0180",
+   "old": "010100004d0000000000000000000000",
+   "new": "42403b911f0002eb0103005463c303f0",
+   "note": "c_m15_ui+0x180"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0190",
+   "old": "00f9840500000000010100004d000000",
+   "new": "63f047f9a30200b4610840b961000035",
+   "note": "c_m15_ui+0x190"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f01a0",
+   "old": "0000000000000000d0fa840500000000",
+   "new": "610c40b9210200343f14007161000054",
+   "note": "c_m15_ui+0x1a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f01b0",
+   "old": "010100004d0000000000000000000000",
+   "new": "410180520a0000143f1c007100010054",
+   "note": "c_m15_ui+0x1b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f01c0",
+   "old": "a0fc840500000000010100004d000000",
+   "new": "3f0c0071a00000543f18007160000054",
+   "note": "c_m15_ui+0x1c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f01d0",
+   "old": "000000000000000080fe840500000000",
+   "new": "c100805202000014010180529f02016b",
+   "note": "c_m15_ui+0x1d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f01e0",
+   "old": "010100004d0000000000000000000000",
+   "new": "400000547f0400f9c0035fd6e30315aa",
+   "note": "c_m15_ui+0x1e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f01f0",
+   "old": "5000850500000000010100004d000000",
+   "new": "844803d084684eb99f3c007180000054",
+   "note": "c_m15_ui+0x1f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0200",
+   "old": "00000000000000002002850500000000",
+   "new": "841400519f100071e805005464c303f0",
+   "note": "c_m15_ui+0x200"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0210",
+   "old": "010100004d0000000000000000000000",
+   "new": "84f047f9840500b4840840b944050034",
+   "note": "c_m15_ui+0x210"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0220",
+   "old": "f003850500000000010100004d000000",
+   "new": "9f140071200500549f0c007120020054",
+   "note": "c_m15_ui+0x220"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0230",
+   "old": "0000000000000000c005850500000000",
+   "new": "9f180071a00200549f1c007120030054",
+   "note": "c_m15_ui+0x230"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0240",
+   "old": "010100004d0000000000000000000000",
+   "new": "c34703d063d04eb97f180071e1000054",
+   "note": "c_m15_ui+0x240"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0250",
+   "old": "9007850500000000010100004d000000",
+   "new": "9f100071600400549f040071e0020054",
+   "note": "c_m15_ui+0x250"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0260",
+   "old": "00000000000000006009850500000000",
+   "new": "9f080071e0020054e30315aac0035fd6",
+   "note": "c_m15_ui+0x260"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0270",
+   "old": "010100004d0000000000000000000000",
+   "new": "c34703d063d04eb97f20007161ffff54",
+   "note": "c_m15_ui+0x270"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0280",
+   "old": "380b850500000000010100004d000000",
+   "new": "43040010c0035fd6c34703d063d04eb9",
+   "note": "c_m15_ui+0x280"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0290",
+   "old": "0000000000000000080d850500000000",
+   "new": "7f200071a1feff54c3030010c0035fd6",
+   "note": "c_m15_ui+0x290"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f02a0",
+   "old": "010100004d0000000000000000000000",
+   "new": "c34703d063d04eb97f1c0071e1fdff54",
+   "note": "c_m15_ui+0x2a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f02b0",
+   "old": "d80e850500000000010100004d000000",
+   "new": "43030010c0035fd603020010c0035fd6",
+   "note": "c_m15_ui+0x2b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f02c0",
+   "old": "0000000000000000a810850500000000",
+   "new": "03020010c0035fd6c34703d063d04eb9",
+   "note": "c_m15_ui+0x2c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f02d0",
+   "old": "010100004d0000000000000000000000",
+   "new": "7f280071a1fcff5483000010c0035fd6",
+   "note": "c_m15_ui+0x2d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f02e0",
+   "old": "7812850500000000010100004d000000",
+   "new": "83000010c0035fd6484420352e384b00",
+   "note": "c_m15_ui+0x2e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f02f0",
+   "old": "00000000000000004814850500000000",
+   "new": "344b20352e384b00344b2046554c4c00",
+   "note": "c_m15_ui+0x2f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0300",
+   "old": "010100004d0000000000000000000000",
+   "new": "332e354b204f4700484420332e354b00",
+   "note": "c_m15_ui+0x300"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0310",
+   "old": "1816850500000000010100004d000000",
+   "new": "485320332e354b00344b205320464600",
+   "note": "c_m15_ui+0x310"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0320",
+   "old": "0000000000000000e817850500000000",
+   "new": "22fe9f520240a0723f00026be0020054",
+   "note": "c_m15_ui+0x320"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0330",
+   "old": "010100004d0000000000000000000000",
+   "new": "420400113f00026b0004005442040011",
+   "note": "c_m15_ui+0x330"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0340",
+   "old": "b819850500000000010100004d000000",
+   "new": "3f00026be0030054420400113f00026b",
+   "note": "c_m15_ui+0x340"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0350",
+   "old": "0000000000000000881b850500000000",
+   "new": "c0030054420400113f00026ba0030054",
+   "note": "c_m15_ui+0x350"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0360",
+   "old": "010100004d0000000000000000000000",
+   "new": "420400113f00026b8003005442040011",
+   "note": "c_m15_ui+0x360"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0370",
+   "old": "581d850500000000010100004d000000",
+   "new": "3f00026b60030054420400113f00026b",
+   "note": "c_m15_ui+0x370"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0380",
+   "old": "0000000000000000281f850500000000",
+   "new": "40030054d79a00140248039042a045b9",
+   "note": "c_m15_ui+0x380"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0390",
+   "old": "010100004d0000000000000000000000",
+   "new": "5f640071a00000545f600071a0000054",
+   "note": "c_m15_ui+0x390"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f03a0",
+   "old": "1021850500000000010100004d000000",
+   "new": "810300507f920014e10300307d920014",
+   "note": "c_m15_ui+0x3a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f03b0",
+   "old": "00000000000000006022850500000000",
+   "new": "210400307b9200146104003079920014",
+   "note": "c_m15_ui+0x3b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f03c0",
+   "old": "010100004d0000000000000000000000",
+   "new": "a104003077920014e104003075920014",
+   "note": "c_m15_ui+0x3c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f03d0",
+   "old": "5826850500000000010100004d000000",
+   "new": "01010010739200144101003071920014",
+   "note": "c_m15_ui+0x3d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f03e0",
+   "old": "00000000000000001028850500000000",
+   "new": "a10400106f920014e10400106d920014",
+   "note": "c_m15_ui+0x3e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f03f0",
+   "old": "010100004d0000000000000000000000",
+   "new": "5841564320485320352e384b746f344b",
+   "note": "c_m15_ui+0x3f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0400",
+   "old": "e029850500000000010100004d000000",
+   "new": "005841564320485320352e384b746f48",
+   "note": "c_m15_ui+0x400"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0410",
+   "old": "0000000000000000b82b850500000000",
+   "new": "4400ee99a0457874656e64656420466f",
+   "note": "c_m15_ui+0x410"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0420",
+   "old": "010100004d0000000000000000000000",
+   "new": "726d617400ee99a0e689a9e5b195e6a0",
+   "note": "c_m15_ui+0x420"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0430",
+   "old": "882d850500000000010100004d000000",
+   "new": "bce5bc8f00ee99a0e693b4e5b195e6a0",
+   "note": "c_m15_ui+0x430"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0440",
+   "old": "0000000000000000582f850500000000",
+   "new": "bce5bc8f005841564320485320344b20",
+   "note": "c_m15_ui+0x440"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0450",
+   "old": "010100004d0000000000000000000000",
+   "new": "46756c6c005841564320485320332e35",
+   "note": "c_m15_ui+0x450"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0460",
+   "old": "2831850500000000010100004d000000",
+   "new": "4b204f470058415643205320332e354b",
+   "note": "c_m15_ui+0x460"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0470",
+   "old": "0000000000000000f832850500000000",
+   "new": "204844005841564320485320332e354b",
+   "note": "c_m15_ui+0x470"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0480",
+   "old": "010100004d0000000000000000000000",
+   "new": "2048440058415643205320344b204675",
+   "note": "c_m15_ui+0x480"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0490",
+   "old": "c834850500000000010100004d000000",
+   "new": "6c6c0000fd7bbfa9c394149420010034",
+   "note": "c_m15_ui+0x490"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f04a0",
+   "old": "00000000000000009836850500000000",
+   "new": "611a40f9224040b95fd40071a1000054",
+   "note": "c_m15_ui+0x4a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f04b0",
+   "old": "010100004d0000000000000000000000",
+   "new": "212440f9213440912201805222380fb9",
+   "note": "c_m15_ui+0x4b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f04c0",
+   "old": "6838850500000000010100004d000000",
+   "new": "fd7bc1a8c0035fd6024040f9020200b4",
+   "note": "c_m15_ui+0x4c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f04d0",
+   "old": "0000000000000000383a850500000000",
+   "new": "e30302aa450840b9440c40b99f00016b",
+   "note": "c_m15_ui+0x4d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f04e0",
+   "old": "010100004d0000000000000000000000",
+   "new": "20010054440840b99f00056b62000054",
+   "note": "c_m15_ui+0x4e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f04f0",
+   "old": "083c850500000000010100004d000000",
+   "new": "e503042ae30302aa420040f9e2feffb5",
+   "note": "c_m15_ui+0x4f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0500",
+   "old": "0000000000000000d83d850500000000",
+   "new": "e20303aa410840b9370a1114c0035fd6",
+   "note": "c_m15_ui+0x500"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0510",
+   "old": "010100004d0000000000000000000000",
+   "new": "fd7bbea9e00701a981030094e00741a9",
+   "note": "c_m15_ui+0x510"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0520",
+   "old": "a83f850500000000010100004d000000",
+   "new": "fd7bc2a8fd7bbea96abb7a14680640b9",
+   "note": "c_m15_ui+0x520"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0530",
+   "old": "00000000000000007841850500000000",
+   "new": "1f110071e1020054681a40b9a9ca8852",
+   "note": "c_m15_ui+0x530"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0540",
+   "old": "010100004d0000000000000000000000",
+   "new": "8989a9721f01096b4102005468c303f0",
+   "note": "c_m15_ui+0x540"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0550",
+   "old": "4843850500000000010100004d000000",
+   "new": "08f147f9e80100b4080940b909050051",
+   "note": "c_m15_ui+0x550"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0560",
+   "old": "00000000000000001845850500000000",
+   "new": "3f110071680000540895021108000014",
+   "note": "c_m15_ui+0x560"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0570",
+   "old": "010100004d0000000000000000000000",
+   "new": "1f190071610000540815805204000014",
+   "note": "c_m15_ui+0x570"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0580",
+   "old": "e846850500000000010100004d000000",
+   "new": "1f1d007161000054c8148052a82f0139",
+   "note": "c_m15_ui+0x580"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0590",
+   "old": "0000000000000000b848850500000000",
+   "new": "a07740791a227c14e007bea9e27b01a9",
+   "note": "c_m15_ui+0x590"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f05a0",
+   "old": "010100004d0000000000000000000000",
+   "new": "1b010094e903002ae27b41a9e007c2a8",
+   "note": "c_m15_ui+0x5a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f05b0",
+   "old": "884a850500000000010100004d000000",
+   "new": "49000034400080521f040071afd37b14",
+   "note": "c_m15_ui+0x5b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f05c0",
+   "old": "0000000000000000584c850500000000",
+   "new": "000840b9e007bea9e27b01a910010094",
+   "note": "c_m15_ui+0x5c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f05d0",
+   "old": "010100004d0000000000000000000000",
+   "new": "e903002ae27b41a9e007c2a849000034",
+   "note": "c_m15_ui+0x5d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f05e0",
+   "old": "284e850500000000010100004d000000",
+   "new": "00008052000a7c14fe0f1ff8a6000094",
+   "note": "c_m15_ui+0x5e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f05f0",
+   "old": "0000000000000000f84f850500000000",
+   "new": "fe0741f86000003440008052c0035fd6",
+   "note": "c_m15_ui+0x5f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0600",
+   "old": "010100004d0000000000000000000000",
+   "new": "fd7bbda93d2b1614fe0f1ff89e000094",
+   "note": "c_m15_ui+0x600"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0610",
+   "old": "c851850500000000010100004d000000",
+   "new": "fe0741f86000003420008052c0035fd6",
+   "note": "c_m15_ui+0x610"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0620",
+   "old": "00000000000000009853850500000000",
+   "new": "fd7bbda9fd2a1614e07bbfa996000094",
+   "note": "c_m15_ui+0x620"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0630",
+   "old": "010100004d0000000000000000000000",
+   "new": "e903002ae07bc1a869000035fd7bb9a9",
+   "note": "c_m15_ui+0x630"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0640",
+   "old": "6855850500000000010100004d000000",
+   "new": "e8c61614c0035fd6e07bbfa98e000094",
+   "note": "c_m15_ui+0x640"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0650",
+   "old": "00000000000000003857850500000000",
+   "new": "e903002ae07bc1a869000035fd7bbda9",
+   "note": "c_m15_ui+0x650"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0660",
+   "old": "010100004d0000000000000000000000",
+   "new": "5f8a1714c0035fd6870000941f080071",
+   "note": "c_m15_ui+0x660"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0670",
+   "old": "0859850500000000010100004d000000",
+   "new": "601240b981010054a000003500d88052",
+   "note": "c_m15_ui+0x670"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0680",
+   "old": "0000000000000000d85a850500000000",
+   "new": "a0c3007900908052db327b141f040071",
+   "note": "c_m15_ui+0x680"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0690",
+   "old": "010100004d0000000000000000000000",
+   "new": "a100005400908052a0c3007900608052",
+   "note": "c_m15_ui+0x690"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f06a0",
+   "old": "a85c850500000000010100004d000000",
+   "new": "d5327b14ec327b14e007bea9e27b01a9",
+   "note": "c_m15_ui+0x6a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f06b0",
+   "old": "0000000000000000785e850500000000",
+   "new": "75000094e903002ae27b41a9e007c2a8",
+   "note": "c_m15_ui+0x6b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f06c0",
+   "old": "010100004d0000000000000000000000",
+   "new": "3f0900716100005429008052497002b9",
+   "note": "c_m15_ui+0x6c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f06d0",
+   "old": "4860850500000000010100004d000000",
+   "new": "84300514fe0f1ff886044894080040b9",
+   "note": "c_m15_ui+0x6d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f06e0",
+   "old": "00000000000000001862850500000000",
+   "new": "1f7d18711f2003d5c8a400100001809a",
+   "note": "c_m15_ui+0x6e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f06f0",
+   "old": "010100004d0000000000000000000000",
+   "new": "fe0741f8c0035fd6fe0f1ef8f44f01a9",
+   "note": "c_m15_ui+0x6f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0700",
+   "old": "e863850500000000010100004d000000",
+   "new": "f303002a42000094400700b4080840f9",
+   "note": "c_m15_ui+0x700"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0710",
+   "old": "0000000000000000b865850500000000",
+   "new": "f40300aac80000b47f02007120008052",
+   "note": "c_m15_ui+0x710"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0720",
+   "old": "010100004d0000000000000000000000",
+   "new": "e9079f1a090100b932000014481b0290",
+   "note": "c_m15_ui+0x720"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0730",
+   "old": "8867850500000000010100004d000000",
+   "new": "09ac8952001946f9292ea0728848ff90",
+   "note": "c_m15_ui+0x730"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0740",
+   "old": "00000000000000005869850500000000",
+   "new": "080100910901098b1f0009ebe0000054",
+   "note": "c_m15_ui+0x740"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0750",
+   "old": "010100004d0000000000000000000000",
+   "new": "c00000b409db8352c91ea1720801098b",
+   "note": "c_m15_ui+0x750"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0760",
+   "old": "286b850500000000010100004d000000",
+   "new": "1f0008eba10000541f2003d5c1a00010",
+   "note": "c_m15_ui+0x760"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0770",
+   "old": "0000000000000000006d850500000000",
+   "new": "e0031faacb97009408d48552e801a072",
+   "note": "c_m15_ui+0x770"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0780",
+   "old": "010100004d0000000000000000000000",
+   "new": "1f0008eb430300546865809269e28452",
+   "note": "c_m15_ui+0x780"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0790",
+   "old": "d06e850500000000010100004d000000",
+   "new": "a8ffbff2e9ffb272086868b81f01096b",
+   "note": "c_m15_ui+0x790"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f07a0",
+   "old": "0000000000000000a070850500000000",
+   "new": "61020054e8c4859208febff2096868b8",
+   "note": "c_m15_ui+0x7a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f07b0",
+   "old": "010100004d0000000000000000000000",
+   "new": "3f050071c10100540901008b2a114039",
+   "note": "c_m15_ui+0x7b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f07c0",
+   "old": "7072850500000000010100004d000000",
+   "new": "6a010836290940f929e94bd13f2111f1",
+   "note": "c_m15_ui+0x7c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f07d0",
+   "old": "00000000000000004074850500000000",
+   "new": "e10000540801008b09358952081540f9",
+   "note": "c_m15_ui+0x7d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f07e0",
+   "old": "010100004d0000000000000000000000",
+   "new": "c902a0721f0109eba2000054e0031f2a",
+   "note": "c_m15_ui+0x7e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f07f0",
+   "old": "1076850500000000010100004d000000",
+   "new": "f44f41a9fe0742f8c0035fd608ac4d91",
+   "note": "c_m15_ui+0x7f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0800",
+   "old": "0000000000000000e077850500000000",
+   "new": "08813f91880a00f9c4ffff176ac303f0",
+   "note": "c_m15_ui+0x800"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0810",
+   "old": "010100004d0000000000000000000000",
+   "new": "4a813f9149fddfc8090200b5e0031faa",
+   "note": "c_m15_ui+0x810"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0820",
+   "old": "b079850500000000010100004d000000",
+   "new": "c81b8052010082526200805243048052",
+   "note": "c_m15_ui+0x820"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0830",
+   "old": "0000000000000000807b850500000000",
+   "new": "04008092e5031faa010000d41f0440b1",
+   "note": "c_m15_ui+0x830"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0840",
+   "old": "010100004d0000000000000000000000",
+   "new": "c200005449fd5fc8c90000b540fd08c8",
+   "note": "c_m15_ui+0x840"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0850",
+   "old": "507d850500000000010100004d000000",
+   "new": "e90300aa88ffff35e00309aac0035fd6",
+   "note": "c_m15_ui+0x850"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0860",
+   "old": "0000000000000000207f850500000000",
+   "new": "5f3f03d5e81a805201008252e2031faa",
+   "note": "c_m15_ui+0x860"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0870",
+   "old": "010100004d0000000000000000000000",
+   "new": "e3031faae4031faae5031faa010000d4",
+   "note": "c_m15_ui+0x870"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0880",
+   "old": "f080850500000000010100004d000000",
+   "new": "f6ffff17884803d0082943b9c8010034",
+   "note": "c_m15_ui+0x880"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0890",
+   "old": "0000000000000000c082850500000000",
+   "new": "884703d008d948b968010034884803d0",
+   "note": "c_m15_ui+0x890"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f08a0",
+   "old": "010100004d0000000000000000000000",
+   "new": "08694eb91f3d0071e800005429008052",
+   "note": "c_m15_ui+0x8a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f08b0",
+   "old": "9884850500000000010100004d000000",
+   "new": "2821c81a097c90520801090a48000034",
+   "note": "c_m15_ui+0x8b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f08c0",
+   "old": "00000000000000007086850500000000",
+   "new": "03000014e0031f2ac0035fd668c303f0",
+   "note": "c_m15_ui+0x8c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f08d0",
+   "old": "010100004d0000000000000000000000",
+   "new": "08813f9108fddfc8680900b4000940b9",
+   "note": "c_m15_ui+0x8d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f08e0",
+   "old": "5888850500000000010100004d000000",
+   "new": "c84703d008d14eb909781f123f110071",
+   "note": "c_m15_ui+0x8e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f08f0",
+   "old": "0000000000000000408a850500000000",
+   "new": "81020054894803f02921553949080036",
+   "note": "c_m15_ui+0x8f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0900",
+   "old": "010100004d0000000000000000000000",
+   "new": "1f140071c90080524a0180524901891a",
+   "note": "c_m15_ui+0x900"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0910",
+   "old": "288c850500000000010100004d000000",
+   "new": "1f01096b81070054c84703d008213d91",
+   "note": "c_m15_ui+0x910"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0920",
+   "old": "0000000000000000108e850500000000",
+   "new": "1f140071c94703d029a13f912801889a",
+   "note": "c_m15_ui+0x920"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0930",
+   "old": "010100004d0000000000000000000000",
+   "new": "080140b91f05007161060054c0035fd6",
+   "note": "c_m15_ui+0x930"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0940",
+   "old": "f88f850500000000010100004d000000",
+   "new": "090400513f190071e80500541f140071",
+   "note": "c_m15_ui+0x940"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0950",
+   "old": "0000000000000000e091850500000000",
+   "new": "ec0000541f0c0071600100541f140071",
+   "note": "c_m15_ui+0x950"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0960",
+   "old": "010100004d0000000000000000000000",
+   "new": "61010054490180520a0000141f180071",
+   "note": "c_m15_ui+0x960"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0970",
+   "old": "d093850500000000010100004d000000",
+   "new": "a00000541f1c0071a1000054e9008052",
+   "note": "c_m15_ui+0x970"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0980",
+   "old": "0000000000000000b895850500000000",
+   "new": "040000140901805202000014c9008052",
+   "note": "c_m15_ui+0x980"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0990",
+   "old": "010100004d0000000000000000000000",
+   "new": "1f01096b810300541f1400710c010054",
+   "note": "c_m15_ui+0x990"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f09a0",
+   "old": "a097850500000000010100004d000000",
+   "new": "1f0c0071a00100541f140071c1010054",
+   "note": "c_m15_ui+0x9a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f09b0",
+   "old": "00000000000000008899850500000000",
+   "new": "c84703d008a13f910d0000141f180071",
+   "note": "c_m15_ui+0x9b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f09c0",
+   "old": "010100004d0000000000000000000000",
+   "new": "c00000541f1c0071e1000054c84703d0",
+   "note": "c_m15_ui+0x9c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f09d0",
+   "old": "709b850500000000010100004d000000",
+   "new": "08c13d9106000014c84703d008613e91",
+   "note": "c_m15_ui+0x9d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f09e0",
+   "old": "0000000000000000589d850500000000",
+   "new": "03000014c84703d008213d91894803f0",
+   "note": "c_m15_ui+0x9e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f09f0",
+   "old": "010100004d0000000000000000000000",
+   "new": "080140b9294945b9290100121f01096b",
+   "note": "c_m15_ui+0x9f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a00",
+   "old": "409f850500000000010100004d000000",
+   "new": "e0f9ff54e0031f2ac0035fd6884803d0",
+   "note": "c_m15_ui+0xa00"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a10",
+   "old": "000000000000000010a1850500000000",
+   "new": "082943b988020034884703d008d948b9",
+   "note": "c_m15_ui+0xa10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a20",
+   "old": "010100004d0000000000000000000000",
+   "new": "28020034884803d008694eb91f3d0071",
+   "note": "c_m15_ui+0xa20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a30",
+   "old": "e8a2850500000000010100004d000000",
+   "new": "a8010054290080522821c81a097c9052",
+   "note": "c_m15_ui+0xa30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a40",
+   "old": "0000000000000000b8a4850500000000",
+   "new": "0801090a0801003468c303f008813f91",
+   "note": "c_m15_ui+0xa40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a50",
+   "old": "010100004d0000000000000000000000",
+   "new": "08fddfc8680000b4090940b989000034",
+   "note": "c_m15_ui+0xa50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a60",
+   "old": "88a6850500000000010100004d000000",
+   "new": "89ffff17e0031f2ac0035fd6090d40b9",
+   "note": "c_m15_ui+0xa60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a70",
+   "old": "000000000000000058a8850500000000",
+   "new": "89ffff34080140b91f05007121ffff54",
+   "note": "c_m15_ui+0xa70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a80",
+   "old": "010100004d0000000000000000000000",
+   "new": "fe0f1ff8c84703d000d14eb903000094",
+   "note": "c_m15_ui+0xa80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0a90",
+   "old": "28aa850500000000010100004d000000",
+   "new": "fe0741f87cffff17fe0f1ef8f44f01a9",
+   "note": "c_m15_ui+0xa90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0aa0",
+   "old": "0000000000000000f8ab850500000000",
+   "new": "68c303f008813f9114fddfc8140300b4",
+   "note": "c_m15_ui+0xaa0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ab0",
+   "old": "010100004d0000000000000000000000",
+   "new": "930e40b9687a1f121f110071c1020054",
+   "note": "c_m15_ui+0xab0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ac0",
+   "old": "c8ad850500000000010100004d000000",
+   "new": "884803f008215539680900367f160071",
+   "note": "c_m15_ui+0xac0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ad0",
+   "old": "000000000000000098af850500000000",
+   "new": "c8008052490180522801881a1f00086b",
+   "note": "c_m15_ui+0xad0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ae0",
+   "old": "010100004d0000000000000000000000",
+   "new": "a1080054c84703d008213d917f160071",
+   "note": "c_m15_ui+0xae0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0af0",
+   "old": "68b1850500000000010100004d000000",
+   "new": "c94703d029a13f912801889a080140b9",
+   "note": "c_m15_ui+0xaf0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b00",
+   "old": "000000000000000038b3850500000000",
+   "new": "1f05007173029f1a3c000014f3031f2a",
+   "note": "c_m15_ui+0xb00"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b10",
+   "old": "010100004d0000000000000000000000",
+   "new": "3f000014680600511f190071c8060054",
+   "note": "c_m15_ui+0xb10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b20",
+   "old": "08b5850500000000010100004d000000",
+   "new": "7f160071ec0000547f0e007160010054",
+   "note": "c_m15_ui+0xb20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b30",
+   "old": "0000000000000000d8b6850500000000",
+   "new": "7f16007161010054480180520a000014",
+   "note": "c_m15_ui+0xb30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b40",
+   "old": "010100004d0000000000000000000000",
+   "new": "7f1a0071a00000547f1e0071a1000054",
+   "note": "c_m15_ui+0xb40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b50",
+   "old": "a8b8850500000000010100004d000000",
+   "new": "e8008052040000140801805202000014",
+   "note": "c_m15_ui+0xb50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b60",
+   "old": "000000000000000078ba850500000000",
+   "new": "c80080521f00086b610400547f160071",
+   "note": "c_m15_ui+0xb60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b70",
+   "old": "010100004d0000000000000000000000",
+   "new": "0c0100547f0e0071a00100547f160071",
+   "note": "c_m15_ui+0xb70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b80",
+   "old": "50bc850500000000010100004d000000",
+   "new": "c1010054c84703d008a13f910d000014",
+   "note": "c_m15_ui+0xb80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0b90",
+   "old": "000000000000000020be850500000000",
+   "new": "7f1a0071c00000547f1e0071e1000054",
+   "note": "c_m15_ui+0xb90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ba0",
+   "old": "010100004d0000000000000000000000",
+   "new": "c84703d008c13d9106000014c84703d0",
+   "note": "c_m15_ui+0xba0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0bb0",
+   "old": "f0bf850500000000010100004d000000",
+   "new": "08613e9103000014c84703d008213d91",
+   "note": "c_m15_ui+0xbb0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0bc0",
+   "old": "0000000000000000c8c1850500000000",
+   "new": "894803f0080140b9294945b929010012",
+   "note": "c_m15_ui+0xbc0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0bd0",
+   "old": "010100004d0000000000000000000000",
+   "new": "1f01096b010100547f0a0071e1000054",
+   "note": "c_m15_ui+0xbd0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0be0",
+   "old": "c8c3850500000000010100004d000000",
+   "new": "20008052c5feff976000003453008052",
+   "note": "c_m15_ui+0xbe0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0bf0",
+   "old": "000000000000000030c6850500000000",
+   "new": "06000014f3031f2a880a40f9680000b4",
+   "note": "c_m15_ui+0xbf0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c00",
+   "old": "010100004d0000000000000000000000",
+   "new": "e0031f2abdfeff97930a00b9e003132a",
+   "note": "c_m15_ui+0xc00"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c10",
+   "old": "00c8850500000000010100004d000000",
+   "new": "f44f41a9fe0742f8c0035fd620008052",
+   "note": "c_m15_ui+0xc10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c20",
+   "old": "0000000000000000d0c9850500000000",
+   "new": "c0035fd620008052c0035fd6884803f0",
+   "note": "c_m15_ui+0xc20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c30",
+   "old": "010100004d0000000000000000000000",
+   "new": "082155396800003720008052c0035fd6",
+   "note": "c_m15_ui+0xc30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c40",
+   "old": "a0cb850500000000010100004d000000",
+   "new": "fe0f1ff8d24a16941f000071e0079f1a",
+   "note": "c_m15_ui+0xc40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c50",
+   "old": "000000000000000070cd850500000000",
+   "new": "fe0741f8c0035fd6884803f008215539",
+   "note": "c_m15_ui+0xc50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c60",
+   "old": "010100004d0000000000000000000000",
+   "new": "6800003720008052c0035fd6fe0f1ff8",
+   "note": "c_m15_ui+0xc60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c70",
+   "old": "40cf850500000000010100004d000000",
+   "new": "8f4a16941f000071e0079f1afe0741f8",
+   "note": "c_m15_ui+0xc70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c80",
+   "old": "000000000000000018d1850500000000",
+   "new": "c0035fd6a05d8052c0035fd6c0035fd6",
+   "note": "c_m15_ui+0xc80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0c90",
+   "old": "010100004d0000000000000000000000",
+   "new": "fe4fbfa968c303f008813f9113fddfc8",
+   "note": "c_m15_ui+0xc90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ca0",
+   "old": "e8d2850500000000010100004d000000",
+   "new": "530b00b4884803d0092943b9e8031f2a",
+   "note": "c_m15_ui+0xca0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0cb0",
+   "old": "0000000000000000b8d4850500000000",
+   "new": "e90a0034894703d029d948b9890a0034",
+   "note": "c_m15_ui+0xcb0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0cc0",
+   "old": "010100004d0000000000000000000000",
+   "new": "894803d029694eb93f3d0071080a0054",
+   "note": "c_m15_ui+0xcc0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0cd0",
+   "old": "90d6850500000000010100004d000000",
+   "new": "2a0080524921c91a0a7c905229010a0a",
+   "note": "c_m15_ui+0xcd0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ce0",
+   "old": "000000000000000060d8850500000000",
+   "new": "69090034210f1594680a40b909791f12",
+   "note": "c_m15_ui+0xce0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0cf0",
+   "old": "010100004d0000000000000000000000",
+   "new": "3f11007181020054894803f029215539",
+   "note": "c_m15_ui+0xcf0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d00",
+   "old": "30da850500000000010100004d000000",
+   "new": "490800361f150071c90080524a018052",
+   "note": "c_m15_ui+0xd00"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d10",
+   "old": "000000000000000000dc850500000000",
+   "new": "4901891a1f00096b81070054c94703d0",
+   "note": "c_m15_ui+0xd10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d20",
+   "old": "010100004d0000000000000000000000",
+   "new": "29213d911f150071ca4703d04aa13f91",
+   "note": "c_m15_ui+0xd20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d30",
+   "old": "d0dd850500000000010100004d000000",
+   "new": "4901899a290140b93f05007161060054",
+   "note": "c_m15_ui+0xd30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d40",
+   "old": "0000000000000000a0df850500000000",
+   "new": "33000014090500513f190071e8050054",
+   "note": "c_m15_ui+0xd40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d50",
+   "old": "010100004d0000000000000000000000",
+   "new": "1f150071ec0000541f0d007160010054",
+   "note": "c_m15_ui+0xd50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d60",
+   "old": "70e1850500000000010100004d000000",
+   "new": "1f15007161010054490180520a000014",
+   "note": "c_m15_ui+0xd60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d70",
+   "old": "000000000000000050e3850500000000",
+   "new": "1f190071a00000541f1d0071a1000054",
+   "note": "c_m15_ui+0xd70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d80",
+   "old": "010100004d0000000000000000000000",
+   "new": "e9008052040000140901805202000014",
+   "note": "c_m15_ui+0xd80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0d90",
+   "old": "20e5850500000000010100004d000000",
+   "new": "c90080521f00096b810300541f150071",
+   "note": "c_m15_ui+0xd90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0da0",
+   "old": "0000000000000000f0e6850500000000",
+   "new": "0c0100541f0d0071a00100541f150071",
+   "note": "c_m15_ui+0xda0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0db0",
+   "old": "010100004d0000000000000000000000",
+   "new": "c1010054c94703d029a13f910d000014",
+   "note": "c_m15_ui+0xdb0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0dc0",
+   "old": "c0e8850500000000010100004d000000",
+   "new": "1f190071c00000541f1d0071e1000054",
+   "note": "c_m15_ui+0xdc0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0dd0",
+   "old": "000000000000000090ea850500000000",
+   "new": "c94703d029c13d9106000014c94703d0",
+   "note": "c_m15_ui+0xdd0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0de0",
+   "old": "010100004d0000000000000000000000",
+   "new": "29613e9103000014c94703d029213d91",
+   "note": "c_m15_ui+0xde0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0df0",
+   "old": "60ec850500000000010100004d000000",
+   "new": "8a4803f0290140b94a4945b94a010012",
+   "note": "c_m15_ui+0xdf0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e00",
+   "old": "000000000000000030ee850500000000",
+   "new": "3f010a6b40000054e8031f2ae003082a",
+   "note": "c_m15_ui+0xe00"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e10",
+   "old": "010100004d0000000000000000000000",
+   "new": "fe4fc1a8c0035fd6fe0f1bf8fa6701a9",
+   "note": "c_m15_ui+0xe10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e20",
+   "old": "00f0850500000000010100004d000000",
+   "new": "68c303f008813f91f85f02a9f65703a9",
+   "note": "c_m15_ui+0xe20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e30",
+   "old": "0000000000000000d0f1850500000000",
+   "new": "f44f04a915fddfc8951c00b4a80240b9",
+   "note": "c_m15_ui+0xe30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e40",
+   "old": "010100004d0000000000000000000000",
+   "new": "1f050071211c005408bc8212f303002a",
+   "note": "c_m15_ui+0xe40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e50",
+   "old": "a0f3850500000000010100004d000000",
+   "new": "0800080b1f1d0031831b0054884803d0",
+   "note": "c_m15_ui+0xe50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e60",
+   "old": "000000000000000070f5850500000000",
+   "new": "082943b9281b0034884703d008d948b9",
+   "note": "c_m15_ui+0xe60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e70",
+   "old": "010100004d0000000000000000000000",
+   "new": "c81a0034884803d008694eb91f3d0071",
+   "note": "c_m15_ui+0xe70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e80",
+   "old": "40f7850500000000010100004d000000",
+   "new": "481a0054290080522821c81a097c9052",
+   "note": "c_m15_ui+0xe80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0e90",
+   "old": "000000000000000010f9850500000000",
+   "new": "0801090aa819003408bb82127602080b",
+   "note": "c_m15_ui+0xe90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ea0",
+   "old": "010100004d0000000000000000000000",
+   "new": "a81e168b098d4db83f01136be1180054",
+   "note": "c_m15_ui+0xea0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0eb0",
+   "old": "e0fa850500000000010100004d000000",
+   "new": "090540b93f01136b81180054083540b9",
+   "note": "c_m15_ui+0xeb0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ec0",
+   "old": "0000000000000000b0fc850500000000",
+   "new": "1f01166b21180054a8bb82527f02086b",
+   "note": "c_m15_ui+0xec0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ed0",
+   "old": "010100004d0000000000000000000000",
+   "new": "0d020054c8bb82527f02086b00040054",
+   "note": "c_m15_ui+0xed0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ee0",
+   "old": "80fe850500000000010100004d000000",
+   "new": "e8bb82527f02086b4003005408bc8252",
+   "note": "c_m15_ui+0xee0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ef0",
+   "old": "00000000000000005000860500000000",
+   "new": "7f02086ba1040054174a169460160035",
+   "note": "c_m15_ui+0xef0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f00",
+   "old": "010100004d0000000000000000000000",
+   "new": "f70315aafa031f2af40080521c000014",
+   "note": "c_m15_ui+0xf00"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f10",
+   "old": "2802860500000000010100004d000000",
+   "new": "88bb82527f02086bc0010054a8bb8252",
+   "note": "c_m15_ui+0xf10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f20",
+   "old": "0000000000000000f803860500000000",
+   "new": "7f02086b21030054884803f008215539",
+   "note": "c_m15_ui+0xf20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f30",
+   "old": "010100004d0000000000000000000000",
+   "new": "c8140036164a169480140035f70315aa",
+   "note": "c_m15_ui+0xf30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f40",
+   "old": "c805860500000000010100004d000000",
+   "new": "fa031f2af8ce40b8f9c25fb826000014",
+   "note": "c_m15_ui+0xf40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f50",
+   "old": "00000000000000009807860500000000",
+   "new": "f3491694e00100349c000014884803f0",
+   "note": "c_m15_ui+0xf50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f60",
+   "old": "010100004d0000000000000000000000",
+   "new": "0821553928130036d1491694e0120035",
+   "note": "c_m15_ui+0xf60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f70",
+   "old": "6809860500000000010100004d000000",
+   "new": "f70315aafa031f2a54018052f8ce40b8",
+   "note": "c_m15_ui+0xf70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f80",
+   "old": "0000000000000000380b860500000000",
+   "new": "f9c25fb823000014014a1694e0110035",
+   "note": "c_m15_ui+0xf80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0f90",
+   "old": "010100004d0000000000000000000000",
+   "new": "f70315aaa8bb8252f8ce40b8f9c25fb8",
+   "note": "c_m15_ui+0xf90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0fa0",
+   "old": "80e18405000000000101000083020000",
+   "new": "7f02086bcc00005468bb82527f02086b",
+   "note": "c_m15_ui+0xfa0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0fb0",
+   "old": "000000000000000038e3840500000000",
+   "new": "e001005488bb825205000014c8bb8252",
+   "note": "c_m15_ui+0xfb0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0fc0",
+   "old": "01010000830200000000000000000000",
+   "new": "7f02086b20020054e8bb82527f02086b",
+   "note": "c_m15_ui+0xfc0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0fd0",
+   "old": "08e58405000000000101000083020000",
+   "new": "81000054fa031f2a140180520d000014",
+   "note": "c_m15_ui+0xfd0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0fe0",
+   "old": "0000000000000000e0e6840500000000",
+   "new": "fa031f2ad40080520a0000143f0b0071",
+   "note": "c_m15_ui+0xfe0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f0ff0",
+   "old": "01010000830200000000000000000000",
+   "new": "e0179f1ac1fdff97800e0034d4008052",
+   "note": "c_m15_ui+0xff0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1000",
+   "old": "b0e88405000000000101000083020000",
+   "new": "3a00805203000014fa031f2a54018052",
+   "note": "c_m15_ui+0x1000"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1010",
+   "old": "000000000000000088ea840500000000",
+   "new": "48008052e0031f2abf0a00b9a80200b9",
+   "note": "c_m15_ui+0x1010"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1020",
+   "old": "01010000830200000000000000000000",
+   "new": "b6fdff97a84603d008813091e0230091",
+   "note": "c_m15_ui+0x1020"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1030",
+   "old": "58ec8405000000000101000083020000",
+   "new": "e103142ae80700f9f18c3f944b0e1594",
+   "note": "c_m15_ui+0x1030"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1040",
+   "old": "000000000000000028ee840500000000",
+   "new": "1f00146be10a0054884803d0c9bb8252",
+   "note": "c_m15_ui+0x1040"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1050",
+   "old": "01010000830200000000000000000000",
+   "new": "084945b97f02096b140100122c010054",
+   "note": "c_m15_ui+0x1050"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1060",
+   "old": "f8ef8405000000000101000083020000",
+   "new": "88bb82527f02086bc0010054c8bb8252",
+   "note": "c_m15_ui+0x1060"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1070",
+   "old": "0000000000000000c8f1840500000000",
+   "new": "7f02086ba1010054921415940c000014",
+   "note": "c_m15_ui+0x1070"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1080",
+   "old": "01010000830200000000000000000000",
+   "new": "e8bb82527f02086bc000005408bc8252",
+   "note": "c_m15_ui+0x1080"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1090",
+   "old": "98f38405000000000101000083020000",
+   "new": "7f02086ba10000543014159404000014",
+   "note": "c_m15_ui+0x1090"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f10a0",
+   "old": "000000000000000068f5840500000000",
+   "new": "4c141594020000140e1415941f00146b",
+   "note": "c_m15_ui+0x10a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f10b0",
+   "old": "01010000830200000000000000000000",
+   "new": "c0030054c8bb82527f02086b4c010054",
+   "note": "c_m15_ui+0x10b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f10c0",
+   "old": "38f78405000000000101000083020000",
+   "new": "88bb82527f02086b00020054c8bb8252",
+   "note": "c_m15_ui+0x10c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f10d0",
+   "old": "000000000000000008f9840500000000",
+   "new": "7f02086b01020054e003142af4681794",
+   "note": "c_m15_ui+0x10d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f10e0",
+   "old": "01010000830200000000000000000000",
+   "new": "0f000014e8bb82527f02086be0000054",
+   "note": "c_m15_ui+0x10e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f10f0",
+   "old": "d8fa8405000000000101000083020000",
+   "new": "08bc82527f02086be1000054e003142a",
+   "note": "c_m15_ui+0x10f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1100",
+   "old": "0000000000000000a8fc840500000000",
+   "new": "4e69179406000014e003142a2a691794",
+   "note": "c_m15_ui+0x1100"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1110",
+   "old": "01010000830200000000000000000000",
+   "new": "03000014e003142a69691794e0230091",
+   "note": "c_m15_ui+0x1110"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1120",
+   "old": "88fe8405000000000101000083020000",
+   "new": "e103142ae4733d94c8bb82527f02086b",
+   "note": "c_m15_ui+0x1120"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1130",
+   "old": "00000000000000005800850500000000",
+   "new": "2c01005488bb82527f02086bc0010054",
+   "note": "c_m15_ui+0x1130"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1140",
+   "old": "01010000830200000000000000000000",
+   "new": "c8bb82527f02086ba10100545d141594",
+   "note": "c_m15_ui+0x1140"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1150",
+   "old": "28028505000000000101000083020000",
+   "new": "0c000014e8bb82527f02086bc0000054",
+   "note": "c_m15_ui+0x1150"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1160",
+   "old": "0000000000000000f803850500000000",
+   "new": "08bc82527f02086ba1000054fb131594",
+   "note": "c_m15_ui+0x1160"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1170",
+   "old": "01010000830200000000000000000000",
+   "new": "040000141714159402000014d9131594",
+   "note": "c_m15_ui+0x1170"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1180",
+   "old": "c8058505000000000101000083020000",
+   "new": "1f00146be10000549a00003420008052",
+   "note": "c_m15_ui+0x1180"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1190",
+   "old": "00000000000000009807850500000000",
+   "new": "5afdff9760000034b65a012905000014",
+   "note": "c_m15_ui+0x1190"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f11a0",
+   "old": "01010000830200000000000000000000",
+   "new": "f80200b9f9000034f00d15943bfeff97",
+   "note": "c_m15_ui+0x11a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f11b0",
+   "old": "68098505000000000101000083020000",
+   "new": "28008052a80200b90a00009403000014",
+   "note": "c_m15_ui+0x11b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f11c0",
+   "old": "0000000000000000400b850500000000",
+   "new": "28008052a80200b9f44f44a9f65743a9",
+   "note": "c_m15_ui+0x11c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f11d0",
+   "old": "01010000830200000000000000000000",
+   "new": "f85f42a9fa6741a9fe0745f8c0035fd6",
+   "note": "c_m15_ui+0x11d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f11e0",
+   "old": "100d8505000000000101000083020000",
+   "new": "ff8300d10800009008c12d91e0030091",
+   "note": "c_m15_ui+0x11e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f11f0",
+   "old": "0000000000000000e00e850500000000",
+   "new": "0001c03dfe0b00f9e003803d86ff3794",
+   "note": "c_m15_ui+0x11f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1200",
+   "old": "01010000830200000000000000000000",
+   "new": "681e8052e0030091e80300b9ecf93794",
+   "note": "c_m15_ui+0x1200"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1210",
+   "old": "b0108505000000000101000083020000",
+   "new": "fe0b40f9ff830091c0035fd6ff0301d1",
+   "note": "c_m15_ui+0x1210"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1220",
+   "old": "00000000000000008012850500000000",
+   "new": "fe5f01a968c303d008813f91f65702a9",
+   "note": "c_m15_ui+0x1220"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1230",
+   "old": "01010000830200000000000000000000",
+   "new": "f44f03a9f303012af40300aa17fddfc8",
+   "note": "c_m15_ui+0x1230"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1240",
+   "old": "50148505000000000101000083020000",
+   "new": "f70500b4f60a40b9c80d1594e80a40b9",
+   "note": "c_m15_ui+0x1240"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1250",
+   "old": "00000000000000002016850500000000",
+   "new": "f503002a68000035e80e40b988000034",
+   "note": "c_m15_ui+0x1250"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1260",
+   "old": "01010000830200000000000000000000",
+   "new": "e0031f2aff0600f924fdff97e00314aa",
+   "note": "c_m15_ui+0x1260"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1270",
+   "old": "f0178505000000000101000083020000",
+   "new": "e103132a628c3f9496030034bf02136b",
+   "note": "c_m15_ui+0x1270"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1280",
+   "old": "0000000000000000c019850500000000",
+   "new": "41030054884803b0082943b9e8020034",
+   "note": "c_m15_ui+0x1280"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1290",
+   "old": "01010000830200000000000000000000",
+   "new": "884703b008d948b988020034884803b0",
+   "note": "c_m15_ui+0x1290"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f12a0",
+   "old": "901b8505000000000101000083020000",
+   "new": "08694eb91f3d00710802005429008052",
+   "note": "c_m15_ui+0x12a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f12b0",
+   "old": "0000000000000000601d850500000000",
+   "new": "2821c81a097c90520801090a68010034",
+   "note": "c_m15_ui+0x12b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f12c0",
+   "old": "01010000830200000000000000000000",
+   "new": "0800009008c12d91e00300910001c03d",
+   "note": "c_m15_ui+0x12c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f12d0",
+   "old": "301f8505000000000101000083020000",
+   "new": "e003803d50ff3794681e8052e0030091",
+   "note": "c_m15_ui+0x12d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f12e0",
+   "old": "00000000000000001821850500000000",
+   "new": "e80300b9b6f93794f44f43a9f65742a9",
+   "note": "c_m15_ui+0x12e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f12f0",
+   "old": "01010000830200000000000000000000",
+   "new": "fe5f41a9ff030191c0035fd69b0d1594",
+   "note": "c_m15_ui+0x12f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1300",
+   "old": "68228505000000000101000083020000",
+   "new": "e00314aae103132af44f43a9f65742a9",
+   "note": "c_m15_ui+0x1300"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1310",
+   "old": "00000000000000006026850500000000",
+   "new": "fe5f41a9ff030191398c3f14fe0f1ef8",
+   "note": "c_m15_ui+0x1310"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1320",
+   "old": "01010000830200000000000000000000",
+   "new": "f44f01a968c303d008813f9114fddfc8",
+   "note": "c_m15_ui+0x1320"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1330",
+   "old": "18288505000000000101000083020000",
+   "new": "f40200b4f30300aab5fdff97e0010034",
+   "note": "c_m15_ui+0x1330"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1340",
+   "old": "0000000000000000e829850500000000",
+   "new": "884803d0090000900b000090084945b9",
+   "note": "c_m15_ui+0x1340"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1350",
+   "old": "01010000830200000000000000000000",
+   "new": "4a02805220a145fd8902805261d9c23d",
+   "note": "c_m15_ui+0x1350"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1360",
+   "old": "c02b8505000000000101000083020000",
+   "new": "1f010072604200fc28018a1a6106803d",
+   "note": "c_m15_ui+0x1360"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1370",
+   "old": "0000000000000000902d850500000000",
+   "new": "680e00b906000014880240b91f090071",
+   "note": "c_m15_ui+0x1370"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1380",
+   "old": "01010000830200000000000000000000",
+   "new": "6000005452fdff97c0fdff35f44f41a9",
+   "note": "c_m15_ui+0x1380"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1390",
+   "old": "602f8505000000000101000083020000",
+   "new": "fe0742f8c0035fd6fd0f1df8fe5701a9",
+   "note": "c_m15_ui+0x1390"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f13a0",
+   "old": "00000000000000003031850500000000",
+   "new": "f44f02a9ff8307d1f30300aa18fdff97",
+   "note": "c_m15_ui+0x13a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f13b0",
+   "old": "01010000830200000000000000000000",
+   "new": "c00400b4080040b91f09007160040054",
+   "note": "c_m15_ui+0x13b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f13c0",
+   "old": "00338505000000000101000083020000",
+   "new": "884803b0894803b08a4703b0082943b9",
+   "note": "c_m15_ui+0x13c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f13d0",
+   "old": "0000000000000000d034850500000000",
+   "new": "29694eb94ad948b9150840b91f010071",
+   "note": "c_m15_ui+0x13d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f13e0",
+   "old": "01010000830200000000000000000000",
+   "new": "280080524419407a0821c91a221950fa",
+   "note": "c_m15_ui+0x13e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f13f0",
+   "old": "a0368505000000000101000083020000",
+   "new": "097c9052ea279f1a1f01096ac84703b0",
+   "note": "c_m15_ui+0x13f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1400",
+   "old": "00000000000000007038850500000000",
+   "new": "e9079f1a08d14eb95401096a00119f1a",
+   "note": "c_m15_ui+0x1400"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1410",
+   "old": "01010000830200000000000000000000",
+   "new": "a2fdff97bf02006b8001005474010036",
+   "note": "c_m15_ui+0x1410"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1420",
+   "old": "403a8505000000000101000083020000",
+   "new": "0800009008c12d91e00300910001c03d",
+   "note": "c_m15_ui+0x1420"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1430",
+   "old": "0000000000000000103c850500000000",
+   "new": "e003803df8fe3794681e8052e0030091",
+   "note": "c_m15_ui+0x1430"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1440",
+   "old": "01010000830200000000000000000000",
+   "new": "e80300b95ef9379468c303d008813f91",
+   "note": "c_m15_ui+0x1440"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1450",
+   "old": "e03d8505000000000101000083020000",
+   "new": "08fddfc8480500b4894803b0292943b9",
+   "note": "c_m15_ui+0x1450"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1460",
+   "old": "0000000000000000b03f850500000000",
+   "new": "e9040034894703b029d948b989040034",
+   "note": "c_m15_ui+0x1460"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1470",
+   "old": "01010000830200000000000000000000",
+   "new": "894803b029694eb93f3d007108040054",
+   "note": "c_m15_ui+0x1470"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1480",
+   "old": "80418505000000000101000083020000",
+   "new": "2a0080524921c91a0a7c905229010a0a",
+   "note": "c_m15_ui+0x1480"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1490",
+   "old": "00000000000000005043850500000000",
+   "new": "69030034080940b91f19007101030054",
+   "note": "c_m15_ui+0x1490"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f14a0",
+   "old": "01010000830200000000000000000000",
+   "new": "c84703b008d14eb91f21007181020054",
+   "note": "c_m15_ui+0x14a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f14b0",
+   "old": "20458505000000000101000083020000",
+   "new": "e8031faae90300916a6a68382a692838",
+   "note": "c_m15_ui+0x14b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f14c0",
+   "old": "0000000000000000f046850500000000",
+   "new": "080500911f5507f181ffff54e9030091",
+   "note": "c_m15_ui+0x14c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f14d0",
+   "old": "01010000830200000000000000000000",
+   "new": "3f692838080500911f8107f1a1ffff54",
+   "note": "c_m15_ui+0x14d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f14e0",
+   "old": "c0488505000000000101000083020000",
+   "new": "e87b41b91f050071800100541f0d0071",
+   "note": "c_m15_ui+0x14e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f14f0",
+   "old": "0000000000000000904a850500000000",
+   "new": "810100540801805209000014e00313aa",
+   "note": "c_m15_ui+0x14f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1500",
+   "old": "01010000830200000000000000000000",
+   "new": "389c0094ff830791f44f42a9fe5741a9",
+   "note": "c_m15_ui+0x1500"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1510",
+   "old": "604c8505000000000101000083020000",
+   "new": "fd0743f8c0035fd6c8008052e87b01b9",
+   "note": "c_m15_ui+0x1510"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1520",
+   "old": "0000000000000000304e850500000000",
+   "new": "e0030091f7ffff17fe4fbfa985020194",
+   "note": "c_m15_ui+0x1520"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1530",
+   "old": "01010000830200000000000000000000",
+   "new": "f30300aab6fcff97800000b4080040b9",
+   "note": "c_m15_ui+0x1530"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1540",
+   "old": "00508505000000000101000083020000",
+   "new": "4800003504000094e00313aafe4fc1a8",
+   "note": "c_m15_ui+0x1540"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1550",
+   "old": "0000000000000000d051850500000000",
+   "new": "c0035fd6ff0305d1f44f13a9f30300aa",
+   "note": "c_m15_ui+0x1550"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1560",
+   "old": "01010000830200000000000000000000",
+   "new": "48008052fd7b12a969fe5f8869160035",
+   "note": "c_m15_ui+0x1560"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1570",
+   "old": "a0538505000000000101000083020000",
+   "new": "68fe0988a9ffff3568620091e9120290",
+   "note": "c_m15_ui+0x1570"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1580",
+   "old": "00000000000000007055850500000000",
+   "new": "29213d910a0380522b8540f86b6a2af8",
+   "note": "c_m15_ui+0x1580"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1590",
+   "old": "01010000830200000000000000000000",
+   "new": "4a2100915f6103f181ffff542afe9f52",
+   "note": "c_m15_ui+0x1590"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f15a0",
+   "old": "40578505000000000101000083020000",
+   "new": "efe39052eb031faa0a40a07269620391",
+   "note": "c_m15_ui+0x15a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f15b0",
+   "old": "00000000000000001059850500000000",
+   "new": "ac4801d08cc121918d2380522ebb8252",
+   "note": "c_m15_ui+0x15b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f15c0",
+   "old": "01010000830200000000000000000000",
+   "new": "0f40a07210738752f143029172620391",
+   "note": "c_m15_ui+0x15c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f15d0",
+   "old": "e05a8505000000000101000083020000",
+   "new": "201d0b8be1031faa826961f8426a21f8",
+   "note": "c_m15_ui+0x15d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f15e0",
+   "old": "0000000000000000b05c850500000000",
+   "new": "212000913f0002f181ffff547f0100f1",
+   "note": "c_m15_ui+0x15e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f15f0",
+   "old": "01010000830200000000000000000000",
+   "new": "62010a0b61010e8b42108f1ae3030daa",
+   "note": "c_m15_ui+0x15f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1600",
+   "old": "805e8505000000000101000083020000",
+   "new": "44088052020800b9e2079f1a01040029",
+   "note": "c_m15_ui+0x1600"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1610",
+   "old": "00000000000000005060850500000000",
+   "new": "0b3400b9104000b984080091626a2378",
+   "note": "c_m15_ui+0x1610"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1620",
+   "old": "01010000830200000000000000000000",
+   "new": "630800919fa801f183ffff547f110071",
+   "note": "c_m15_ui+0x1620"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1630",
+   "old": "20628505000000000101000083020000",
+   "new": "2d0100547f150071a00100547f190071",
+   "note": "c_m15_ui+0x1630"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1640",
+   "old": "0000000000000000f063850500000000",
+   "new": "a00100547f1d0071e101005462118252",
+   "note": "c_m15_ui+0x1640"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1650",
+   "old": "01010000830200000000000000000000",
+   "new": "0e0000147f0d0071200100547f110071",
+   "note": "c_m15_ui+0x1650"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1660",
+   "old": "c0658505000000000101000083020000",
+   "new": "21010054021182520800001422118252",
+   "note": "c_m15_ui+0x1660"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1670",
+   "old": "00000000000000009067850500000000",
+   "new": "060000144211825204000014420d8052",
+   "note": "c_m15_ui+0x1670"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1680",
+   "old": "01010000830200000000000000000000",
+   "new": "02000014e210825223120b8b6b050091",
+   "note": "c_m15_ui+0x1680"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1690",
+   "old": "60698505000000000101000083020000",
+   "new": "520202917f2100f1ad01029102e80079",
+   "note": "c_m15_ui+0x1690"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f16a0",
+   "old": "0000000000000000306b850500000000",
+   "new": "610000f9600400f941f9ff546a1a00b9",
+   "note": "c_m15_ui+0x16a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f16b0",
+   "old": "01010000830200000000000000000000",
+   "new": "0a0000908104004f693a00f909018052",
+   "note": "c_m15_ui+0x16b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f16c0",
+   "old": "086d8505000000000101000083020000",
+   "new": "40a545fd696e00b91f2003d589aaff10",
+   "note": "c_m15_ui+0x16c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f16d0",
+   "old": "0000000000000000d86e850500000000",
+   "new": "1f2003d5eaadff10601a00fd69aa08a9",
+   "note": "c_m15_ui+0x16d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f16e0",
+   "old": "01010000830200000000000000000000",
+   "new": "1f2003d549adff101f2003d56ab9ff10",
+   "note": "c_m15_ui+0x16e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f16f0",
+   "old": "a8708505000000000101000083020000",
+   "new": "eb031faa69aa09a91f2003d549acff10",
+   "note": "c_m15_ui+0x16f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1700",
+   "old": "00000000000000007872850500000000",
+   "new": "697e0ba9892c00d0291118912abb8252",
+   "note": "c_m15_ui+0x1700"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1710",
+   "old": "01010000830200000000000000000000",
+   "new": "697e0ca9e9c38052400d044e240d044e",
+   "note": "c_m15_ui+0x1710"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1720",
+   "old": "48748505000000000101000083020000",
+   "new": "09000090aac6805225d5c23d7fa20239",
+   "note": "c_m15_ui+0x1720"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1730",
+   "old": "00000000000000001876850500000000",
+   "new": "ea8b00f9e9430091e88f00f9e8430191",
+   "note": "c_m15_ui+0x1730"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1740",
+   "old": "01010000830200000000000000000000",
+   "new": "a384a04e2a010b8ba584a14e621ca34e",
+   "note": "c_m15_ui+0x1740"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1750",
+   "old": "e8778505000000000101000083020000",
+   "new": "4289004c0a010b8b6b8100917f0101f1",
+   "note": "c_m15_ui+0x1750"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1760",
+   "old": "0000000000000000b879850500000000",
+   "new": "4389004ce1feff54a8c680d2e9c380d2",
+   "note": "c_m15_ui+0x1760"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1770",
+   "old": "01010000830200000000000000000000",
+   "new": "00f902f000e00891e8c3c0f2a9c6c0f2",
+   "note": "c_m15_ui+0x1770"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1780",
+   "old": "887b8505000000000101000083020000",
+   "new": "e92300a9e8430491e143049102410091",
+   "note": "c_m15_ui+0x1780"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1790",
+   "old": "0000000000000000587d850500000000",
+   "new": "807d1794e843029100f902f000200591",
+   "note": "c_m15_ui+0x1790"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f17a0",
+   "old": "01010000830200000000000000000000",
+   "new": "e1430291020102910f7e1794e8430191",
+   "note": "c_m15_ui+0x17a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f17b0",
+   "old": "287f8505000000000101000083020000",
+   "new": "00f902f000200891e143019102010191",
+   "note": "c_m15_ui+0x17b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f17c0",
+   "old": "0000000000000000f880850500000000",
+   "new": "5d801794e823009100f902f000600d91",
+   "note": "c_m15_ui+0x17c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f17d0",
+   "old": "01010000830200000000000000000000",
+   "new": "e12300910221009159831794e8030091",
+   "note": "c_m15_ui+0x17d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f17e0",
+   "old": "c8828505000000000101000083020000",
+   "new": "00f902f000200e91e103009102210091",
+   "note": "c_m15_ui+0x17e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f17f0",
+   "old": "0000000000000000a084850500000000",
+   "new": "d0831794f443009100f902f000e00b91",
+   "note": "c_m15_ui+0x17f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1800",
+   "old": "01010000830200000000000000000000",
+   "new": "e1430091820201917c84179400f902f0",
+   "note": "c_m15_ui+0x1800"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1810",
+   "old": "78868505000000000101000083020000",
+   "new": "00a00c91e143009182020191f4841794",
+   "note": "c_m15_ui+0x1810"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1820",
+   "old": "00000000000000006088850500000000",
+   "new": "2800805268fe9f88f44f53a9fd7b52a9",
+   "note": "c_m15_ui+0x1820"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1830",
+   "old": "01010000830200000000000000000000",
+   "new": "ff030591c0035fd65f3f03d5fbffff17",
+   "note": "c_m15_ui+0x1830"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1840",
+   "old": "488a8505000000000101000083020000",
+   "new": "fe0f1df8f65701a9f503012af44f02a9",
+   "note": "c_m15_ui+0x1840"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1850",
+   "old": "0000000000000000308c850500000000",
+   "new": "f30302aa47591494f40300aaecfbff97",
+   "note": "c_m15_ui+0x1850"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1860",
+   "old": "01010000830200000000000000000000",
+   "new": "e00500b4080040b9f60300aa68000034",
+   "note": "c_m15_ui+0x1860"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1870",
+   "old": "188e8505000000000101000083020000",
+   "new": "b50000342a000014e00316aa36ffff97",
+   "note": "c_m15_ui+0x1870"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1880",
+   "old": "00000000000000000090850500000000",
+   "new": "f5040035c80240b91f05007181040054",
+   "note": "c_m15_ui+0x1880"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1890",
+   "old": "01010000830200000000000000000000",
+   "new": "884803b0082943b928040034884703b0",
+   "note": "c_m15_ui+0x1890"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f18a0",
+   "old": "e8918505000000000101000083020000",
+   "new": "08d948b9c8030034884803b008694eb9",
+   "note": "c_m15_ui+0x18a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f18b0",
+   "old": "0000000000000000d893850500000000",
+   "new": "1f3d007148030054290080522821c81a",
+   "note": "c_m15_ui+0x18b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f18c0",
+   "old": "01010000830200000000000000000000",
+   "new": "097c90520801090aa8020034883b0390",
+   "note": "c_m15_ui+0x18c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f18d0",
+   "old": "c0958505000000000101000083020000",
+   "new": "088125917f0208eba0010054483b0390",
+   "note": "c_m15_ui+0x18d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f18e0",
+   "old": "0000000000000000a897850500000000",
+   "new": "086127917f0208eb20010054c83a0390",
+   "note": "c_m15_ui+0x18e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f18f0",
+   "old": "01010000830200000000000000000000",
+   "new": "082130917f0208eba0000054083b0390",
+   "note": "c_m15_ui+0x18f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1900",
+   "old": "90998505000000000101000083020000",
+   "new": "084129917f0208eba10000546a0640b9",
+   "note": "c_m15_ui+0x1900"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1910",
+   "old": "0000000000000000789b850500000000",
+   "new": "482500511f210031c2000054e00314aa",
+   "note": "c_m15_ui+0x1910"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1920",
+   "old": "01010000830200000000000000000000",
+   "new": "f44f42a9f65741a9fe0743f8c0035fd6",
+   "note": "c_m15_ui+0x1920"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1930",
+   "old": "609d8505000000000101000083020000",
+   "new": "eb031f2aec031faaf0031faae9031f2a",
+   "note": "c_m15_ui+0x1930"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1940",
+   "old": "0000000000000000489f850500000000",
+   "new": "682200916d6200912e7e80520fc58f52",
+   "note": "c_m15_ui+0x1940"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1950",
+   "old": "01010000830200000000000000000000",
+   "new": "917d0e1b0249318b514440b83f420071",
+   "note": "c_m15_ui+0x1950"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1960",
+   "old": "18a18505000000000101000083020000",
+   "new": "e8fdff5411050034a0492b8b610a0c8b",
+   "note": "c_m15_ui+0x1960"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1970",
+   "old": "0000000000000000f0a2850500000000",
+   "new": "f2031faae50310aa50661a531002124b",
+   "note": "c_m15_ui+0x1970"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1980",
+   "old": "01010000830200000000000000000000",
+   "new": "4348308b640840b99f78007188fcff54",
+   "note": "c_m15_ui+0x1980"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1990",
+   "old": "c0a48505000000000101000083020000",
+   "new": "e402003426008052e70300aaf08440b8",
+   "note": "c_m15_ui+0x1990"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f19a0",
+   "old": "000000000000000090a6850500000000",
+   "new": "1f7e1871c0fbff5435686fb8bf0a0071",
+   "note": "c_m15_ui+0x19a0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f19b0",
+   "old": "01010000830200000000000000000000",
+   "new": "210100541f8a0071e1000054700440b9",
+   "note": "c_m15_ui+0x19b0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f19c0",
+   "old": "60a88505000000000101000083020000",
+   "new": "b0000035e903062af00303aa85faffb5",
+   "note": "c_m15_ui+0x19c0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f19d0",
+   "old": "000000000000000030aa850500000000",
+   "new": "02000014f00305aa840400f1c6040011",
+   "note": "c_m15_ui+0x19d0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f19e0",
+   "old": "01010000830200000000000000000000",
+   "new": "e50310aac1fdff5402000014f00305aa",
+   "note": "c_m15_ui+0x19e0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f19f0",
+   "old": "00ac8505000000000101000083020000",
+   "new": "5206009100f00391e50310aa5f0211eb",
+   "note": "c_m15_ui+0x19f0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a00",
+   "old": "0000000000000000d0ad850500000000",
+   "new": "c1fbff548c0500916bc50f119f010aeb",
+   "note": "c_m15_ui+0x1a00"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a10",
+   "old": "01010000830200000000000000000000",
+   "new": "01faff5450f8ffb40a0a40b95f790071",
+   "note": "c_m15_ui+0x1a10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a20",
+   "old": "a0af8505000000000101000083020000",
+   "new": "e0f7ff545f01096bc90100544b791f53",
+   "note": "c_m15_ui+0x1a20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a30",
+   "old": "000000000000000070b1850500000000",
+   "new": "6b1100116e0900516c0d00514a050051",
+   "note": "c_m15_ui+0x1a30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a40",
+   "old": "01010000830200000000000000000000",
+   "new": "0f5a6eb86d0500510c5a6cb83f010a6b",
+   "note": "c_m15_ui+0x1a40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a50",
+   "old": "40b38505000000000101000083020000",
+   "new": "0f5a2bb8eb030e2a0c5a2db8c3feff54",
+   "note": "c_m15_ui+0x1a50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a60",
+   "old": "000000000000000010b5850500000000",
+   "new": "29791f53eac38052290d00110a5a29b8",
+   "note": "c_m15_ui+0x1a60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a70",
+   "old": "01010000830200000000000000000000",
+   "new": "090a40b929050011090a00b9690640b9",
+   "note": "c_m15_ui+0x1a70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a80",
+   "old": "e0b68505000000000101000083020000",
+   "new": "490500346d9284d2eb031faaea031f2a",
+   "note": "c_m15_ui+0x1a80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1a90",
+   "old": "0000000000000000b0b8850500000000",
+   "new": "2d49b2f22c7e80528d24c9f24d92e4f2",
+   "note": "c_m15_ui+0x1a90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1aa0",
+   "old": "01010000830200000000000000000000",
+   "new": "6e7d0c1b10492e8b0e4640b86e030034",
+   "note": "c_m15_ui+0x1aa0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1ab0",
+   "old": "80ba8505000000000101000083020000",
+   "new": "ef031faaf1651a5331020f4b114a318b",
+   "note": "c_m15_ui+0x1ab0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1ac0",
+   "old": "000000000000000058bc850500000000",
+   "new": "320a40b952020034f2031faa80008052",
+   "note": "c_m15_ui+0x1ac0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1ad0",
+   "old": "01010000830200000000000000000000",
+   "new": "417ecd9b420201cb2104428b22fc42d3",
+   "note": "c_m15_ui+0x1ad0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1ae0",
+   "old": "28be8505000000000101000083020000",
+   "new": "42701d53410841cb3f00126b01787f92",
+   "note": "c_m15_ui+0x1ae0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1af0",
+   "old": "0000000000000000f8bf850500000000",
+   "new": "520600914a158a1a2a7a21b800080091",
+   "note": "c_m15_ui+0x1af0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b00",
+   "old": "01010000830200000000000000000000",
+   "new": "210a40b95f0201eb43feff54ef050091",
+   "note": "c_m15_ui+0x1b00"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b10",
+   "old": "d0c18505000000000101000083020000",
+   "new": "ff010eeb01fdff546b0500917f0109eb",
+   "note": "c_m15_ui+0x1b10"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b20",
+   "old": "0000000000000000d0c3850500000000",
+   "new": "60000054dfffff17ea031f2a6a0200b9",
+   "note": "c_m15_ui+0x1b20"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b30",
+   "old": "01010000830200000000000000000000",
+   "new": "7bffff17000000000000000000000000",
+   "note": "c_m15_ui+0x1b30"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b40",
+   "old": "38c68505000000000101000083020000",
+   "new": "04000000020000000400ff020500ff02",
+   "note": "c_m15_ui+0x1b40"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b50",
+   "old": "000000000000000008c8850500000000",
+   "new": "00000000010000000200000003000000",
+   "note": "c_m15_ui+0x1b50"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b60",
+   "old": "01010000830200000000000000000000",
+   "new": "010000000000000055464c4c00000000",
+   "note": "c_m15_ui+0x1b60"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b70",
+   "old": "d8c98505000000000101000083020000",
+   "new": "71000000010000000000000000000000",
+   "note": "c_m15_ui+0x1b70"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b80",
+   "old": "0000000000000000a8cb850500000000",
+   "new": "220000005f5a4e336d70723136536574",
+   "note": "c_m15_ui+0x1b80"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1b90",
+   "old": "01010000830200000000000000000000",
+   "new": "4d6f766965526563506172616d45524b",
+   "note": "c_m15_ui+0x1b90"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1ba0",
+   "old": "78cd8505000000000101000083020000",
+   "new": "4e535f31336d6f766965526563506172",
+   "note": "c_m15_ui+0x1ba0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "cave",
+   "va": "0x16f1bb0",
+   "old": "00000000",
+   "new": "616d4500",
+   "note": "c_m15_ui+0x1bb0"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x17379b0",
+   "old": "17d6fe17",
+   "new": "dee6fe17",
+   "note": "hook ext_init"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1c15c18",
+   "old": "3de25794",
+   "new": "0a6feb97",
+   "note": "hook ext_display"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1c9f054",
+   "old": "42bc5514",
+   "new": "eb43e917",
+   "note": "hook ext_restriction"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x18c4c38",
+   "old": "ea256594",
+   "new": "baadf897",
+   "note": "hook ext_set_string"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1c14748",
+   "old": "bfe65714",
+   "new": "766eeb17",
+   "note": "hook ext_main_val_text"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1cd2f40",
+   "old": "e0e16194",
+   "new": "b778e897",
+   "note": "hook ext_file_format_confirm"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x2649b78",
+   "old": "c6112f94",
+   "new": "7d99c297",
+   "note": "hook ext_format_interlock"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x18b48ac",
+   "old": "94666594",
+   "new": "50eef897",
+   "note": "hook ext_hud_text"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x2221878",
+   "old": "2ad01694",
+   "new": "073bd397",
+   "note": "hook ext_list_populate"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x222122c",
+   "old": "cad11694",
+   "new": "a73cd397",
+   "note": "hook ext_ctrl_select"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x359f2cc",
+   "old": "b4d9c817",
+   "new": "91448517",
+   "note": "hook ext_format_input"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x35f8df8",
+   "old": "f072c717",
+   "new": "cddd8317",
+   "note": "hook ext_format_wire"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x35e5474",
+   "old": "64c1c717",
+   "new": "492c8417",
+   "note": "hook ext_apsc_wire"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x35f2de0",
+   "old": "138bc717",
+   "new": "f8f58317",
+   "note": "hook ext_frame_size_wire"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1c7b2f4",
+   "old": "d8692d14",
+   "new": "bdd4e917",
+   "note": "hook ext_s35_value"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1c7b214",
+   "old": "186a2d14",
+   "new": "fdd4e917",
+   "note": "hook ext_s35_restr"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1ca21dc",
+   "old": "2ece2c14",
+   "new": "1339e917",
+   "note": "hook ext_s35_set"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1cd2fd8",
+   "old": "b70a2c14",
+   "new": "9c75e817",
+   "note": "hook ext_s35_action"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x361e568",
+   "old": "5bddc697",
+   "new": "8c4b8397",
+   "note": "hook ext_set_movie_rec_param"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x361e65c",
+   "old": "1eddc697",
+   "new": "4f4b8397",
+   "note": "hook ext_set_movie_rec_param"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x35bd250",
+   "old": "2562c817",
+   "new": "06cd8417",
+   "note": "hook ext_vdt_proxy_pin_fmt"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x18b7c08",
+   "old": "c7773c94",
+   "new": "a8e2f897",
+   "note": "hook ext_af_window_send"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1b374e0",
+   "old": "56d7ee97",
+   "new": "7de4ee97",
+   "note": "hook ext_dlg_menu_id_ptr"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "hook",
+   "va": "0x1b510e4",
+   "old": "5570ee97",
+   "new": "7c7dee97",
+   "note": "hook ext_dlg_menu_id_ptr"
+  }
+ ],
+ "libraries": {
+  "check": {
+   "file": "libJit_a7iv_m15_ui_ap_check.so",
+   "size_bytes": 30096,
+   "sha256": "f711e6e59bcc52d312a0a612475035b43c45e958719e72116d9f63fe31431628",
+   "dt_needed": []
+  },
+  "apply": {
+   "file": "libJit_a7iv_m15_ui_ap_apply.so",
+   "size_bytes": 31672,
+   "sha256": "9468c8e8b5770d8f54621b3da188fee8917bfb57dbcaf2836e7652411a0d4107",
+   "dt_needed": []
+  },
+  "putback": {
+   "file": "libJit_a7iv_m15_ui_ap_putback.so",
+   "size_bytes": 31752,
+   "sha256": "3c417cf9cc4228106737477acc104ab2c0620306173e54df7e2c5dfdd0386661",
+   "dt_needed": []
+  }
+ }
+}
