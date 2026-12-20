@@ -221,7 +221,10 @@ static const struct a7ivboot_plan *match_plan_bytes(const u8 *raw, u64 len)
     while (b > a && (is_sp(raw[b - 1]) || raw[b - 1] == '\n')) b--;
     u64 n = b - a;
     if (n == 0 || n >= sizeof buf) return 0;
-    for (u64 i = 0; i < n; i++) buf[i] = (char)lowc(raw[a + i]);
+    for (u64 i = 0; i < n; i++) {
+        if (raw[a + i] == 0) return 0;
+        buf[i] = (char)lowc(raw[a + i]);
+    }
     buf[n] = 0;
     return find_plan_name(buf);
 }
@@ -234,7 +237,10 @@ static const struct a7ivboot_plan *parse_sd_settings(const u8 *raw, u64 len)
     if (len - s >= 5 && raw[s] == '{' && raw[s + 1] == '\\' && raw[s + 2] == 'r' && raw[s + 3] == 't' && raw[s + 4] == 'f') return 0;
 
     int has_eq = 0;
-    for (u64 i = s; i < len; i++) if (raw[i] == '=') { has_eq = 1; break; }
+    for (u64 i = s; i < len; i++) {
+        if (raw[i] == 0) return 0;
+        if (raw[i] == '=') has_eq = 1;
+    }
     if (!has_eq) return match_plan_bytes(raw + s, len - s);
 
     char k_plan[24] = {0}, k_gate[16] = {0}, k_fam[16] = {0}, k_ddx[8] = {0}, k_ibis[8] = {0};
@@ -803,7 +809,7 @@ static const struct a7ivboot_plan *read_last_plan(void)
     return match_plan_bytes(b, (u64)n);
 }
 
-static int run_off_putback(const char *reason)
+static int run_off_putback(const char *reason, int on_flash, int has_try1)
 {
     say(reason);
     const struct a7ivboot_plan *lp = read_last_plan();
@@ -815,6 +821,16 @@ static int run_off_putback(const char *reason)
     say3("camera application: process ", pb, "; waiting settle, then encoder put-back");
     sys_sleep(SETTLE, 0);
     if (!set_aside_kit_result(&why)) { say2(why, "; encoder side was not checked"); return 1; }
+    if (on_flash) {
+        const char *note_path = has_try1 ? (FLASH "/try2") : (FLASH "/try1");
+        say2("Rule B: noting put-back attempt in ", note_path);
+        if (!ctr_create_empty(note_path)) {
+            say("Rule C: could not create attempt counter — removing the loader");
+            self_remove();
+            restore_kit_result();
+            return 1;
+        }
+    }
     int ok = 1;
     for (u64 i = 0; i < 4 && lp->backs[i]; i++) {
         const char *tag = 0;
@@ -823,6 +839,23 @@ static int run_off_putback(const char *reason)
     restore_kit_result();
     if (ok) {
         sys_unlink(LAST_PLAN);
+        if (on_flash) {
+            say("Rule B: watching im.elf for 60 s before clearing put-back attempt note");
+            for (int t = 0; t < WATCH_TICKS; t++) {
+                sys_sleep(WATCH_STEP_SEC, 0);
+                if (!pid_still_app(app_pid)) {
+                    say("Rule B: im.elf stopped or changed PID within 60 s; attempt note kept");
+                    say("END: im.elf did not stay up 60 s");
+                    return 1;
+                }
+            }
+            if (!ctr_delete(FLASH "/try2") || !ctr_delete(FLASH "/try1")) {
+                say("Rule C: could not clear attempt counter — removing the loader");
+                self_remove();
+                return 1;
+            }
+            say("Rule B: im.elf stayed up 60 s (same PID); attempt note cleared");
+        }
         say3("END: switch off: nothing applied; encoder side is stock (", lp->backs[0], ")");
         return 0;
     }
@@ -857,7 +890,7 @@ int helper_main(int argc, char **argv)
         }
         sys_close(lfd);
     }
-    clean_ram_marks();
+    if (!g_is_now) clean_ram_marks();
 
     /* Rule C & Rule B check BEFORE anything else runs (Rule E). */
     int has_try1 = 0, has_try2 = 0;
@@ -924,7 +957,7 @@ int helper_main(int argc, char **argv)
                 }
                 return 0;
             }
-            return run_off_putback("no SD card (/dev/mmcb* and /dev/mmcc* absent): switch off, running stock");
+            return run_off_putback("no SD card (/dev/mmcb* and /dev/mmcc* absent): switch off, running stock", on_flash, has_try1);
         }
 
         if (on_flash && ctr_check(FLASH "/nosd") == 1) {
@@ -950,7 +983,7 @@ int helper_main(int argc, char **argv)
 
         plan = read_sd_plan();
         if (!plan) {
-            return run_off_putback("SD card present, no recognized plan in A7IVBOOT/SETTINGS.TXT or A7IVBOOT.TXT: running stock");
+            return run_off_putback("SD card present, no recognized plan in A7IVBOOT/SETTINGS.TXT or A7IVBOOT.TXT: running stock", on_flash, has_try1);
         }
     }
 
@@ -982,7 +1015,7 @@ int helper_main(int argc, char **argv)
     }
 
     const char *note_path = 0;
-    if (on_flash && !plan->is_read) {
+    if (on_flash) {
         note_path = has_try1 ? (FLASH "/try2") : (FLASH "/try1");
         say2("Rule B: noting attempt in ", note_path);
         if (!ctr_create_empty(note_path)) {
@@ -1044,7 +1077,7 @@ int helper_main(int argc, char **argv)
     say3("STEPS_DONE: plan ", plan->name, ", every step done");
     sys_unlink(BUSY);
 
-    if (on_flash && !plan->is_read) {
+    if (on_flash) {
         say("Rule B: watching im.elf for 60 s before clearing attempt note");
         for (int t = 0; t < WATCH_TICKS; t++) {
             sys_sleep(WATCH_STEP_SEC, 0);

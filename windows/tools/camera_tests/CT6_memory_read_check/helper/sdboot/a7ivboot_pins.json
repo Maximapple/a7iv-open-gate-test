@@ -479,15 +479,15 @@
  },
  "files": {
   "a7ivboot_helper": {
-   "sha256": "18027b7234b7e7be7335be71f9e82cc39b2661c54525c36fb117e8577740ceb8",
-   "size": 38536
+   "sha256": "e3b4fc1011764561cd4de182512eab70620e9d5c14b9b6ec4df95400a50c60a2",
+   "size": 39000
   },
   "a7ivboot_cp.so": {
    "sha256": "2237213071dd4657a96dde013d2e369425b7ad908a90d7eed3209be00c5c4217",
    "size": 5968
   },
   "a7ivboot_hook.so": {
-   "sha256": "f0b1ecbb127714e92249bf5630607fcd23026fa21721d06aed4f3dd104d307cb",
+   "sha256": "925287db72c5c41d4a815325b40495dfecdfc17dadeef46b803df0fc0834eddf",
    "size": 8520
   },
   "libJit_a7iv_X18.so": {
@@ -658,9 +658,9 @@
   },
   "W1": {
    "file": "libJit_a7iv_W1.so",
-   "sha256": "dbe438c3ff6f68751b10221c5fae1399a8b587ff305429e5b2b0b0eba9f0caea",
-   "size": 45120,
-   "what": "RAM only: bring a7ivboot_helper (38536 bytes) to /tmp_wbshd/a7ivboot"
+   "sha256": "78b2f3b92b9aa04de7b4ad2ec3f7e62d85ccab8c436bc26d324ec451bbc4fac6",
+   "size": 45584,
+   "what": "RAM only: bring a7ivboot_helper (39000 bytes) to /tmp_wbshd/a7ivboot"
   },
   "W2": {
    "file": "libJit_a7iv_W2.so",
@@ -670,7 +670,7 @@
   },
   "W3": {
    "file": "libJit_a7iv_W3.so",
-   "sha256": "5a7001a4dc3073683ad6f627d7577cb14712682e6d4a5da8bcb2bc782b2d4e18",
+   "sha256": "326208375fe3fc4c9348a4d17284b64ad7ee3c856a32371b78a259184a147bef",
    "size": 15112,
    "what": "RAM only: bring a7ivboot_hook.so (8520 bytes) to /tmp_wbshd/a7ivboot"
   },
@@ -832,14 +832,14 @@
   },
   "W30": {
    "file": "libJit_a7iv_W30.so",
-   "sha256": "54b7e269ab6932c7691d4e623e61771ceab2e552c603ef43c9de70bb95cd6673",
+   "sha256": "8a4420397ad2474abb0e417446f177003975c7927d376d75c86a027d20d97c80",
    "size": 12952,
    "what": "RAM only: start a7ivboot_helper once, now, from /tmp_wbshd/a7ivboot (no flash written)"
   },
   "W40": {
    "file": "libJit_a7iv_W40.so",
-   "sha256": "36067ed8ac6994da18ca35da8e51a72b4c5cb3e044523291ac7655e60ad76598",
-   "size": 15192,
+   "sha256": "bcfed353397a6e87187a5aaffe172f1de24e768f83087e7ce0faf832d07fe292",
+   "size": 15240,
    "what": "FLASH: install start-up loader (/etc/a7ivboot and /etc/ld.so.preload)"
   },
   "W41": {
@@ -850,8 +850,8 @@
   },
   "W42": {
    "file": "libJit_a7iv_W42.so",
-   "sha256": "2108af638abd1895d769686169dc324ad1944b53e3c0298f566d87bd992809cf",
-   "size": 21936,
+   "sha256": "8adda89f516d462f5a731fe97c36bffe4600c68b0715bb5a55141a8256c25f4c",
+   "size": 23376,
    "what": "read-only: status of start-up loader"
   },
   "W50": {
