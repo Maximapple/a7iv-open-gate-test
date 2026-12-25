@@ -30,7 +30,7 @@ import ct6_level1_run as R  # noqa: E402
 FIRMWARE = "6.02"
 MODEL = "ILCE-7M4"
 LIB_PATH = HERE / "libJit_a7iv_usb_ssd_ram.so"
-LIB_SHA256 = "3fb8c6367b07492e9f13a353690e0e5ee4fc8c856a0fe8738a21bd88295b2494"
+LIB_SHA256 = "8ea6a5d031a533b38cafbfb79da5f2b01090f8670123cde23979d1d120964f64"
 DEVINFO = HERE / "DeviceInfo.xml"
 OUT_ROOT = HERE / "out"
 
